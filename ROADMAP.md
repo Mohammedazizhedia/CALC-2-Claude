@@ -21,7 +21,7 @@
 ## Phase 2 — Implement the user's approved visual reference (active)
 - [x] Recover the exact visual reference from the user's Dropbox link.
 - [x] Obtain the user's explicit approval to adopt that exact image as the sole design authority.
-- [ ] Inspect the reference and current source side by side; map visible elements, dimensions, typography, spacing, colors, states and interactions.
+- [ ] Obtain the PNG pixels in the implementation workspace (the Dropbox connector currently returns metadata/preview only), then inspect the reference and current source side by side; map visible elements, dimensions, typography, spacing, colors, states and interactions.
 - [ ] Identify presentation-only files/components to change; preserve domain logic and data behavior.
 - [ ] Implement the reference faithfully with centralized design tokens and responsive layouts.
 - [ ] Preserve Arabic RTL and English LTR, voice, history, converter, Smart Tools and all existing functionality.
@@ -54,4 +54,4 @@
 - [ ] Establish a safe one-time migration path from previous ephemeral debug signatures.
 
 ## Current execution status
-The reference is recovered and explicitly approved. The visual implementation is now the active priority; no new style exploration is authorized. Source-level implementation, regression/build verification and device rendering validation remain open. Do not report completion until each is evidenced.
+The reference file is identified and explicitly approved, but its PNG pixels are not yet available in the implementation workspace through the current Dropbox connector. Visual implementation is blocked until the image itself can be inspected; do not guess its visual details. Once accessible, implement it faithfully, then run regression/build and device-rendering validation. No new style exploration is authorized.
