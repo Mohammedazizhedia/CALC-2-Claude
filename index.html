@@ -104,17 +104,30 @@ header{display:flex;gap:8px;align-items:center}
 .seg button.on{background:var(--ac);color:var(--eqtx);border-color:transparent}
 .dot{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer}
 .dot.on{outline:3px solid var(--tx);outline-offset:2px}
+/* Premium depth system */
+:root{--depth-strength:1}
+body[data-depth="on"] .k{background-image:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,0) 48%);box-shadow:0 calc(4px * var(--depth-strength)) calc(10px * var(--depth-strength)) rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.48)}
+body[data-depth="on"] .k.op,body[data-depth="on"] .k.eq{box-shadow:0 calc(5px * var(--depth-strength)) calc(13px * var(--depth-strength)) color-mix(in srgb,var(--ac) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.42)}
+body[data-depth="on"] .screen,body[data-depth="on"] .card,body[data-depth="on"] .toolbox,body[data-depth="on"] .hist-item{box-shadow:0 calc(7px * var(--depth-strength)) calc(22px * var(--depth-strength)) rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.34)}
+body[data-depth="on"] .ib,body[data-depth="on"] .tabs,body[data-depth="on"] .toolcats button,body[data-depth="on"] .seg button{box-shadow:0 calc(3px * var(--depth-strength)) calc(8px * var(--depth-strength)) rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.42)}
+body[data-depth="on"] .k:active{transform:translateY(2px) scale(.975);box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 2px 5px rgba(0,0,0,.12)}
+body[data-depth="on"] .k.eq{background-image:linear-gradient(145deg,color-mix(in srgb,var(--ac) 82%,white),var(--ac) 65%)}
+body[data-depth="off"] .k,body[data-depth="off"] .ib,body[data-depth="off"] .tabs,body[data-depth="off"] .screen,body[data-depth="off"] .card,body[data-depth="off"] .toolbox,body[data-depth="off"] .hist-item{box-shadow:none;background-image:none}
+body[data-depth-level="soft"]{--depth-strength:.55}body[data-depth-level="balanced"]{--depth-strength:1}body[data-depth-level="bold"]{--depth-strength:1.45}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.settings-head p{margin:3px 0 0;color:var(--mut);font-size:.82rem;line-height:1.5}
+.settings-close{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--key);color:var(--tx);font:inherit;font-size:1.25rem}
+.settings-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.settings-section-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.92rem;margin-bottom:2px}.settings-section-title span{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--opbg);color:var(--ac2)}
+.settings-hint{margin:4px 0 10px;color:var(--mut);font-size:.78rem;line-height:1.55}.depth-status{font-size:.8rem;color:var(--mut);margin-top:7px}
 @media (prefers-reduced-motion:reduce){.k,.toast,.mic.on{transition:none;animation:none}}
 </style>
 </head>
 <body data-t="dark" data-mode="std">
 <div class="toast" id="toast" role="status"></div>
-<div class="sheet" id="sheet" hidden><div class="panel" role="dialog">
-  <h2 data-i="settings"></h2>
-  <div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div>
-  <div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div>
-  <div class="row"><b data-i="font"></b><div class="seg" id="sFont"></div></div>
-  <div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-head"><div><h2 id="settingsTitle" data-i="settings"></h2><p data-i="settingsIntro"></p></div><button class="settings-close" id="settingsClose" type="button" aria-label="Close">×</button></div>
+  <section class="settings-section"><div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div><div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div><div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div></section>
+  <section class="settings-section"><div class="settings-section-title"><span>✦</span><b data-i="depthGroup"></b></div><p class="settings-hint" data-i="depthHint"></p><div class="row"><b data-i="depthMode"></b><div class="seg" id="sDepth"></div><div class="depth-status" id="depthStatus"></div></div><div class="row"><b data-i="depthLevel"></b><div class="seg" id="sDepthLevel"></div></div></section>
+  <section class="settings-section"><div class="settings-section-title"><span>Aa</span><b data-i="personalGroup"></b></div><div class="row"><b data-i="font"></b><div class="seg" id="sFont"></div></div><div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div></section>
 </div></div>
 <main class="app">
   <header>
@@ -173,10 +186,10 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'الإعدادات',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
- en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
+ ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',depthGroup:'العمق والتأثيرات ثلاثية الأبعاد',depthHint:'حوّل الأزرار والبطاقات إلى أسطح بارزة بظلال وإضاءة ناعمة، مع إمكانية الرجوع للمظهر المسطح.',depthMode:'تأثير العمق',depthLevel:'قوة التأثير',depthOn:'مفعّل',depthOff:'مسطح',soft:'هادئ',balanced:'متوازن',bold:'بارز',depthEnabled:'التأثير ثلاثي الأبعاد مفعّل',depthDisabled:'المظهر المسطح مفعّل',personalGroup:'التخصيص واللغة',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
+ en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',depthGroup:'Depth & 3D effects',depthHint:'Give keys and cards raised surfaces with soft lighting and shadows, or switch back to a flat look.',depthMode:'Depth effect',depthLevel:'Effect strength',depthOn:'Enabled',depthOff:'Flat',soft:'Subtle',balanced:'Balanced',bold:'Strong',depthEnabled:'3D depth is enabled',depthDisabled:'Flat appearance is enabled',personalGroup:'Personalization & language',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
 };
-var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0};
+var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0,depth:true,depthLevel:'balanced'};
 var historyItems=[];
 try{historyItems=JSON.parse(ls('calcHistoryV1')||'[]');if(!Array.isArray(historyItems))historyItems=[]}catch(e){historyItems=[]}
 function saveHistory(){ls('calcHistoryV1',JSON.stringify(historyItems))}
@@ -345,7 +358,7 @@ var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
 var FONTS=[['"Cairo",'+FS,'Cairo'],['"Tajawal",'+FS,'Tajawal'],['"Amiri",serif','Amiri'],[FS,'النظام|System'],['"IBM Plex Sans Arabic",'+FS,'IBM Plex']].map(function(f){return f.length===2?[f[0],f[0],f[1]]:f});
 function applyTheme(){
   var dk=S.theme==='system'?mq.matches:S.theme==='dark',k=dk?'d':'l',n=NEU[k],a=PAL[S.accent][k],st=document.body.style;
-  document.body.dataset.t=dk?'dark':'light';
+  document.body.dataset.t=dk?'dark':'light';document.body.dataset.depth=S.depth?'on':'off';document.body.dataset.depthLevel=S.depthLevel;
   var v={'--bg':n.bg,'--sur':n.sur,'--key':n.sv,'--fnbg':n.sv,'--line':n.line,'--tx':n.tx,'--mut':n.mut,'--clbg':n.clbg,'--cltx':n.cltx,'--ac':a[0],'--eqtx':a[1],'--opbg':a[2],'--ac2':a[3]};
   for(var p in v)st.setProperty(p,v[p]);
   st.fontFamily=FONTS[S.font][0];
@@ -357,10 +370,14 @@ function buildSettings(){
   seg('sMode',[['system',t('system')],['light',t('light')],['dark',t('dark')]],S.theme,function(v){S.theme=v;ls('calcTheme',v);applyTheme();buildSettings()});
   var d=$('sAcc');d.innerHTML='';
   Object.keys(PAL).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='dot'+(k===S.accent?' on':'');b.style.background=PAL[k].l[0];b.setAttribute('aria-label',nm(AN[k]));b.onclick=function(){S.accent=k;ls('calcAccent',k);applyTheme();buildSettings()};d.appendChild(b)});
+  seg('sDepth',[[true,t('depthOn')],[false,t('depthOff')]],S.depth,function(v){S.depth=v;ls('calcDepth',v?'on':'off');applyTheme();buildSettings()});
+  seg('sDepthLevel',[['soft',t('soft')],['balanced',t('balanced')],['bold',t('bold')]],S.depthLevel,function(v){S.depthLevel=v;ls('calcDepthLevel',v);applyTheme();buildSettings()});
+  $('depthStatus').textContent=t(S.depth?'depthEnabled':'depthDisabled');$('sDepthLevel').style.opacity=S.depth?'1':'.45';$('sDepthLevel').style.pointerEvents=S.depth?'auto':'none';
   seg('sFont',FONTS.map(function(f,i){return[i,nm(f[2])]}),S.font,function(i){S.font=i;ls('calcFont',i);applyTheme();buildSettings()});
   seg('sLang',[['ar','العربية'],['en','English']],S.lang,function(v){S.lang=v;ls('calcLang',v);applyLang()});
 }
 $('set').addEventListener('click',function(){buildSettings();$('sheet').hidden=false});
+$('settingsClose').addEventListener('click',function(){$('sheet').hidden=true});
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').hidden=true});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('sheet').hidden=true});
 
@@ -443,7 +460,7 @@ function initSmartTools(){if(!ST){$('toolbox').textContent='Smart Tools engine u
 
 /* ---------- Init ---------- */
 S.lang=ls('calcLang')||((navigator.language||'en').slice(0,2)==='ar'?'ar':'en');
-S.theme=ls('calcTheme')||'system';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'default';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));
+S.theme=ls('calcTheme')||'system';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'default';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));S.depth=ls('calcDepth')!=='off';S.depthLevel=['soft','balanced','bold'].indexOf(ls('calcDepthLevel'))>=0?ls('calcDepthLevel'):'balanced';
 $('set').innerHTML=IC.gear;
 $('mic').innerHTML=IC.mic;
 setCat(0);initSmartTools();applyLang();renderHistory();render();
