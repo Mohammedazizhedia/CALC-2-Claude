@@ -110,3 +110,11 @@ test('mode dropdown supports keyboard menu navigation and restores focus on dism
   assert.match(app,/e\.key==='Tab'/);
   assert.match(app,/closeModeMenu\(true\)/);
 });
+
+test('primary navigation and dialog controls expose localized accessible names',()=>{
+  assert.match(source,/modesLabel:'أوضاع الحاسبة'/);
+  assert.match(source,/modesLabel:'Calculator modes'/);
+  assert.match(source,/\$\('modeMenuList'\)\.setAttribute\('aria-label',t\('modesLabel'\)\)/);
+  assert.match(source,/\$\('settingsClose'\)\.setAttribute\('aria-label',t\('close'\)\)/);
+  assert.match(source,/\$\('graphCanvas'\)\.setAttribute\('aria-label',t\('graphCanvasLabel'\)\)/);
+});
