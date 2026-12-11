@@ -29,4 +29,4 @@
 - [ ] Archive superseded repositories only after successful verification and explicit final review.
 
 ## Current priority
-Complete Phase 0 before introducing new calculator workflows. Then deliver Smart Tools in small modules that do not interfere with the standard/scientific calculator.
+Phase 0 is complete at source level. Current priority: finish Smart Tools explainability, resolve dependency audit findings, make the build reproducible, and validate the APK on real Android devices before consolidation.
