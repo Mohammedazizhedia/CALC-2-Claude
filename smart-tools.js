@@ -2,7 +2,8 @@
   'use strict';
   function number(v,name){
     if(v==null||String(v).trim()==='')throw new TypeError((name||'Value')+' is required');
-    var n=typeof v==='number'?v:Number(String(v).replace(/,/g,'').trim());
+    var raw=String(v).trim().replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/٬/g,'').replace(/٫/g,'.').replace(/,/g,'');
+    var n=typeof v==='number'?v:Number(raw);
     if(!Number.isFinite(n))throw new TypeError((name||'Value')+' must be a finite number');
     return n;
   }
