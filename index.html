@@ -23,7 +23,9 @@ header{display:flex;gap:8px;align-items:center}
 .ib{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);background:var(--sur);color:var(--ac2);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
 #calc{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
 .screen{position:relative;flex:0 0 auto;min-height:clamp(110px,22vh,200px);border-radius:24px;padding:14px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;direction:ltr;background:var(--sur);border:1px solid var(--line);overflow:hidden}
-.mic{position:absolute;top:12px;left:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--fnbg);color:var(--ac2);cursor:pointer;display:grid;place-items:center}
+ .mic,.speak{position:absolute;top:12px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--fnbg);color:var(--ac2);cursor:pointer;display:grid;place-items:center}
+.mic{left:12px}.speak{left:62px}
+.speak svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mic.on{background:var(--ac);color:var(--eqtx);animation:pulse 1.1s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(128,128,128,.28)}}
 .expr,.out{max-width:100%;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums;scrollbar-width:none}
@@ -129,6 +131,7 @@ header{display:flex;gap:8px;align-items:center}
   <section id="calc">
     <div class="screen" id="screen" aria-live="polite">
       <button class="mic" id="mic" type="button"></button>
+      <button class="speak" id="speak" type="button" aria-label="Speak result"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg></button>
       <div class="expr" id="expr">0</div>
       <div class="out" id="out"></div>
     </div>
@@ -169,8 +172,8 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'الإعدادات',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
- en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
+ ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'الإعدادات',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
+ en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
 };
 var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0};
 var historyItems=[];
@@ -295,6 +298,19 @@ function recognize(){
     r.onresult=function(e){var a=[];for(var i=0;i<e.results[0].length;i++)a.push(e.results[0][i].transcript);res(a)};
     r.onerror=function(){rej('verr')};r.onnomatch=function(){rej('verr')};r.start()});
 }
+function speakResult(){
+  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){toast(t('ttsUnavailable'));return}
+  if(!S.done||!S.prev||S.prev===t('err')){toast(t('noResult'));return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(S.prev.replace(/,/g,'').replace(/\\./g,S.lang==='ar'?' فاصلة ':' point '));
+  u.lang=S.lang==='ar'?'ar-EG':'en-US';
+  var voices=speechSynthesis.getVoices();
+  var voice=voices.find(function(v){return v.lang&&v.lang.toLowerCase().startsWith(S.lang==='ar'?'ar':'en')});
+  if(voice)u.voice=voice;
+  speechSynthesis.speak(u);
+}
+$('speak').addEventListener('click',speakResult);
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
 $('mic').addEventListener('click',function(){
   var b=$('mic');if(b.classList.contains('on'))return;
   b.classList.add('on');toast(t('listen'),8000);
@@ -384,7 +400,7 @@ function applyLang(){
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
   document.title=t('title');$('set').setAttribute('aria-label',t('settings'));
-  $('mic').setAttribute('aria-label',t('mic'));$('swap').setAttribute('aria-label',t('swap'));
+  $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));
   applyTheme();labels();if(document.body.dataset.mode==='history')renderHistory();if(!$('sheet').hidden)buildSettings();
 }
 
