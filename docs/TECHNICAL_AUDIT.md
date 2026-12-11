@@ -124,5 +124,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 ## Choice-control selected-state accessibility — 2026-12-11
 - Added `aria-pressed=true/false` to each settings segmented option and accent swatch, with state reflecting the current application setting.
 - Converter category and Smart Tools category buttons now expose selected state and update it whenever the active category changes.
-- Regression test covers all five control families. Workflow 256 passed the JavaScript regression suite; Android build and artifact upload had not yet completed at this audit update.
+- Regression test covers all five control families. Workflow 256 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads all passed. Artifact `CALC-v0.1.256-debug` is 6,070,894 bytes (SHA-256 `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`).
 - Source-level tests do not prove TalkBack announcement quality or device behavior.
+
+
+## Workflow 256 completion — 2026-12-11
+- Confirmed job status `completed/success`; JavaScript regression step, Android `Build` step, and both artifact upload steps completed successfully.
+- Uploaded debug artifact: `CALC-v0.1.256-debug`, 6,070,894 bytes. Artifact digest: `sha256:e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
+- This validates CI packaging only. TalkBack, actual touch/focus behavior, voice, haptics, visual rendering, and installation/update on physical devices remain NOT_TESTED unless separately confirmed.
