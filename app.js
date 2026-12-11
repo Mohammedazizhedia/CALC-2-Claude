@@ -64,7 +64,26 @@ function keyName(v){
   '×':ar?'ضرب':'Multiply',
   '−':ar?'طرح':'Subtract',
   '+':ar?'جمع':'Add',
-  '.':ar?'الفاصلة العشرية':'Decimal point'
+  '.':ar?'الفاصلة العشرية':'Decimal point',
+  'sin(':ar?'جيب الزاوية':'Sine',
+  'cos(':ar?'جيب تمام الزاوية':'Cosine',
+  'tan(':ar?'ظل الزاوية':'Tangent',
+  'asin(':ar?'جيب عكسي':'Inverse sine',
+  'acos(':ar?'جيب تمام عكسي':'Inverse cosine',
+  'atan(':ar?'ظل عكسي':'Inverse tangent',
+  '(':ar?'فتح قوس':'Open parenthesis',
+  ')':ar?'إغلاق قوس':'Close parenthesis',
+  'π':ar?'باي':'Pi constant',
+  'e':ar?'ثابت أويلر':'Euler constant',
+  'ln(':ar?'اللوغاريتم الطبيعي':'Natural logarithm',
+  'log(':ar?'اللوغاريتم العشري':'Common logarithm',
+  '√(':ar?'الجذر التربيعي':'Square root',
+  '^2':ar?'تربيع':'Square',
+  '^':ar?'أس':'Power',
+  '!':ar?'مضروب العدد':'Factorial',
+  '^(−1)':ar?'المقلوب':'Reciprocal',
+  '10^':ar?'عشرة أس':'Ten to the power',
+  'e^':ar?'هـ أس':'Euler constant to the power'
  };
  return names[v]||v;
 }
