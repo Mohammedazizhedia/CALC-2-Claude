@@ -19,6 +19,7 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 - Theme mode, accent palette, font selection, language selection, and local preference persistence.
 - Offline Smart Tools: percentages, increase/decrease, discount, VAT/tax, profit and margin, target-margin pricing, installment estimates, and date duration.
 - Persistent local calculation history with a 100-entry cap, restore, individual deletion, and clear-all.
+- Optional spoken-result playback using system text-to-speech.
 
 ## Verified CI evidence
 - GitHub Actions run 37 completed successfully.
@@ -33,7 +34,7 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 3. **Dependency reproducibility:** pin direct Capacitor dependencies, commit a package lockfile, and avoid floating npm resolution.
 4. **Font reproducibility:** font files are downloaded from moving upstream URLs on each build. Vendor approved font files or pin immutable revisions and verify checksums.
 5. **Native project reproducibility:** the workflow creates a fresh Capacitor Android project on every run. Move toward a committed, reviewed native project after the baseline is stable.
-6. **Voice/TTS parity:** KIMI-CALC has persistent voice-language and text-to-speech preferences; only the current CALC-2-Claude recognition path is retained so far. Port TTS only after validating Android WebView behavior and Arabic voice availability.
+6. **Voice/TTS parity:** added a speak-result action using the system SpeechSynthesis API and the current interface locale. Android WebView voice availability and Arabic pronunciation still require device testing.
 7. **Responsive layout:** verify the five-tab navigation and history list on narrow phones and tablets.
 8. **Accessibility:** add keyboard focus styling, announce calculation-history changes, and verify contrast and screen-reader labels.
 
