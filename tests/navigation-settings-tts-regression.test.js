@@ -29,3 +29,25 @@ test('spoken results are serialized and use speech-only audio attributes',()=>{
   assert.match(tts,/calc-result-/);
   assert.match(tts,/onDone\(String utteranceId\)/);
 });
+
+test('compact top bar replaces the full-width mode tabs with a dropdown and direct Tools shortcut',()=>{
+  assert.match(html,/<div class="top-actions">/);
+  assert.match(html,/id="modeMenuToggle"/);
+  assert.match(html,/id="modeMenuList"/);
+  assert.match(html,/id="toolsShortcut"/);
+  assert.match(html,/\.tabs\{display:none!important\}/);
+  assert.match(html,/function selectMode\(mode\)/);
+  assert.match(html,/data-mode-choice="sci"/);
+});
+test('microphone and speaker visibility is a persistent user setting',()=>{
+  assert.match(html,/id="sVoice"/);
+  assert.match(html,/calcVoiceControls/);
+  assert.match(html,/function applyVoiceControls\(\)/);
+  assert.match(html,/data-voice-controls="off"/);
+});
+test('ambiguous voice alternatives are not executed as if they were certain',()=>{
+  assert.match(html,/var heard=matches\[0\]\|\|'',valid=\[\],seen=\{\}/);
+  assert.match(html,/valid\.length===1&&voice\(valid\[0\]\.text\)/);
+  assert.match(html,/valid\.length>1/);
+  assert.match(html,/voiceAmbiguous/);
+});
