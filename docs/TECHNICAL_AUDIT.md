@@ -164,3 +164,9 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Workflow 265 (`48899471063`) passed the JavaScript regression suite, Android debug build, and both artifact upload steps.
 - Uploaded debug artifact `CALC-v0.1.265-debug`, 6,071,785 bytes; archive digest `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552`.
 - This is CI/source verification only. TalkBack pronunciation, focus traversal, and real-device behavior remain NOT_TESTED.
+
+## Localized primary-control label regression — Workflow 266 (2026-12-11)
+- Added source regression assertions for localized accessible names applied by `applyLang()` to Settings, Tools shortcut, microphone, converter swap, and converter value/unit controls.
+- Workflow 266 (`48899890478`) passed the JavaScript regression suite, Android debug build, and both artifact uploads.
+- Artifact `CALC-v0.1.266-debug`, 6,071,794 bytes; archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
+- This batch added regression coverage; it did not alter runtime behavior. Physical TalkBack and device verification remain NOT_TESTED.
