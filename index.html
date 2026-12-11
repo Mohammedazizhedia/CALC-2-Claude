@@ -104,7 +104,7 @@ header{display:flex;gap:8px;align-items:center}
 .seg,.dots{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--key);color:var(--tx);font:inherit;cursor:pointer}
 .seg button.on{background:var(--ac);color:var(--eqtx);border-color:transparent}
-.dot{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer}
+.dot{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);cursor:pointer}
 .dot.on{outline:3px solid var(--tx);outline-offset:2px}
 /* Flat, high-clarity surface system — no artificial 3D treatment */
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.settings-head p{margin:3px 0 0;color:var(--mut);font-size:.82rem;line-height:1.5}
@@ -250,6 +250,9 @@ body[data-t="black"] .hist-date,body[data-t="white"] .hist-date{color:var(--mut)
 body[data-t="black"] .k.cl,body[data-t="white"] .k.cl,
 body[data-t="black"] .hist-delete,body[data-t="white"] .hist-delete{background:var(--clbg)!important;color:var(--cltx)!important}
 body[data-t="black"] .bfb-signature,body[data-t="white"] .bfb-signature{color:var(--ac2)!important}
+body[data-t="black"] .panel .settings-section-title span,body[data-t="white"] .panel .settings-section-title span{background:var(--opbg)!important;color:var(--ac2)!important;box-shadow:none!important}
+body[data-t="black"] .mic.on,body[data-t="white"] .mic.on{background:var(--ac)!important;color:var(--eqtx)!important}
+body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!important;color:var(--eqtx)!important}
 
 </style>
 </head>
