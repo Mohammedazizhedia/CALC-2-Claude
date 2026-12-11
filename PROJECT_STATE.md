@@ -275,3 +275,10 @@
 - Debug APK artifact: `CALC-v0.1.265-debug`, 6,071,785 bytes. GitHub artifact archive digest: `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552` (this is the artifact archive digest, not a separately extracted APK digest).
 - Physical TalkBack, device rendering, and actual tablet/phone interaction remain NOT_TESTED.
 - Active branch remains `feature/smart-tools-foundation`; `main` was not modified. At verification, `main` was `974289718e0cccd0271743f6be2f2ee45f1f1aa4`; feature branch comparison: 418 ahead, 12 behind (diverged).
+
+## Verified localized control-label regression build — Workflow 266 (2026-12-11)
+- Added regression coverage confirming the existing localized accessible names for Settings, Tools shortcut, microphone, converter swap, and converter input/unit controls remain present.
+- Workflow 266 (`48899890478`) completed successfully on `feature/smart-tools-foundation`: JavaScript regression suite passed, Android debug build succeeded, and both artifacts uploaded.
+- Debug artifact: `CALC-v0.1.266-debug`, 6,071,794 bytes; GitHub artifact archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
+- This test-only batch confirms the existing bilingual control-label implementation remains covered; no user-facing control behavior was changed in this batch.
+- Physical TalkBack and device-level verification remain NOT_TESTED.
