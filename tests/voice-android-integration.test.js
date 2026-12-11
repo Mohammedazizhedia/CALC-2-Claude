@@ -45,10 +45,14 @@ test('custom Capacitor recognizer is registered and permissions are declared',()
   assert.match(workflow,/android:name="android\.permission\.RECORD_AUDIO"/);
   assert.match(workflow,/native\/android/);
 });
-test('Quick Settings tile supports lock-screen launch',()=>{
-  assert.match(tile,/isLocked\(\)/);
-  assert.match(tile,/startActivity/);
+test('Quick Settings tile launches through the system-authorized path from lock screen',()=>{
+  assert.match(tile,/startActivityAndCollapse\(pending\)/);
+  assert.match(tile,/startActivityAndCollapse\(intent\)/);
+  assert.match(tile,/Build\.VERSION\.SDK_INT\s*>=\s*34/);
+  assert.doesNotMatch(tile,/getApplicationContext\(\)\.startActivity/);
+  assert.doesNotMatch(tile,/isLocked\(\)/);
   assert.match(workflow,/android:showWhenLocked="true"/);
+  assert.match(workflow,/android:turnScreenOn="true"/);
   assert.match(workflow,/CalculatorQuickTileService/);
 });
 
