@@ -4,7 +4,8 @@ const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const app=fs.readFileSync('app.js','utf8');
-const source=html+'\n'+app;
+const css=fs.readFileSync('styles.css','utf8');
+const source=html+'\n'+css+'\n'+app;
 const icon = fs.readFileSync('icon.svg', 'utf8');
 
 test('premium settings expose shape, density, motion and typography controls', () => {
