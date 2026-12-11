@@ -17,7 +17,7 @@ test('recognized complete expressions are evaluated immediately',()=>{
   assert.match(html,/S\.expr=command\.expression;S\.done=false;preview\(\);act\('eq'\)/);
 });
 test('Android native recognizer requests Arabic-English language switching',()=>{
-  assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_DETECTION/);
+  assert.match(plugin,/Build.VERSION.SDK_INT >= 34/);\n  assert.match(plugin,/EXTRA_LANGUAGE, fallbackLocales\\[localeAttempt\\]/);\n  assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_DETECTION/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_SWITCH/);
   assert.match(plugin,/ar-EG.*en-US/s);
   assert.match(plugin,/LANGUAGE_SWITCH_BALANCED/);
