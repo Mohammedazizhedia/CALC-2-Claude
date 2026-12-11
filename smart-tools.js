@@ -1,6 +1,7 @@
 (function(root){
   'use strict';
   function number(v,name){
+    if(v==null||String(v).trim()==='')throw new TypeError((name||'Value')+' is required');
     var n=typeof v==='number'?v:Number(String(v).replace(/,/g,'').trim());
     if(!Number.isFinite(n))throw new TypeError((name||'Value')+' must be a finite number');
     return n;
