@@ -22,10 +22,10 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 - Optional spoken-result playback using system text-to-speech.
 
 ## Verified CI evidence
-- GitHub Actions run 37 completed successfully.
-- The JavaScript regression suite passed.
-- Android `assembleDebug` completed successfully and a `calculator-apk` artifact was uploaded.
-- That APK predates the newly added History workspace; the History changes need a fresh CI build and device verification.
+- GitHub Actions run 67 completed successfully with 29/29 JavaScript tests passing.
+- Android `assembleDebug` completed successfully and a `calculator-apk` artifact (about 4.9 MB) was uploaded.
+- The run 67 APK includes the History workspace, spoken results, standalone converter, and leap-day duration fix.
+- The artifact is a debug build; it has not been installed or runtime-tested on physical Android/HarmonyOS hardware.
 - This evidence is a CI build only, not an install/runtime test on Android or HarmonyOS hardware.
 
 ## Findings and remaining work
