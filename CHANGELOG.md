@@ -111,4 +111,4 @@
 
 
 ## 2026-12-11 — CI reliability
-- Hardened CI font downloads with HTTP failure checks, bounded retries/timeouts, and asset validation before packaging.
+- Hardened CI font downloads with HTTP failure checks, bounded retries/timeouts, and asset validation before packaging; workflow run 208 passed regression tests and Android debug packaging.
