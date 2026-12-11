@@ -302,7 +302,7 @@ function speakResult(){
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){toast(t('ttsUnavailable'));return}
   if(!S.done||!S.prev||S.prev===t('err')){toast(t('noResult'));return}
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(S.prev.replace(/,/g,'').replace(/\\./g,S.lang==='ar'?' فاصلة ':' point '));
+  var u=new SpeechSynthesisUtterance(S.prev.replace(/,/g,'').replace(/\./g,S.lang==='ar'?' فاصلة ':' point '));
   u.lang=S.lang==='ar'?'ar-EG':'en-US';
   var voices=speechSynthesis.getVoices();
   var voice=voices.find(function(v){return v.lang&&v.lang.toLowerCase().startsWith(S.lang==='ar'?'ar':'en')});
