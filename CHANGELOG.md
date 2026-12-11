@@ -38,3 +38,11 @@
 ## 2026-12-11 — Android speech compile correction
 - Corrected the API 34+ language-switch sensitivity constant to `RecognizerIntent.LANGUAGE_SWITCH_BALANCED` and constrained the auto-switch languages using `EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES`.
 - Root cause confirmed from Gradle compiler output; prior JavaScript regression suite passed. Awaiting a clean Android build after this correction.
+
+## 2026-12-11 — User-directed visual and voice correction
+- Removed the rejected 3D depth styling and its Settings Studio controls; restored a flat visual direction while retaining non-depth personalization.
+- Increased core typography clarity and added an on-screen voice status/transcript line.
+- Native Android recognition now forwards partial speech results to the app, and partial results are requested from the recognizer.
+- Fixed spoken trigonometric phrases so the generated expressions are accepted by the calculator engine; added direct evaluation tests.
+- The expected launcher icon remains pending the exact image reference; the shared-chat URL could not be retrieved.
+- Build run 112 is pending; no APK delivery claim is made for this correction batch.
