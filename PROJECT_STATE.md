@@ -53,3 +53,10 @@
 - Added responsive settings-panel behavior: bottom sheet on phones and centered dialog on larger screens. Added reduced-motion support and retained the flat-depth fallback.
 - Added UI regression checks for the new settings controls and vector icon. Device-level visual verification is still required; do not claim 3D hardware acceleration or physical-device validation until tested.
 - GitHub Actions run 77 succeeded with npm ci, 29/29 tests, and Android assembleDebug; audit reports 0 high/critical and 4 moderate build-time dependency findings in the Capacitor Assets parsing chain.
+
+
+## Bilingual voice and lock-screen access batch — 2026-12-11
+- Extracted spoken-command parsing into voice-command-engine.js, decoupling recognition language from the application UI language. Arabic and English examples include "اتنين جمع اتنين", "اتنين زائد اتنين", and "two plus two". Valid complete expressions are evaluated immediately after recognition; clear/undo commands remain supported.
+- Added Android 14+ native speech recognition integration requesting automatic language detection and balanced language switching constrained to ar-EG and en-US. The existing Capacitor/browser recognizer remains a fallback on devices where the platform recognizer or language-switch capability is unavailable. Recognition depends on device speech service and downloaded language models; runtime validation on the Galaxy S25 is pending.
+- Added a Quick Settings tile and marked MainActivity to show over the keyguard for calculator quick access. The device remains locked; this does not bypass PIN/biometric authentication. Tile behavior and Samsung lock-screen shortcut behavior require physical-device verification.
+- Added parser and Android integration regression tests. Build run 84 verified the preceding premium UI/icon batch; this voice/lock-screen batch awaits its own CI result.
