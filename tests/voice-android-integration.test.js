@@ -8,33 +8,33 @@ const main=fs.readFileSync('native/android/MainActivity.java','utf8');
 const tile=fs.readFileSync('native/android/CalculatorQuickTileService.java','utf8');
 
 test('voice parser is loaded and recognition is independent from app language',()=>{
-  assert.match(html,/voice-command-engine\\.js/);
+  assert.match(html,/voice-command-engine\.js/);
   assert.match(html,/BilingualSpeechRecognition/);
-  assert.match(html,/CalcVoiceCommandEngine\\.parse/);
-  assert.match(html,/locales=\\['ar-EG','en-US'\\]/);
+  assert.match(html,/CalcVoiceCommandEngine\.parse/);
+  assert.match(html,/locales=\['ar-EG','en-US'\]/);
   assert.match(html,/recognizeFallback/);
-  assert.doesNotMatch(html,/navigator\\.language/);
+  assert.doesNotMatch(html,/navigator\.language/);
 });
 test('recognized complete expressions are evaluated immediately',()=>{
-  assert.match(html,/calc\\(command\\.expression\\)/);
-  assert.match(html,/S\\.expr=command\\.expression;S\\.done=false;preview\\(\\);act\\('eq'\\)/);
+  assert.match(html,/calc\(command\.expression\)/);
+  assert.match(html,/S\.expr=command\.expression;S\.done=false;preview\(\);act\('eq'\)/);
 });
 test('Android native recognizer supports automatic language switching on Android 14 and locale fallback below it',()=>{
-  assert.match(plugin,/Build\\.VERSION\\.SDK_INT >= 34/);
-  assert.match(plugin,/EXTRA_LANGUAGE, fallbackLocales\\[localeAttempt\\]/);
+  assert.match(plugin,/Build\.VERSION\.SDK_INT >= 34/);
+  assert.match(plugin,/EXTRA_LANGUAGE, fallbackLocales\[localeAttempt\]/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_DETECTION/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_SWITCH/);
   assert.match(plugin,/ar-EG.*en-US/s);
   assert.match(plugin,/LANGUAGE_SWITCH_BALANCED/);
-  assert.match(plugin,/localeAttempt\\+\\+/);
+  assert.match(plugin,/localeAttempt\+\+/);
 });
 test('custom Capacitor recognizer is registered and permissions are declared',()=>{
-  assert.match(main,/registerPlugin\\(BilingualSpeechRecognitionPlugin\\.class\\)/);
-  assert.match(workflow,/android:name="android\\.permission\\.RECORD_AUDIO"/);
-  assert.match(workflow,/native\\/android/);
+  assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);
+  assert.match(workflow,/android:name="android\.permission\.RECORD_AUDIO"/);
+  assert.match(workflow,/native\/android/);
 });
 test('Quick Settings tile supports lock-screen launch',()=>{
-  assert.match(tile,/isLocked\\(\\)/);
+  assert.match(tile,/isLocked\(\)/);
   assert.match(tile,/startActivity/);
   assert.match(workflow,/android:showWhenLocked="true"/);
   assert.match(workflow,/CalculatorQuickTileService/);
