@@ -2,27 +2,29 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
+const app=fs.readFileSync('app.js','utf8');
+const source=html+'\n'+app;
 const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
 const plugin=fs.readFileSync('native/android/BilingualSpeechRecognitionPlugin.java','utf8');
 const main=fs.readFileSync('native/android/MainActivity.java','utf8');
 const tile=fs.readFileSync('native/android/CalculatorQuickTileService.java','utf8');
 
 test('voice parser is loaded and recognition is independent from app language',()=>{
-  assert.match(html,/voice-command-engine\.js/);
-  assert.match(html,/BilingualSpeechRecognition/);
-  assert.match(html,/CalcVoiceCommandEngine\.parse/);
-  assert.match(html,/locales=\['ar-EG','en-US'\]/);
-  assert.match(html,/recognizeFallback/);
+  assert.match(source,/voice-command-engine\.js/);
+  assert.match(source,/BilingualSpeechRecognition/);
+  assert.match(source,/CalcVoiceCommandEngine\.parse/);
+  assert.match(source,/locales=\['ar-EG','en-US'\]/);
+  assert.match(source,/recognizeFallback/);
 });
 test('unusable native transcripts trigger alternate-language recognition and merge candidates',()=>{
-  assert.match(html,/function hasParsedVoiceCommand\(matches\)/);
-  assert.match(html,/if\(hasParsedVoiceCommand\(nativeMatches\)\)return nativeMatches/);
-  assert.match(html,/return recognizeFallback\(\)\.then\(function\(fallbackMatches\)/);
-  assert.match(html,/combined\.indexOf\(match\)<0\)combined\.push\(match\)/);
+  assert.match(source,/function hasParsedVoiceCommand\(matches\)/);
+  assert.match(source,/if\(hasParsedVoiceCommand\(nativeMatches\)\)return nativeMatches/);
+  assert.match(source,/return recognizeFallback\(\)\.then\(function\(fallbackMatches\)/);
+  assert.match(source,/combined\.indexOf\(match\)<0\)combined\.push\(match\)/);
 });
 test('recognized complete expressions are evaluated immediately',()=>{
-  assert.match(html,/calc\(command\.expression\)/);
-  assert.match(html,/S\.expr=command\.expression;S\.done=false;preview\(\);act\('eq'\)/);
+  assert.match(source,/calc\(command\.expression\)/);
+  assert.match(source,/S\.expr=command\.expression;S\.done=false;preview\(\);act\('eq'\)/);
 });
 test('Android native recognizer supports automatic language switching on Android 14 and locale fallback below it',()=>{
   assert.match(plugin,/Build\.VERSION\.SDK_INT >= 34/);
@@ -34,10 +36,10 @@ test('Android native recognizer supports automatic language switching on Android
   assert.match(plugin,/localeAttempt\+\+/);
   assert.match(plugin,/EXTRA_PARTIAL_RESULTS, true/);
   assert.match(plugin,/notifyListeners\("partialResult", event\)/);
-  assert.match(html,/addListener\('partialResult'/);
-  assert.match(html,/voiceStatus/);
-  assert.match(html,/Android: '\+nativeMessage\+' \| fallback: '\+fallbackMessage/);
-  assert.match(html,/message\+\(detail\?' — '\+detail/);
+  assert.match(source,/addListener\('partialResult'/);
+  assert.match(source,/voiceStatus/);
+  assert.match(source,/Android: '\+nativeMessage\+' \| fallback: '\+fallbackMessage/);
+  assert.match(source,/message\+\(detail\?' — '\+detail/);
 });
 test('custom Capacitor recognizer is registered and permissions are declared',()=>{
   assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);
@@ -66,10 +68,10 @@ test('native Android text-to-speech plugin is registered and supports locale sel
   assert.match(tts,/TextToSpeech\.QUEUE_FLUSH/);
   assert.match(tts,/USAGE_ASSISTANCE_ACCESSIBILITY/);
   assert.match(tts,/isLanguageAvailable\(locale\)/);
-  assert.match(html,/CalcTextToSpeech/);
-  assert.match(html,/function browserSpeakResult\(text,language\)/);
-  assert.match(html,/voices\.find\(function\(v\)\{return v\.lang&&v\.lang\.toLowerCase\(\)\.indexOf\(prefix\)===0\}\)/);
-  assert.match(html,/utterance\.onerror=function\(\)/);
+  assert.match(source,/CalcTextToSpeech/);
+  assert.match(source,/function browserSpeakResult\(text,language\)/);
+  assert.match(source,/voices\.find\(function\(v\)\{return v\.lang&&v\.lang\.toLowerCase\(\)\.indexOf\(prefix\)===0\}\)/);
+  assert.match(source,/utterance\.onerror=function\(\)/);
 });
 test('Android app label is CALC and package identity is stable',()=>{
   assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
