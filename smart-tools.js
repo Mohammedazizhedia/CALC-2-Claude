@@ -29,6 +29,7 @@
   function discount(price,percent){
     var v=number(price,'Price'),p=rate(percent,'Discount');
     if(v<0)throw new RangeError('Price cannot be negative');
+    if(p>100)throw new RangeError('Discount cannot exceed 100%');
     var amount=v*p/100;
     return {original:round(v),percent:p,discount:round(amount),final:round(v-amount),formula:'price − (price × discount percentage ÷ 100)'};
   }
