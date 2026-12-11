@@ -79,3 +79,11 @@
 - Added voice ambiguity protection to avoid executing a calculation when recognition alternatives contain different valid interpretations.
 - Confirmed the debug workflow decodes a fixed signing keystore for each CI build. A one-time reinstall may still be needed if the currently installed app was signed with a different key.
 - Device-level voice accuracy, UI responsiveness and update-in-place behavior remain pending verification.
+
+
+## 2026-12-11 — iPhone/Samsung skins and graphing foundation
+- Added three interface choices: original CALC, iPhone-inspired styling, and Samsung One UI-inspired styling; each choice is stored independently from appearance mode and calculation settings.
+- Added a dedicated Graphing mode for x-based functions, including polynomial and trigonometric expressions, configurable X bounds, optional Y bounds, automatic Y scaling, and DEG/RAD selection.
+- Graph evaluation reuses the strict offline expression parser; arbitrary code execution and eval are not used.
+- Initial scope is one function at a time. Advanced analysis tools and multi-function plots remain on the roadmap.
+- Automated regression and Android debug build verification pending; physical-device rendering remains NOT_TESTED.
