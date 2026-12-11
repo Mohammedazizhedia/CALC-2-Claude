@@ -104,3 +104,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Graph expression and range controls have associated `<label for>` elements. Existing CSS includes visible focus treatment, reduced-motion handling, and safe-area inset support.
 - New regression suite covers these contracts. Workflow 244 completed successfully, including Android debug build and artifact upload (`CALC-v0.1.244-debug`, 6,069,928 bytes).
 - Remaining limitation: source-level assertions do not prove TalkBack announcement quality, focus order, or real device usability. Perform manual TalkBack testing on phone/tablet before claiming full accessibility conformance.
+
+
+## Settings dialog accessibility — 2026-12-11
+- app.js now stores the dialog opener, focuses the close control on open, sets the application background to inert and aria-hidden=true, restores the background on close, and returns focus to the opener (or Settings fallback).
+- Escape closes the dialog. Tab and Shift+Tab are constrained to visible, enabled focusable controls inside the dialog.
+- Added tests/dialog-accessibility.test.js for modal semantics, focus entry, background inertness, forward/reverse focus trapping, focus restoration, and Escape. Updated navigation/settings regression coverage to assert the new behavior.
+- Workflow 249 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads all passed. Artifact CALC-v0.1.249-debug is 6,070,445 bytes (SHA-256 77e8010ddf77463c0b110873a3bc5d24e65b7048fcccc5a65ab30c07b49a1de7).
+- Automated source tests do not prove real keyboard usability or TalkBack announcement order; physical-device verification remains outstanding.
