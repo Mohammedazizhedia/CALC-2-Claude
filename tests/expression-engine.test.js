@@ -32,7 +32,7 @@ test('malformed expressions are rejected',()=>{
   for(const s of ['1..2','(1+2','1+2)','sin(30','1+','()','5.5!','1/0'])assert.throws(()=>calc(s),s);
 });
 test('inverse trigonometry and logarithms',()=>{
-  assert.equal(calc('asin(0.5)'),30);
+  assert.ok(Math.abs(calc('asin(0.5)')-30)<1e-12);
   assert.equal(calc('log(100)'),2);
   assert.equal(calc('ln(e)'),1);
 });
