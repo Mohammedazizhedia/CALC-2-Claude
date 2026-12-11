@@ -205,6 +205,6 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Extract CSS into `styles.css` without changing rule order, media queries, tokens, or font paths.
 - [x] Add CSS packaging and workflow path triggers.
 - [x] Update regression coverage for external stylesheet and app script.
-- [ ] Confirm JavaScript regression suite and Android debug build for CSS extraction.
-- [ ] Perform browser/WebView visual checks on phone and tablet before claiming visual equivalence.
+- [x] Confirm JavaScript regression suite and Android debug build for CSS extraction (workflow run 241 succeeded; debug artifact uploaded).
+- [ ] Perform browser/WebView visual checks on phone and tablet before claiming visual equivalence; CI success does not replace device rendering checks.
 - [ ] Review performance and resource loading; avoid claiming extraction alone improves runtime speed.
