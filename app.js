@@ -239,18 +239,48 @@ function updateModeMenu(){
 $('tabs').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;selectMode(b.dataset.m);
 });
+function closeModeMenu(restoreFocus){
+  $('modeMenuList').hidden=true;
+  $('modeMenuToggle').setAttribute('aria-expanded','false');
+  if(restoreFocus)$('modeMenuToggle').focus();
+}
+function openModeMenu(focusLast){
+  var menu=$('modeMenuList');
+  menu.hidden=false;
+  $('modeMenuToggle').setAttribute('aria-expanded','true');
+  var items=menu.querySelectorAll('[role="menuitem"]:not([disabled])');
+  if(items.length)items[focusLast?items.length-1:0].focus();
+}
 $('modeMenuToggle').addEventListener('click',function(){
-  var menu=$('modeMenuList'),open=menu.hidden;
-  menu.hidden=!open;$('modeMenuToggle').setAttribute('aria-expanded',open?'true':'false');
+  if($('modeMenuList').hidden)openModeMenu(false);
+  else closeModeMenu(false);
+});
+$('modeMenuToggle').addEventListener('keydown',function(e){
+  if($('modeMenuList').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
+    e.preventDefault();openModeMenu(e.key==='ArrowUp');
+  }
+});
+$('modeMenuList').addEventListener('keydown',function(e){
+  var items=Array.prototype.slice.call($('modeMenuList').querySelectorAll('[role="menuitem"]:not([disabled])'));
+  if(!items.length)return;
+  var index=items.indexOf(document.activeElement),next=index;
+  if(e.key==='ArrowDown')next=(index+1)%items.length;
+  else if(e.key==='ArrowUp')next=(index-1+items.length)%items.length;
+  else if(e.key==='Home')next=0;
+  else if(e.key==='End')next=items.length-1;
+  else if(e.key==='Escape'){e.preventDefault();closeModeMenu(true);return}
+  else if(e.key==='Tab'){closeModeMenu(false);return}
+  else return;
+  e.preventDefault();items[next].focus();
 });
 $('modeMenuList').addEventListener('click',function(e){
   var b=e.target.closest('[data-mode-choice]');if(!b)return;
-  selectMode(b.dataset.modeChoice);$('modeMenuList').hidden=true;$('modeMenuToggle').setAttribute('aria-expanded','false');
+  selectMode(b.dataset.modeChoice);closeModeMenu(true);
 });
 $('toolsShortcut').addEventListener('click',function(){selectMode('tools')});
 document.addEventListener('click',function(e){
   if(e.target.closest('.mode-menu'))return;
-  $('modeMenuList').hidden=true;$('modeMenuToggle').setAttribute('aria-expanded','false');
+  if(!$('modeMenuList').hidden)closeModeMenu(false);
 });
 var mq=window.matchMedia('(prefers-color-scheme: dark)');
 var PAL={
