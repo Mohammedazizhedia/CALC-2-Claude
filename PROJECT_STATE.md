@@ -152,3 +152,10 @@
 - Root cause found in the tile service: while locked, it attempted to start MainActivity using getApplicationContext().startActivity(), which Android background-activity-launch restrictions can reject.
 - Replaced that path with TileService.startActivityAndCollapse (PendingIntent overload on Android 14+, Intent overload on older versions), preserving the existing show-on-lock-screen manifest behavior.
 - The launch path is source-corrected and regression-covered; physical verification from the lock screen remains NOT_TESTED. Lock-screen privacy behavior (basic calculator only vs unlock-first) still requires the user's preference.
+
+
+## Tablet layout redesign — 2026-12-11
+- User reported the current tablet presentation was visually poor and requested a substantially more professional redesign, a larger calculation display, and smaller keypad buttons.
+- Updated the responsive presentation layer only: wider tablet canvas, larger display and typography, compact keypad styling, and a dedicated landscape split layout that gives the display its own large column while keeping the keypad organized beside it.
+- Portrait tablets retain a larger result panel above a denser keypad. Calculation/parser behavior, voice flows, graph engine, navigation actions, and persisted settings are not intentionally changed.
+- Automated tests/build and physical tablet verification are pending; do not claim the new appearance is validated until the new APK is installed and checked in portrait and landscape.
