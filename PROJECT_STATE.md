@@ -22,7 +22,7 @@
 - Added persistent calculation history (up to 100 successful results), individual deletion, clear-all, and restore-to-calculator behavior. History uses a dedicated localStorage key and is separate from calculator preferences.
 - Added a speak-result action with Arabic/English locale selection and graceful fallback when device TTS is unavailable.
 - Date duration now uses month-end clamping for leap-day anniversaries; tests cover leap-day and month-end boundaries.
-- Added a pinned `package.json` manifest, a generated lockfile artifact in CI, and `.gitignore` entries for generated Capacitor/Node outputs. The lockfile still needs to be committed after CI exports it.
+- Added a pinned `package.json` manifest, a generated lockfile artifact in CI, and `.gitignore` entries for generated Capacitor/Node outputs. The lockfile is now exported as a CI artifact; it still needs to be committed and the workflow switched to `npm ci`.
 - Added a `tar@8.1.7` npm override after the audit identified a high-severity transitive `tar` issue; the next build must confirm the override resolves it without breaking Capacitor.
 - A separate offline Smart Tools engine now exists in `smart-tools.js`, with Node regression tests in `tests/smart-tools.test.js`.
 - GitHub Actions run 37 completed successfully: JavaScript regression tests passed, Android `assembleDebug` succeeded, and the `calculator-apk` artifact was uploaded. This build predates the History workspace; the latest History changes require their own CI run.
