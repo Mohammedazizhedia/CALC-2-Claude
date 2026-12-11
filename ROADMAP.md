@@ -45,6 +45,6 @@ Finish and verify the new visual system and launcher icon, complete dependency a
 - [x] Improve key/result/navigation typography sizing and weight.
 - [x] Add visible partial voice transcription feedback.
 - [x] Correct spoken trigonometric function syntax and add engine-level regression tests.
-- [ ] Receive and apply the exact previously approved launcher-icon image; current shared-chat URL was inaccessible.
+- [x] Recover and verify the previously approved launcher icon (`icon.svg`) in the run 114 APK.
 - [ ] Validate voice capture, recognition accuracy, and typography visually on the Galaxy S25.
 - [ ] Tune the voice flow based on the actual device test, not CI alone.
