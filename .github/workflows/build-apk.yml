@@ -45,7 +45,7 @@ jobs:
           node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
-          npx cap init Calculator com.mohammed.calculator --web-dir=www
+          npx cap init CALC com.mohammed.calculator --web-dir=www
           npx cap add android
           # Stable DEBUG signing key: debug-only, never use for a production release.
           mkdir -p "$HOME/.android"
@@ -73,10 +73,12 @@ jobs:
           npx capacitor-assets generate --android
           npx cap sync
           cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/CALC-v0.1.${GITHUB_RUN_NUMBER}-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: calculator-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: CALC-v0.1-${{ github.run_number }}-debug
+          path: android/app/build/outputs/apk/debug/CALC-v*-debug.apk
           retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
