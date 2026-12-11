@@ -123,3 +123,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Rebuild after the final signature-casing update and rerun regression tests.
 - [ ] Improve intermittent speech-to-text accuracy without regressing Arabic/English recognition.
 - [ ] Physical-device verification of Back navigation, all Settings controls, TTS naturalness/duplication, and speech recognition remains required.
+
+
+## 2026-12-11 17:30 — intermittent speech recognition quality
+- [x] Add parser-aware detection of unusable native recognition candidates.
+- [x] Retry through the alternate Arabic/English recognition path only when native candidates do not form a valid CALC voice command.
+- [x] Merge unique native and fallback candidates so either language service can supply a usable transcript.
+- [ ] Verify Arabic and English speech on the user's Android device, including mixed-language speech and noisy environments.
