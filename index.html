@@ -263,13 +263,68 @@ body[data-t="black"] .panel .settings-section-title span,body[data-t="white"] .p
 body[data-t="black"] .mic.on,body[data-t="white"] .mic.on{background:var(--ac)!important;color:var(--eqtx)!important}
 body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!important;color:var(--eqtx)!important}
 
+
+#graph{flex:1;min-height:0;overflow-y:auto;display:none;flex-direction:column;gap:12px}
+[data-mode=graph] #graph{display:flex}
+[data-mode=graph] #calc,[data-mode=graph] #conv,[data-mode=graph] #tools,[data-mode=graph] #history{display:none}
+.graph-panel{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:22px;background:var(--sur);min-width:0}
+.graph-panel h2{margin:0;font-size:1.05rem}
+.graph-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.graph-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.graph-field label{font-size:.78rem;color:var(--mut);font-weight:700}
+.graph-field input{width:100%;min-width:0;min-height:44px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--key);color:var(--tx);font:inherit;direction:ltr;text-align:left}
+.graph-field.expression{grid-column:1/-1}
+.graph-field.expression input{font-size:1.08rem;font-weight:700}
+.graph-actions{display:flex;gap:8px;align-items:center}
+.graph-submit,.graph-angle{min-height:46px;border:0;border-radius:13px;padding:9px 16px;background:var(--ac);color:var(--eqtx);font:inherit;font-weight:800}
+.graph-angle{background:var(--opbg);color:var(--ac2);border:1px solid var(--line);min-width:78px}
+.graph-canvas-wrap{position:relative;min-height:260px;height:clamp(260px,43vh,440px);overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--sur)}
+#graphCanvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.graph-status{min-height:1.4em;color:var(--mut);font-size:.82rem;line-height:1.5}
+.graph-help{font-size:.78rem;color:var(--mut);line-height:1.55}
+@media(max-width:520px){.graph-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-canvas-wrap{height:38vh;min-height:240px}}
+/* Optional device-inspired interface skins; independent of calculation mode and accent. */
+body[data-skin="iphone"]{--bg:#F2F2F7;--sur:#FFFFFF;--key:#E5E5EA;--fnbg:#E5E5EA;--line:#D1D1D6;--tx:#1C1C1E;--mut:#636366;--ac:#007AFF;--eqtx:#FFFFFF;--opbg:#DCEBFF;--ac2:#0062CC}
+body[data-skin="iphone"]{background:#F2F2F7!important;color:#1C1C1E!important}
+body[data-skin="iphone"]::before{display:none}
+body[data-skin="iphone"] .screen,body[data-skin="iphone"] .toolbox,body[data-skin="iphone"] .toolresult,body[data-skin="iphone"] .hist-item,body[data-skin="iphone"] .graph-panel{background:rgba(255,255,255,.96)!important;border:1px solid #D1D1D6!important;box-shadow:0 2px 10px rgba(0,0,0,.045)!important;backdrop-filter:blur(18px)}
+body[data-skin="iphone"] .k{background:#E5E5EA!important;color:#1C1C1E!important;border:0!important;border-radius:50%!important;box-shadow:none!important}
+body[data-skin="iphone"] .k.op,body[data-skin="iphone"] .k.fn{background:#DCEBFF!important;color:#0062CC!important}
+body[data-skin="iphone"] .k.eq,body[data-skin="iphone"] .tabs button.on,body[data-skin="iphone"] .toolcats button.on{background:#007AFF!important;color:#FFF!important}
+body[data-skin="iphone"] .k.cl{background:#FFE5E5!important;color:#D70015!important}
+body[data-skin="iphone"] .ib,body[data-skin="iphone"] .mic,body[data-skin="iphone"] .speak{background:#FFFFFF!important;color:#007AFF!important;border:1px solid #D1D1D6!important;box-shadow:none!important}
+body[data-skin="iphone"] .panel{background:rgba(249,249,251,.98)!important;border-color:#D1D1D6!important}
+body[data-skin="iphone"] .row{background:#FFFFFF!important;border-color:#E5E5EA!important}
+body[data-skin="iphone"] .graph-submit{background:#007AFF}
+body[data-skin="samsung"]{--bg:#F4F5FA;--sur:#FFFFFF;--key:#E8EAF2;--fnbg:#E8EAF2;--line:#D8DCE8;--tx:#171923;--mut:#5D6374;--ac:#4967D5;--eqtx:#FFFFFF;--opbg:#E0E6FF;--ac2:#354FAE}
+body[data-skin="samsung"]{background:linear-gradient(160deg,#F8F9FF,#EDF0F8)!important;color:#171923!important}
+body[data-skin="samsung"]::before{display:none}
+body[data-skin="samsung"] .screen,body[data-skin="samsung"] .toolbox,body[data-skin="samsung"] .toolresult,body[data-skin="samsung"] .hist-item,body[data-skin="samsung"] .graph-panel{background:#FFFFFF!important;border:1px solid #DDE1ED!important;border-radius:28px!important;box-shadow:0 5px 18px rgba(42,55,105,.07)!important}
+body[data-skin="samsung"] .k{background:#E8EAF2!important;color:#171923!important;border:1px solid transparent!important;border-radius:18px!important;box-shadow:none!important}
+body[data-skin="samsung"] .k.op,body[data-skin="samsung"] .k.fn{background:#E0E6FF!important;color:#354FAE!important}
+body[data-skin="samsung"] .k.eq,body[data-skin="samsung"] .tabs button.on,body[data-skin="samsung"] .toolcats button.on{background:#4967D5!important;color:#FFF!important}
+body[data-skin="samsung"] .k.cl{background:#FCE8EC!important;color:#B4233D!important}
+body[data-skin="samsung"] .ib,body[data-skin="samsung"] .mic,body[data-skin="samsung"] .speak{background:#FFFFFF!important;color:#354FAE!important;border:1px solid #DDE1ED!important;box-shadow:0 3px 10px rgba(42,55,105,.06)!important}
+body[data-skin="samsung"] .panel{background:#F8F9FD!important;border-color:#DDE1ED!important}
+body[data-skin="samsung"] .row{background:#FFFFFF!important;border-color:#E0E4EF!important}
+body[data-skin="samsung"] .graph-submit{background:#4967D5}
+@media(prefers-color-scheme:dark){
+ body[data-skin="iphone"][data-t="dark"]{background:#000!important;color:#F5F5F7!important}
+ body[data-skin="iphone"][data-t="dark"] .screen,body[data-skin="iphone"][data-t="dark"] .toolbox,body[data-skin="iphone"][data-t="dark"] .toolresult,body[data-skin="iphone"][data-t="dark"] .hist-item,body[data-skin="iphone"][data-t="dark"] .graph-panel,body[data-skin="iphone"][data-t="dark"] .panel{background:#1C1C1E!important;border-color:#38383A!important;color:#F5F5F7!important}
+ body[data-skin="iphone"][data-t="dark"] .k{background:#2C2C2E!important;color:#F5F5F7!important}
+ body[data-skin="iphone"][data-t="dark"] .k.op,body[data-skin="iphone"][data-t="dark"] .k.fn{background:#303A4A!important;color:#64A8FF!important}
+ body[data-skin="samsung"][data-t="dark"]{background:linear-gradient(160deg,#151A2B,#0D1020)!important;color:#F3F4FA!important}
+ body[data-skin="samsung"][data-t="dark"] .screen,body[data-skin="samsung"][data-t="dark"] .toolbox,body[data-skin="samsung"][data-t="dark"] .toolresult,body[data-skin="samsung"][data-t="dark"] .hist-item,body[data-skin="samsung"][data-t="dark"] .graph-panel,body[data-skin="samsung"][data-t="dark"] .panel{background:#1A2033!important;border-color:#303A58!important;color:#F3F4FA!important}
+ body[data-skin="samsung"][data-t="dark"] .k{background:#252D46!important;color:#F3F4FA!important}
+ body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t="dark"] .k.fn{background:#303B60!important;color:#C4D0FF!important}
+}
 </style>
 </head>
 <body data-t="dark" data-mode="std">
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="settings-head"><div><h2 id="settingsTitle" data-i="settings"></h2><p data-i="settingsIntro"></p></div><button class="settings-close" id="settingsClose" type="button" aria-label="Close">×</button></div>
-  <section class="settings-section"><div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div><div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div><div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div><div class="row"><b data-i="finish"></b><div class="seg" id="sFinish"></div></div></section>
+  <section class="settings-section"><div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div><div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div><div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div><div class="row"><b data-i="finish"></b><div class="seg" id="sFinish"></div></div><div class="row"><b data-i="skin"></b><div class="seg" id="sSkin"></div></div></section>
   
   <section class="settings-section"><div class="settings-section-title"><span>◈</span><b data-i="layoutGroup"></b></div><div class="row"><b data-i="shape"></b><div class="seg" id="sShape"></div></div><div class="row"><b data-i="density"></b><div class="seg" id="sDensity"></div></div><div class="row"><b data-i="motion"></b><div class="seg" id="sMotion"></div></div><div class="row"><b data-i="haptics"></b><div class="seg" id="sHaptics"></div></div><div class="row"><b data-i="voiceControls"></b><div class="seg" id="sVoice"></div></div></section>
   <section class="settings-section"><div class="settings-section-title"><span>Aa</span><b data-i="personalGroup"></b></div><div class="row"><b data-i="font"></b><div class="seg" id="sFont"></div></div><div class="row"><b data-i="fontSize"></b><div class="seg" id="sFontSize"></div></div><div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div></section>
@@ -283,6 +338,7 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
       <button data-m="conv" data-i="conv" tabindex="-1"></button>
       <button data-m="tools" data-i="tools" tabindex="-1"></button>
       <button data-m="history" data-i="history" tabindex="-1"></button>
+      <button data-m="graph" data-i="graph" tabindex="-1"></button>
     </nav>
     <div class="top-actions">
       <div class="mode-menu">
@@ -292,6 +348,7 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
           <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
           <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
           <button type="button" data-mode-choice="history" data-i="history" role="menuitem"></button>
+          <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
         </div>
       </div>
       <button class="ib" id="toolsShortcut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></svg><span data-i="tools"></span></button>
@@ -309,6 +366,24 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
     <div class="pads"><div class="sci" id="sci"></div><div class="std" id="std"></div></div>
   </section>
 
+  <section id="graph" aria-labelledby="graphHeading">
+    <div class="graph-panel">
+      <h2 id="graphHeading" data-i="graphTitle"></h2>
+      <form id="graphForm">
+        <div class="graph-fields">
+          <div class="graph-field expression"><label for="graphExpr" data-i="graphExpression"></label><input id="graphExpr" name="expression" type="text" value="x^2" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="graphHelp"></div>
+          <div class="graph-field"><label for="graphXMin" data-i="graphXMin"></label><input id="graphXMin" type="number" value="-10" step="any"></div>
+          <div class="graph-field"><label for="graphXMax" data-i="graphXMax"></label><input id="graphXMax" type="number" value="10" step="any"></div>
+          <div class="graph-field"><label for="graphYMin" data-i="graphYMin"></label><input id="graphYMin" type="number" placeholder="Auto" step="any"></div>
+          <div class="graph-field"><label for="graphYMax" data-i="graphYMax"></label><input id="graphYMax" type="number" placeholder="Auto" step="any"></div>
+        </div>
+        <div class="graph-actions"><button class="graph-submit" type="submit" data-i="graphDraw"></button><button class="graph-angle" id="graphAngle" type="button">DEG</button></div>
+      </form>
+      <div class="graph-canvas-wrap"><canvas id="graphCanvas" role="img" aria-label="Function graph"></canvas></div>
+      <div class="graph-status" id="graphStatus" aria-live="polite"></div>
+      <div class="graph-help" id="graphHelp" data-i="graphHelp"></div>
+    </div>
+  </section>
   <section id="tools">
     <div class="toolcats" id="toolcats"></div>
     <div class="toolbox" id="toolbox"></div>
@@ -332,6 +407,7 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
 <script src="voice-command-engine.js"></script>
 <script src="smart-tools.js"></script>
 <script src="converter-engine.js"></script>
+<script src="graph-engine.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -345,10 +421,10 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'CALC',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',voiceAmbiguous:'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',black:'أسود حقيقي',white:'أبيض ناصع',finish:'تشطيب الألوان',finishNormal:'عادي',finishMatte:'مطفي',finishGloss:'لامع',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',haptics:'الاهتزاز اللمسي',hapticsOn:'مفعل',hapticsOff:'متوقف',voiceControls:'إظهار أزرار الصوت والميكروفون',voiceOn:'إظهار',voiceOff:'إخفاء',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
- en:{title:'CALC',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",voiceAmbiguous:'I heard more than one possible number or command. Please repeat it clearly.',heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',black:'Pure Black',white:'Pure White',finish:'Color finish',finishNormal:'Standard',finishMatte:'Matte',finishGloss:'Glossy',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',haptics:'Haptic feedback',hapticsOn:'On',hapticsOff:'Off',voiceControls:'Show microphone and speaker controls',voiceOn:'Show',voiceOff:'Hide',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
+ ar:{title:'CALC',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',graph:'الرسم البياني',graphTitle:'رسم الدوال وتحليلها',graphExpression:'الدالة بدلالة x',graphXMin:'أقل قيمة لـ X',graphXMax:'أكبر قيمة لـ X',graphYMin:'أقل قيمة لـ Y (اختياري)',graphYMax:'أكبر قيمة لـ Y (اختياري)',graphDraw:'ارسم الدالة',graphHelp:'اكتب دالة مثل x^2 أو sin(x) أو 2x+1. استخدم زر DEG/RAD لتغيير وحدة الزوايا. اترك حدود Y فارغة للضبط التلقائي.',skin:'نمط الواجهة',skinCalc:'CALC الأصلي',skinIphone:'نمط iPhone',skinSamsung:'نمط Samsung',graphInvalid:'تعذر رسم الدالة. راجع الصيغة والحدود.',graphDone:'تم رسم الدالة',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',voiceAmbiguous:'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',black:'أسود حقيقي',white:'أبيض ناصع',finish:'تشطيب الألوان',finishNormal:'عادي',finishMatte:'مطفي',finishGloss:'لامع',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',haptics:'الاهتزاز اللمسي',hapticsOn:'مفعل',hapticsOff:'متوقف',voiceControls:'إظهار أزرار الصوت والميكروفون',voiceOn:'إظهار',voiceOff:'إخفاء',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
+ en:{title:'CALC',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',graph:'Graphing',graphTitle:'Function graphing',graphExpression:'Function of x',graphXMin:'X minimum',graphXMax:'X maximum',graphYMin:'Y minimum (optional)',graphYMax:'Y maximum (optional)',graphDraw:'Plot function',graphHelp:'Enter a function such as x^2, sin(x), or 2x+1. Use DEG/RAD to change angle units. Leave Y limits blank for automatic scaling.',skin:'Interface style',skinCalc:'CALC original',skinIphone:'iPhone style',skinSamsung:'Samsung style',graphInvalid:'Could not plot the function. Check the expression and ranges.',graphDone:'Function plotted',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",voiceAmbiguous:'I heard more than one possible number or command. Please repeat it clearly.',heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',black:'Pure Black',white:'Pure White',finish:'Color finish',finishNormal:'Standard',finishMatte:'Matte',finishGloss:'Glossy',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',haptics:'Haptic feedback',hapticsOn:'On',hapticsOff:'Off',voiceControls:'Show microphone and speaker controls',voiceOn:'Show',voiceOff:'Hide',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
 };
-var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0,shape:'balanced',density:'comfortable',motion:true,fontSize:'normal',finish:ls('calcFinish')||'normal',haptics:ls('calcHaptics')!=='off',voiceControls:ls('calcVoiceControls')!=='off'};
+var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',skin:'calc',accent:'default',font:0,shape:'balanced',density:'comfortable',motion:true,fontSize:'normal',finish:ls('calcFinish')||'normal',haptics:ls('calcHaptics')!=='off',voiceControls:ls('calcVoiceControls')!=='off'};
 var historyItems=[];
 try{historyItems=JSON.parse(ls('calcHistoryV1')||'[]');if(!Array.isArray(historyItems))historyItems=[]}catch(e){historyItems=[]}
 function saveHistory(){ls('calcHistoryV1',JSON.stringify(historyItems))}
@@ -401,7 +477,7 @@ document.querySelector('.pads').addEventListener('click',function(e){
   var v=b.dataset.v;acts[v]?act(v):insert(v);
 });
 document.addEventListener('keydown',function(e){
-  if(document.body.dataset.mode==='conv'||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(document.body.dataset.mode==='conv'||document.body.dataset.mode==='graph'||/INPUT|SELECT/.test(e.target.tagName))return;
   var k=e.key,m={'-':'−','*':'×','/':'÷',',':'.'};
   if(/^[0-9.+()^!%]$/.test(k)||m[k]){e.preventDefault();insert(m[k]||k)}
   else if(k==='Enter'||k==='='){e.preventDefault();act('eq')}
@@ -561,6 +637,7 @@ function selectMode(mode){
   document.body.dataset.mode=mode;
   [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===tab)});
   if(mode==='history')renderHistory();
+  if(mode==='graph')drawGraph();
   updateModeMenu();
 }
 function updateModeMenu(){
@@ -605,7 +682,7 @@ var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
 var FONTS=[['"Cairo",'+FS,'Cairo'],['"Tajawal",'+FS,'Tajawal'],['"Amiri",serif','Amiri'],[FS,'النظام|System'],['"IBM Plex Sans Arabic",'+FS,'IBM Plex']].map(function(f){return f.length===2?[f[0],f[0],f[1]]:f});
 function applyTheme(){
   var dk=S.theme==='system'?mq.matches:S.theme==='dark',black=S.accent==='black',white=S.accent==='white',k=black?'b':white?'w':(dk?'d':'l'),n=NEU[k],a=PAL[S.accent][dk?'d':'l'],st=document.body.style;
-  document.body.dataset.t=black?'black':white?'white':(dk?'dark':'light');document.body.dataset.finish=S.finish;document.body.dataset.shape=S.shape;document.body.dataset.density=S.density;document.body.dataset.motion=S.motion?'on':'off';document.documentElement.style.setProperty('--ui-scale',S.fontSize==='small'?.92:S.fontSize==='large'?1.1:1);
+  document.body.dataset.t=black?'black':white?'white':(dk?'dark':'light');document.body.dataset.skin=S.skin;document.body.dataset.finish=S.finish;document.body.dataset.shape=S.shape;document.body.dataset.density=S.density;document.body.dataset.motion=S.motion?'on':'off';document.documentElement.style.setProperty('--ui-scale',S.fontSize==='small'?.92:S.fontSize==='large'?1.1:1);
   var v={'--bg':n.bg,'--sur':n.sur,'--key':n.sv,'--fnbg':n.sv,'--line':n.line,'--tx':n.tx,'--mut':n.mut,'--clbg':n.clbg,'--cltx':n.cltx,'--ac':a[0],'--eqtx':a[1],'--opbg':a[2],'--ac2':a[3]};
   for(var p in v)st.setProperty(p,v[p]);
   st.fontFamily=FONTS[S.font][0];
@@ -615,7 +692,8 @@ if(mq.addEventListener)mq.addEventListener('change',function(){if(S.theme==='sys
 function seg(id,items,cur,fn){var h=$(id);h.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[1];b.className=it[0]===cur?'on':'';b.onclick=function(){fn(it[0])};h.appendChild(b)})}
 function buildSettings(){
   seg('sMode',[['system',t('system')],['light',t('light')],['dark',t('dark')]],S.theme,function(v){S.theme=v;ls('calcTheme',v);applyTheme();buildSettings()});
-  seg('sFinish',[['normal',t('finishNormal')],['matte',t('finishMatte')],['gloss',t('finishGloss')]],S.finish,function(v){S.finish=v;ls('calcFinish',v);applyTheme();buildSettings()});;
+  seg('sFinish',[['normal',t('finishNormal')],['matte',t('finishMatte')],['gloss',t('finishGloss')]],S.finish,function(v){S.finish=v;ls('calcFinish',v);applyTheme();buildSettings()});
+  seg('sSkin',[['calc',t('skinCalc')],['iphone',t('skinIphone')],['samsung',t('skinSamsung')]],S.skin,function(v){S.skin=v;ls('calcSkin',v);applyTheme();buildSettings()});
   var d=$('sAcc');d.innerHTML='';
   Object.keys(PAL).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='dot'+(k===S.accent?' on':'');b.style.background=PAL[k].l[0];b.setAttribute('aria-label',nm(AN[k]));b.onclick=function(){S.accent=k;ls('calcAccent',k);applyTheme();buildSettings()};d.appendChild(b)});
   seg('sShape',[['soft',t('shapeSoft')],['balanced',t('shapeBalanced')],['round',t('shapeRound')]],S.shape,function(v){S.shape=v;ls('calcShape',v);applyTheme();buildSettings()});
@@ -666,6 +744,60 @@ window.calcHandleBack=function(){
   return false;
 };
 
+
+/* ---------- Safe offline graph plotting ---------- */
+function graphMessage(message){$('graphStatus').textContent=message}
+function drawGraph(){
+  var canvas=$('graphCanvas'),wrap=canvas&&canvas.parentElement;if(!canvas||!wrap||document.body.dataset.mode!=='graph')return;
+  var rect=wrap.getBoundingClientRect();if(rect.width<20||rect.height<20)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2),w=Math.round(rect.width*dpr),hgt=Math.round(rect.height*dpr);
+  canvas.width=w;canvas.height=hgt;
+  var ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var width=rect.width,height=rect.height,cs=getComputedStyle(document.body);
+  var surface=cs.getPropertyValue('--sur').trim()||'#fff',line=cs.getPropertyValue('--line').trim()||'#888',mut=cs.getPropertyValue('--mut').trim()||'#555',accent=cs.getPropertyValue('--ac').trim()||'#2878d0';
+  ctx.clearRect(0,0,width,height);ctx.fillStyle=surface;ctx.fillRect(0,0,width,height);
+  var xmin=Number($('graphXMin').value),xmax=Number($('graphXMax').value),yminText=$('graphYMin').value.trim(),ymaxText=$('graphYMax').value.trim();
+  try{
+    var result=window.CalcGraphEngine.sample($('graphExpr').value,{xMin:xmin,xMax:xmax,degrees:S.deg,points:720});
+    var ys=result.points.filter(function(p){return p&&Number.isFinite(p.y)}).map(function(p){return p.y}).sort(function(a,b){return a-b});
+    if(!ys.length)throw new Error('No finite values');
+    var ymin=yminText===''?ys[Math.floor((ys.length-1)*.04)]:Number(yminText);
+    var ymax=ymaxText===''?ys[Math.floor((ys.length-1)*.96)]:Number(ymaxText);
+    if(!Number.isFinite(ymin)||!Number.isFinite(ymax)||ymin>=ymax)throw new Error('Invalid Y range');
+    if(Math.abs(ymax-ymin)<1e-12){ymin-=1;ymax+=1}
+    var pad={l:48,r:14,t:16,b:34},pw=width-pad.l-pad.r,ph=height-pad.t-pad.b;
+    function px(x){return pad.l+(x-xmin)/(xmax-xmin)*pw}
+    function py(y){return pad.t+(ymax-y)/(ymax-ymin)*ph}
+    ctx.strokeStyle=line;ctx.lineWidth=1;ctx.globalAlpha=.7;
+    for(var i=0;i<=10;i++){
+      var gx=pad.l+pw*i/10,gy=pad.t+ph*i/10;
+      ctx.beginPath();ctx.moveTo(gx,pad.t);ctx.lineTo(gx,pad.t+ph);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(pad.l,gy);ctx.lineTo(pad.l+pw,gy);ctx.stroke();
+    }
+    ctx.globalAlpha=1;ctx.fillStyle=mut;ctx.font='11px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+    for(var xi=0;xi<=5;xi++){var xv=xmin+(xmax-xmin)*xi/5;ctx.fillText(Number(xv.toPrecision(4)).toString(),px(xv),pad.t+ph+7)}
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(var yi=0;yi<=5;yi++){var yv=ymin+(ymax-ymin)*yi/5;ctx.fillText(Number(yv.toPrecision(4)).toString(),pad.l-7,py(yv))}
+    ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,pw,ph);ctx.clip();
+    if(xmin<=0&&xmax>=0){ctx.strokeStyle=mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px(0),pad.t);ctx.lineTo(px(0),pad.t+ph);ctx.stroke()}
+    if(ymin<=0&&ymax>=0){ctx.strokeStyle=mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad.l,py(0));ctx.lineTo(pad.l+pw,py(0));ctx.stroke()}
+    ctx.strokeStyle=accent;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+    var started=false,prev=null;
+    result.points.forEach(function(p){
+      if(!p||p.y<ymin-(ymax-ymin)*2||p.y>ymax+(ymax-ymin)*2){started=false;prev=null;return}
+      if(prev&&Math.abs(p.y-prev.y)>(ymax-ymin)*1.15){started=false}
+      if(!started){ctx.moveTo(px(p.x),py(p.y));started=true}else ctx.lineTo(px(p.x),py(p.y));
+      prev=p;
+    });
+    ctx.stroke();ctx.restore();
+    graphMessage(t('graphDone')+' · '+result.validCount+' / '+result.points.length+' '+(S.lang==='ar'?'نقطة':'samples'));
+    canvas.setAttribute('aria-label',$('graphExpr').value+' '+(S.lang==='ar'?'مرسوم على المحاور':'plotted on axes'));
+  }catch(error){graphMessage(t('graphInvalid')+(error&&error.message?' — '+error.message:''));ctx.fillStyle=mut;ctx.font='14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t('graphInvalid'),width/2,height/2)}
+}
+$('graphForm').addEventListener('submit',function(e){e.preventDefault();drawGraph()});
+$('graphAngle').addEventListener('click',function(){S.deg=!S.deg;$('graphAngle').textContent=S.deg?'DEG':'RAD';document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';drawGraph()});
+window.addEventListener('resize',function(){if(document.body.dataset.mode==='graph')drawGraph()});
+
 /* ---------- Converter: base = x*a + b ---------- */
 var CC=window.CalcConverter,C=CC.categories;
 var ci=0,last='A';
@@ -695,7 +827,7 @@ function applyLang(){
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
   document.title=t('title');$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));
   $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));
-  applyTheme();applyVoiceControls();updateModeMenu();labels();if(document.body.dataset.mode==='history')renderHistory();if(!$('sheet').hidden)buildSettings();
+  applyTheme();applyVoiceControls();updateModeMenu();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
 }
 
 
@@ -746,7 +878,7 @@ function initSmartTools(){if(!ST){$('toolbox').textContent='Smart Tools engine u
 
 /* ---------- Init ---------- */
 S.lang=ls('calcLang')||((navigator.language||'en').slice(0,2)==='ar'?'ar':'en');S.voiceControls=ls('calcVoiceControls')!=='off';
-S.theme=['system','light','dark'].indexOf(ls('calcTheme'))>=0?ls('calcTheme'):'dark';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'amber';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));ls('calcDepth','off');S.shape=['soft','balanced','round'].indexOf(ls('calcShape'))>=0?ls('calcShape'):'balanced';S.density=ls('calcDensity')==='compact'?'compact':'comfortable';S.motion=ls('calcMotion')!=='off';S.fontSize=['small','normal','large'].indexOf(ls('calcFontSize'))>=0?ls('calcFontSize'):'normal';
+S.theme=['system','light','dark'].indexOf(ls('calcTheme'))>=0?ls('calcTheme'):'dark';S.skin=['calc','iphone','samsung'].indexOf(ls('calcSkin'))>=0?ls('calcSkin'):'calc';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'amber';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));ls('calcDepth','off');S.shape=['soft','balanced','round'].indexOf(ls('calcShape'))>=0?ls('calcShape'):'balanced';S.density=ls('calcDensity')==='compact'?'compact':'comfortable';S.motion=ls('calcMotion')!=='off';S.fontSize=['small','normal','large'].indexOf(ls('calcFontSize'))>=0?ls('calcFontSize'):'normal';
 $('set').innerHTML=IC.gear;
 $('mic').innerHTML=IC.mic;
 setCat(0);initSmartTools();applyLang();applyVoiceControls();updateModeMenu();renderHistory();render();
