@@ -373,9 +373,8 @@ function labels(){
 }
 function fill(sel,i){sel.innerHTML='';C[ci][1].forEach(function(u,j){var o=document.createElement('option');o.value=j;sel.appendChild(o)});sel.value=i}
 function setCat(i){ci=i;fill($('uA'),0);fill($('uB'),1);[].forEach.call($('cats').children,function(b,k){b.classList.toggle('on',k===i)});labels();last='A';$('vA').value='1';conv()}
-function fo(v){if(!isFinite(v))return'';if(v===0)return'0';var a=Math.abs(v);return(a>=1e12||a<1e-6)?v.toExponential(5):String(parseFloat(v.toPrecision(10)))}
 function conv(){
-  var s=last,d=s==='A'?'B':'A',us=C[ci][1][$('u'+s).value],ud=C[ci][1][$('u'+d).value];
+  var s=last,d=s==='A'?'B':'A';
   var x=$('v'+s).value;
   if(String(x||'').trim()===''){$('v'+d).value='';return}
   try{$('v'+d).value=CC.format(CC.convert(x,ci,Number($('u'+s).value),Number($('u'+d).value)))}catch(e){$('v'+d).value=''}
