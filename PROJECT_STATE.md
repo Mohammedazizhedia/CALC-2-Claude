@@ -71,3 +71,10 @@
 - Added a native Android TextToSpeech Capacitor plugin and routed result speech through it first, retaining browser speech as fallback.
 - Improved native Arabic/English speech-recognition fallback: Android 14+ attempts automatic language detection first, then explicit ar-EG and en-US recognition if needed; older Android versions use explicit locale fallback.
 - Status: source changes committed; device microphone permissions, installed Arabic/English speech services, TTS voice availability, pronunciation quality, and actual hardware operation remain NOT_TESTED until exercised on the user's Android device.
+
+
+## Haptic feedback implementation (2026-12-11)
+- Added a native Android Capacitor haptics plugin using Android View.performHapticFeedback, which follows the device's system haptic setting without requesting vibration permission.
+- Added light key-tap feedback, confirmation feedback after successful calculations, and a distinct rejection feedback for calculation errors; browser vibration is a fallback only when the native plugin is unavailable or fails.
+- Added a persistent Arabic/English Haptic Feedback toggle in Settings Studio; enabled by default and independently switchable.
+- Status: implementation committed; Android build and physical-device haptic response still require validation. Actual strength/pattern depends on device hardware and system settings.
