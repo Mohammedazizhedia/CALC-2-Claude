@@ -29,6 +29,10 @@ test('installment with reducing-balance interest',()=>{
   assert.equal(r.monthlyPayment,1066.19);
   assert.ok(r.totalPaid>12000);
 });
+test('empty numeric fields are rejected instead of treated as zero',()=>{
+  assert.throws(()=>T.percentageOf('',10),TypeError);
+  assert.throws(()=>T.tax(1000,''),TypeError);
+});
 test('invalid finance inputs are rejected',()=>{
   assert.throws(()=>T.installment({principal:100,downPayment:100,months:2}),RangeError);
   assert.throws(()=>T.priceFromMargin(100,100),RangeError);
