@@ -25,9 +25,11 @@
 - [x] Remove rejected 3D/depth UI treatment.
 - [x] Set Android display label to CALC in the CI project initialization.
 - [x] Give each CI APK a versioned, product-named artifact filename.
+- [x] Add the CI-generated version string to the Settings Studio footer.
 - [ ] Recover and compare the earlier accepted overall app design; current visual work is not approved.
 - [ ] Inspect the next APK's launcher resources and verify the generated icon matches `icon.svg`.
-- [ ] Verify the next APK's displayed app label, versionName, versionCode and artifact filename.
+- [x] Verify Run 122 completed and its APK filename is `CALC-v0.1.122-debug.apk`.
+- [ ] Verify the next APK's rendered app label and in-app version footer on a device.
 - [ ] Validate typography, contrast, accessibility and responsive layouts on phone/tablet.
 - [ ] Verify voice recognition and TTS on actual Android devices.
 
