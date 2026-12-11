@@ -266,3 +266,12 @@
 - Added localized Arabic/English accessible names and `aria-pressed` degree/radian state for the scientific keypad angle toggle and graph angle toggle; state refreshes when toggled or language changes.
 - Debug artifact: `CALC-v0.1.263-debug`, 6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`.
 - Physical TalkBack and device verification remain NOT_TESTED.
+
+## Accessibility batch — Workflow 265 (2026-12-11)
+- Added localized Arabic/English accessible names for scientific keypad functions: trigonometric and inverse-trigonometric functions, parentheses, π, Euler's constant, logarithms, square root, powers, factorial, reciprocal, and exponential functions.
+- Unknown keys retain the existing raw-value fallback rather than receiving a fabricated label.
+- Added regression assertions for representative localized function labels and fallback behavior.
+- Workflow 265 (`48899471063`) completed successfully: JavaScript regression suite passed, Android debug build succeeded, and artifacts uploaded.
+- Debug APK artifact: `CALC-v0.1.265-debug`, 6,071,785 bytes. GitHub artifact archive digest: `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552` (this is the artifact archive digest, not a separately extracted APK digest).
+- Physical TalkBack, device rendering, and actual tablet/phone interaction remain NOT_TESTED.
+- Active branch remains `feature/smart-tools-foundation`; `main` was not modified. At verification, `main` was `974289718e0cccd0271743f6be2f2ee45f1f1aa4`; feature branch comparison: 418 ahead, 12 behind (diverged).
