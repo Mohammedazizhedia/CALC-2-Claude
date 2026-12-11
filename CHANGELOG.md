@@ -118,3 +118,9 @@
 - Moved the app's inline JavaScript into a dedicated `app.js` file without converting it to ES modules or changing the global engine loading model.
 - Reduced `index.html` from approximately 85.6 KB to 43.6 KB; extracted application logic is approximately 42.0 KB.
 - Updated Android asset packaging and regression coverage. JavaScript tests passed in workflow run 232; Android debug build status pending final workflow completion.
+
+
+## CSS modularization — 2026-12-11
+- Moved the 36 KB embedded CSS block into `styles.css` without changing its contents or rule order.
+- Reduced `index.html` to approximately 7.4 KB; it now references `styles.css` and `app.js` as external assets.
+- Updated Android asset packaging, CSS workflow triggers, and regression tests. CI verification pending.
