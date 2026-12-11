@@ -94,3 +94,10 @@
 - Multiple curves are plotted together with a distinct color per curve and a matching legend.
 - Automatic Y-axis range now considers all plotted curves together.
 - Regression and Android build verification pending; physical-device visual validation remains NOT_TESTED.
+
+
+## 2026-12-11 — tablet-first professional layout
+- Expanded the tablet app canvas and redesigned the calculator screen to give the expression/result display substantially more space.
+- Reduced keypad button visual size, typography, and corner radius for a cleaner, less bulky appearance while retaining a usable grid.
+- Added a landscape tablet split composition with the large display separated from the keypad; portrait tablet layout is also tuned for a larger display and denser controls.
+- Presentation-layer change only; calculation behavior and feature logic are preserved. Automated verification and physical tablet review pending.
