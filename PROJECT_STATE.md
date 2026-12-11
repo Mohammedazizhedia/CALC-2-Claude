@@ -75,3 +75,12 @@
 - Run 112: failed in JavaScript tests (trigonometric argument normalization regex).
 - Run 113: 45/46 tests passed; remaining failure was floating-point precision in the regression assertion, not calculator output. Assertion corrected to use a numeric tolerance.
 - Run 114: 46/46 JavaScript tests passed; Android `assembleDebug` and APK artifact upload completed successfully.
+
+
+## Stable Android debug installation identity — 2026-12-11
+- Root cause of forced reinstall: the CI workflow created a fresh Android debug keystore on each GitHub-hosted runner. APKs from separate runs therefore did not share a signing certificate, so Android could reject in-place updates.
+- Added one persistent DEBUG-only keystore to the development branch and configured CI to place it at the standard Android debug-keystore path before Gradle packaging. Certificate SHA-256: `F3:C0:B1:29:A4:B8:DD:89:C6:CA:C7:8E:BD:B9:20:D8:1D:5E:AB:61:73:6E:D5:89:DF:A2:7E:E8:C4:F4:C7:1E`.
+- CI now assigns `versionCode = GITHUB_RUN_NUMBER` and `versionName = 0.1.<run number>`, so subsequent APKs have monotonically increasing Android version codes.
+- This is a public, development-only signing identity because the repository is public. It must never be reused for a production/release signing key.
+- Important migration limitation: older APKs were signed by ephemeral runner-generated keys. Android cannot update those with the new persistent key. The first install signed with the persistent key may still require one uninstall/reinstall, which clears app-local data. Do not uninstall an existing installation containing valuable history/settings until an export/backup path is available or the data is confirmed disposable.
+- Build run 118 is the first validation of the persistent-signing workflow; do not treat the change as complete until CI verifies the signature and version metadata.
