@@ -118,7 +118,7 @@ jobs:
                       keyPassword System.getenv("ANDROID_KEY_PASSWORD")
                   }
               }''', 1)
-          if re.search(r'(?m)^\\s*debug\\s*\\{', s) is None:
+          if re.search(r'buildTypes\\s*\\{\\s*debug\\s*\\{', s) is None:
               s, count = re.subn(r'(?m)^(\\s*buildTypes\\s*\\{)', r'\\1\\n        debug { signingConfig signingConfigs.debug }', s, count=1)
               if count != 1:
                   raise SystemExit('Could not bind Gradle debug signing configuration')
