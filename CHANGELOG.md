@@ -131,3 +131,9 @@
 - Debug artifact: `CALC-v0.1.241-debug` (6,069,790 bytes).
 - The Android packaging workflow successfully completed with the extracted `styles.css` asset included in its web asset copy step.
 - Physical-device installation and rendered visual parity remain unverified.
+
+
+## Accessibility regression fix — 2026-12-11
+- Added Arabic/English accessible names for converter input and unit controls, applied dynamically with the selected UI language.
+- Added automated regression tests for converter labels, graph label associations, keyboard focus, reduced motion, and safe-area CSS.
+- Verified by GitHub Actions workflow 244: JavaScript tests, Android debug build, and artifact uploads succeeded. Debug artifact: `CALC-v0.1.244-debug`.
