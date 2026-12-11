@@ -26,9 +26,7 @@ jobs:
           curl -L -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
           cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
           mkdir -p assets && cp icon-*.png assets/
-          npm init -y
-          npm i --legacy-peer-deps --save-exact @capacitor/core@8.6.3 @capacitor/cli@8.6.3 @capacitor/android@8.6.3 @capacitor-community/speech-recognition@8.0.0
-          npm i -D --legacy-peer-deps --save-exact @capacitor/assets@4.0.0
+          npm install --legacy-peer-deps --no-audit --no-fund
           npm audit fix || true
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
@@ -42,4 +40,9 @@ jobs:
         with:
           name: calculator-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calc-package-lock
+          path: package-lock.json
           retention-days: 30
