@@ -13,3 +13,4 @@
 - Removed build-time ZIP extraction and automatic Git pushes; restricted the build workflow token to read-only.
 - Pinned direct Capacitor dependencies and added an npm audit summary to the CI build log.
 - Extracted all eight unit-converter categories into `converter-engine.js`; added tests for every unit-pair round trip, temperature offsets, data/time conversions, Egyptian feddan, and Arabic numeral input.
+- Corrected date-duration arithmetic at leap-day anniversaries and month-end boundaries; added regression coverage for calendar clamping.
