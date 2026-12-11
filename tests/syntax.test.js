@@ -8,8 +8,8 @@ const app=fs.readFileSync('app.js','utf8');
 const source=html+'\n'+app;
 
 test('external application JavaScript parses without syntax errors',()=>{
-  assert.doesNotMatch(source,/<script>([\\s\\S]*?)<\\/script>/i,'application logic should not remain inline');
-  assert.match(source,/<script\\s+src=[\"']app\\.js[\"']/i);
+  assert.doesNotMatch(html,/<script>([\s\S]*?)<\/script>/i,'application logic should not remain inline');
+  assert.match(html,/<script\s+src=[\"']app\.js[\"']/i);
   assert.doesNotThrow(()=>new vm.Script(app));
 });
 test('Smart Tools engine is loaded by the app shell',()=>{
