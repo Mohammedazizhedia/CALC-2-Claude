@@ -103,7 +103,7 @@ jobs:
           p = Path('android/app/build.gradle')
           s = p.read_text()
           if 'signingConfigs {' not in s:
-              s, count = re.subn(r'(?m)^(\\s*android\\s*\\{)', r'''\\1
+              s, count = re.subn(r'(?m)^(\s*android\s*\{)', r'''\1
               signingConfigs {
                   debug {
                       storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
@@ -116,8 +116,8 @@ jobs:
                   raise SystemExit('Could not create Gradle signingConfigs block')
           else:
               # Replace/add the debug signing config without touching release signing.
-              if re.search(r'(?s)signingConfigs\\s*\\{[^}]*debug\\s*\\{', s) is None:
-                  s, count = re.subn(r'(?m)^(\\s*signingConfigs\\s*\\{)', r'''\\1
+              if re.search(r'(?s)signingConfigs\s*\{[^}]*debug\s*\{', s) is None:
+                  s, count = re.subn(r'(?m)^(\s*signingConfigs\s*\{)', r'''\1
                   debug {
                       storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
                       storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
@@ -127,15 +127,15 @@ jobs:
                   if count != 1:
                       raise SystemExit('Could not add debug signing config')
           # Capacitor templates may omit buildTypes entirely; create it if needed.
-          if re.search(r'(?m)^\\s*buildTypes\\s*\\{', s) is None:
-              s, count = re.subn(r'(?m)^(\\s*android\\s*\\{)', r'''\\1
+          if re.search(r'(?m)^\s*buildTypes\s*\{', s) is None:
+              s, count = re.subn(r'(?m)^(\s*android\s*\{)', r'''\1
               buildTypes {
                   debug { signingConfig signingConfigs.debug }
               }''', s, count=1)
               if count != 1:
                   raise SystemExit('Could not create Gradle buildTypes block')
-          elif re.search(r'(?s)buildTypes\\s*\\{.*?debug\\s*\\{', s) is None:
-              s, count = re.subn(r'(?m)^(\\s*buildTypes\\s*\\{)', r'\\1\\n        debug { signingConfig signingConfigs.debug }', s, count=1)
+          elif re.search(r'(?s)buildTypes\s*\{.*?debug\s*\{', s) is None:
+              s, count = re.subn(r'(?m)^(\s*buildTypes\s*\{)', r'\1\n        debug { signingConfig signingConfigs.debug }', s, count=1)
               if count != 1:
                   raise SystemExit('Could not add debug build type signing config')
           p.write_text(s)
