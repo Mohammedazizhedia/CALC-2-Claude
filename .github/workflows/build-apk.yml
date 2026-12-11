@@ -40,7 +40,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p www/fonts && cp index.html expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js www/
+          mkdir -p www/fonts && cp index.html expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js www/
           curl -L -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
           curl -L -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
           curl -L -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
