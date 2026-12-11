@@ -250,5 +250,13 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Expose selected/unselected state for converter categories.
 - [x] Expose selected/unselected state for Smart Tools categories.
 - [x] Add regression assertions for all control families; JavaScript tests passed in workflow 256.
-- [ ] Confirm Android debug build and artifact upload in workflow 256.
+- [x] Confirm Android debug build and artifact upload in workflow 256 (success; `CALC-v0.1.256-debug`, 6,070,894 bytes).
 - [ ] Manually verify announcements and state changes with TalkBack on Android phone and tablet.
+
+
+## Workflow 256 verification — 2026-12-11
+- [x] JavaScript regression suite passed.
+- [x] Android debug APK build passed.
+- [x] Both workflow artifacts uploaded successfully.
+- [x] Record artifact SHA-256: `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
+- [ ] Manually verify announcements and selected-state changes with TalkBack on Android phone and tablet.
