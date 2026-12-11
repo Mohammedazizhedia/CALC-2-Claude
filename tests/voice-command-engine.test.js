@@ -27,3 +27,14 @@ test('keeps explicit clear and undo commands',()=>{
 test('does not accept unrelated speech as a calculation',()=>{
   assert.equal(Voice.parse('hello how are you'),null);
 });
+
+test('voice commands navigate app sections in Arabic and English',()=>{
+  assert.deepEqual(Voice.parse('افتح الحاسبه العلميه'),{action:'mode',value:'sci'});
+  assert.deepEqual(Voice.parse('open converter'),{action:'mode',value:'conv'});
+  assert.deepEqual(Voice.parse('افتح الادوات'),{action:'mode',value:'tools'});
+  assert.deepEqual(Voice.parse('open history'),{action:'mode',value:'history'});
+  assert.deepEqual(Voice.parse('open calculator'),{action:'mode',value:'std'});
+});
+test('voice commands include spoken-result playback',()=>{
+  assert.deepEqual(Voice.parse('read result'),{action:'speak'});
+});
