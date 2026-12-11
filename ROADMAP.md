@@ -58,7 +58,7 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 
 
 ## Phase 2 corrective batch — user feedback (2026-12-11)
-- [x] Restore Arabic Android display name `الحاسبة`; preserve application ID.
+- [x] Set Android product display name to exactly `CALC`; preserve application ID.
 - [x] Add BFB.AI textual signature to the in-app version footer.
 - [x] Add pure-black and pure-white appearance modes.
 - [x] Add standard / matte / glossy finish controls for the active color system.
@@ -88,3 +88,14 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Inspect APK metadata to verify app label CALC and signature/artifact metadata.
 - [ ] Test Arabic voice commands, English voice commands, Arabic TTS, English TTS, and haptics on the user's physical device; all remain NOT_TESTED until then.
 - [ ] If Android shows "Installed from ChatGPT", explain this is installer-source attribution controlled by Android, not the app's product name or editable APK publisher field.
+
+
+## Verification record — Run 160 (2026-12-11)
+- [x] JavaScript regression suite — 53 passed, 0 failed.
+- [x] Android debug APK build.
+- [x] Android build workflow verifies application manifest label is CALC.
+- [x] Extracted APK and confirmed CALC appears in its Android resource table.
+- [ ] Decode and independently inspect final APK manifest/signing metadata with Android build tools.
+- [ ] Install on the user's device and verify update behavior and displayed app name.
+- [ ] User confirms Pure Black/Pure White rendering and all three finishes.
+- [ ] User verifies Arabic/English speech input, Arabic/English spoken output, and haptic feedback on-device.
