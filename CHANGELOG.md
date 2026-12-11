@@ -1,8 +1,9 @@
 # Changelog
 
 ## Unreleased
-- Recorded the user's explicit visual-design decision: only the design created in the very first CALC-specific conversation is approved; all later proposals are unapproved.
-- Marked visual redesign blocked until the exact first-conversation design artifact is recovered and compared. No substitute design may be invented or silently adopted.
+- User supplied the canonical CALC visual reference from Dropbox on 2026-12-11 and explicitly approved it as the sole design authority. Reference: `/CALC/file_00000000384c820aadb08490f88b4cdd.png`.
+- Replaced the previous “design artifact not found / visual redesign blocked” status with “reference approved; implementation active.” No substitute design or later concept is authorized.
+- Visual implementation scope is presentation-only: preserve calculation, history, voice, converter, Smart Tools, localization and persistence behavior.
 - Applied the BFB.AI v5.0 Lean Operational Profile to CALC as a Tier 2 project, retaining only relevant quality, security, testing, localization and adaptive-layout controls.
 - Kept the existing lightweight architecture and continuity documents; did not add unrelated framework infrastructure or high-risk financial-ledger controls.
 - CI initializes the Android app display label as CALC.
@@ -12,7 +13,7 @@
 - Preserved the existing application ID and debug signing identity; no signing-key rotation or destructive migration was performed.
 - Consolidated the app icon source to the assistant-created `icon.svg`.
 - Removed conflicting root-level icon variants `icon-background.png`, `icon-foreground.png`, and `icon-only.png`.
-- Physical-device validation, visual acceptance, APK metadata verification and secure signing-material migration remain outstanding.
+- Physical-device validation, visual acceptance of the rendered implementation, APK metadata verification and secure signing-material migration remain outstanding.
 
 ## Existing functionality
 - Arabic-first standard/scientific calculator with strict parser and no `eval`.
