@@ -45,7 +45,7 @@ jobs:
           node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
-          npx cap init الحاسبة com.mohammed.calculator --web-dir=www
+          npx cap init CALC com.mohammed.calculator --web-dir=www
           npx cap add android
           # Stable DEBUG signing key: debug-only, never use for a production release.
           mkdir -p "$HOME/.android"
@@ -68,7 +68,7 @@ jobs:
           if '__CALC_VERSION__' not in page:
               raise SystemExit('Version display placeholder is missing from www/index.html')
           web.write_text(page.replace('__CALC_VERSION__', version))
-          print(f'Android versionCode={run}, versionName={version}; app label=الحاسبة')
+          print(f'Android versionCode={run}, versionName={version}; app label=CALC')
           PY
           mkdir -p android/app/src/main/java/com/mohammed/calculator android/app/src/main/res/drawable
           cp native/android/*.java android/app/src/main/java/com/mohammed/calculator/
