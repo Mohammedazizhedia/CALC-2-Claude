@@ -21,7 +21,7 @@ test('graph engine respects angle mode and isolates undefined samples',()=>{
 });
 test('graph engine rejects unsafe, malformed and unbounded requests',()=>{
   assert.throws(()=>Graph.sample('x;alert(1)'));
-  assert.throws(()=>Graph.sample('sin(x)'));
+  assert.throws(()=>Graph.sample('sin(1)'));
   assert.throws(()=>Graph.sample('x^2',{xMin:5,xMax:5}));
   assert.throws(()=>Graph.sample('x^2',{xMin:-1e12,xMax:1e12}));
 });
