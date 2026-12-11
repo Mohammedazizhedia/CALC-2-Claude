@@ -30,6 +30,8 @@ test('Android native recognizer supports automatic language switching on Android
   assert.match(plugin,/notifyListeners\("partialResult", event\)/);
   assert.match(html,/addListener\('partialResult'/);
   assert.match(html,/voiceStatus/);
+  assert.match(html,/Android: '\+nativeMessage\+' \| fallback: '\+fallbackMessage/);
+  assert.match(html,/message\+\(detail\?' — '\+detail/);
 });
 test('custom Capacitor recognizer is registered and permissions are declared',()=>{
   assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);
