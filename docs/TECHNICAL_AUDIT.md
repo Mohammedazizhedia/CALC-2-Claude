@@ -62,3 +62,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 
 ## CI asset validation — 2026-12-11
 - Hardened the three Google Fonts downloads in the active workflow with HTTP failure handling, bounded retries, connection/total timeouts, non-empty file checks, and file-type inspection. This prevents silent HTML error pages or empty downloads from being passed into Android packaging.
+
+
+## Static source safety and reference scan — 2026-12-11
+- Verified all five browser-side engines referenced by `index.html` are present in the repository and are copied into the generated web bundle by the canonical workflow.
+- Verified native Android Java/XML integration files are included by the workflow's `native/android/*` copy step; regression tests are included in the CI test command.
+- Reviewed dynamic HTML insertion points: user history, graph labels, tool labels, and calculation results are written through `textContent`/DOM nodes; `innerHTML` use is limited to clearing containers or inserting fixed, source-controlled icon markup.
+- No `eval`, `new Function`, or `document.write` use was found in the inspected app shell.
+- No source modules or native files were deleted in this pass because each tracked runtime component has a build or app reference; no orphaned source file was proven.
