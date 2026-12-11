@@ -1,0 +1,9 @@
+node_modules/
+www/
+android/
+assets/
+.gradle/
+build/
+npm-audit.json
+.DS_Store
+Thumbs.db
