@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
 const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
 
-test('product identity is CALC only and BFB.AI remains the in-app signature',()=>{
+test('product identity is CALC only and BFB.Ai remains the in-app signature',()=>{
   assert.match(html,/<title>CALC<\/title>/);
   assert.match(html,/data-brand','CALC'/);
   assert.match(html,/<strong class="bfb-signature">BFB\.AI<\/strong>/);
