@@ -18,13 +18,16 @@
 - [x] Recent calculation history with restore and deletion.
 - [x] Converter engine separated from the app shell.
 
-## Phase 2 — Restore the approved visual design (priority)
-- [x] Record the user's binding decision: only the design created in the first CALC-specific conversation is approved.
-- [ ] Recover the exact first-conversation design artifact (image, mockup, source, or design description). Do not infer it from later rejected proposals.
-- [ ] Compare the recovered approved design with the current app screen-by-screen and identify exactly what must be retained, changed, or removed.
-- [ ] Implement the recovered design faithfully without changing calculation, history, voice, converter, or Smart Tools behavior.
-- [ ] Validate Arabic/English typography, RTL/LTR, contrast, accessibility, and phone/tablet layouts against the approved design.
-- [ ] Obtain visual confirmation from the user before calling the redesign complete.
+## Phase 2 — Implement the user's approved visual reference (active)
+- [x] Recover the exact visual reference from the user's Dropbox link.
+- [x] Obtain the user's explicit approval to adopt that exact image as the sole design authority.
+- [ ] Inspect the reference and current source side by side; map visible elements, dimensions, typography, spacing, colors, states and interactions.
+- [ ] Identify presentation-only files/components to change; preserve domain logic and data behavior.
+- [ ] Implement the reference faithfully with centralized design tokens and responsive layouts.
+- [ ] Preserve Arabic RTL and English LTR, voice, history, converter, Smart Tools and all existing functionality.
+- [ ] Run all JS regression tests and Android debug build.
+- [ ] Validate rendered screens on phone and tablet; check contrast, text scaling, keyboard, landscape and touch targets.
+- [ ] Obtain user visual confirmation before marking design complete.
 - [x] Keep the assistant-created `icon.svg` as the sole authored app-icon source.
 - [x] Remove competing root-level icon PNG variants.
 - [x] Generate Android launcher/adaptive icons from the SVG during CI.
@@ -33,7 +36,6 @@
 - [x] Add the CI-generated version string to the Settings Studio footer.
 - [ ] Inspect the APK's launcher resources and verify the generated icon matches `icon.svg`.
 - [ ] Verify rendered app label and in-app version footer on a device.
-- [ ] Validate typography, contrast, accessibility and responsive layouts on phone/tablet.
 - [ ] Verify voice recognition and TTS on actual Android devices.
 
 ## Phase 3 — Consolidation and release readiness
@@ -51,5 +53,5 @@
 - [ ] Verify APK signature fingerprint and version metadata.
 - [ ] Establish a safe one-time migration path from previous ephemeral debug signatures.
 
-## Current blocker
-The approved first-conversation design artifact is not present in the project records inspected so far. Visual redesign remains blocked until that exact design is recovered. Do not replace it with any later concept.
+## Current execution status
+The reference is recovered and explicitly approved. The visual implementation is now the active priority; no new style exploration is authorized. Source-level implementation, regression/build verification and device rendering validation remain open. Do not report completion until each is evidenced.
