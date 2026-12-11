@@ -5,7 +5,7 @@
 - [x] Create an isolated development branch.
 - [ ] Record a complete functional inventory of the current app.
 - [x] Add automated regression tests for the first Smart Tools calculation engine (percentage, discount, tax, profit/margin, installments, and date arithmetic).
-- [ ] Fix parser correctness defects without changing the current UI (next engineering priority).
+- [x] Replace the permissive expression parser with a strict tested parser; retain the current calculator UI.
 
 ## Phase 1 — Smart Tools (offline-first)
 - [ ] Percentage, discount, markup, VAT, and margin calculator.
