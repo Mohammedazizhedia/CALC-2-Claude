@@ -296,3 +296,9 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Upload versioned debug APK artifact `CALC-v0.1.265-debug` (6,071,785 bytes).
 - [ ] Test scientific keypad labels with TalkBack on a physical Android phone/tablet.
 - [ ] Verify spoken labels and focus order in both Arabic and English on-device.
+
+## Workflow 266 verification — 2026-12-11
+- [x] Add regression coverage for localized names on Settings, Tools, microphone, converter swap, and converter value/unit controls.
+- [x] Pass JavaScript regression suite.
+- [x] Pass Android debug APK build and upload versioned artifact `CALC-v0.1.266-debug` (6,071,794 bytes).
+- [ ] Verify spoken labels and focus traversal using TalkBack on a physical Android phone/tablet.
