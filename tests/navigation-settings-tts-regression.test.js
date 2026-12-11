@@ -126,3 +126,11 @@ test('settings, converter, and smart-tool selections expose their selected state
   assert.match(app,/b\.setAttribute\('aria-pressed',i===ci\?'true':'false'\)/);
   assert.match(app,/b\.setAttribute\('aria-pressed',k===activeTool\?'true':'false'\)/);
 });
+
+test('calculator keypad actions expose localized accessible names, including the icon-only backspace key',()=>{
+  assert.match(app,/function keyName\(v\)/);
+  assert.match(app,/back:ar\?'حذف آخر رمز':'Delete last character'/);
+  assert.match(app,/eq:ar\?'احسب النتيجة':'Calculate result'/);
+  assert.match(app,/b\.setAttribute\('aria-label',keyName\(r\[1\]\)\)/);
+  assert.match(app,/querySelectorAll\('\.pads button'\),function\(b\)\{b\.setAttribute\('aria-label',keyName\(b\.dataset\.v\)\)\}/);
+});
