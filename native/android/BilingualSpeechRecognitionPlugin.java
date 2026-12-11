@@ -27,13 +27,12 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
     private SpeechRecognizer recognizer;
     private PluginCall activeCall;
     private String detectedLanguage = "";
+    private int localeAttempt = 0;
+    private final String[] fallbackLocales = new String[]{"ar-EG", "en-US"};
+    private final ArrayList<String> collectedMatches = new ArrayList<>();
 
     @PluginMethod
     public void start(PluginCall call) {
-        if (Build.VERSION.SDK_INT < 34) {
-            call.reject("Automatic Arabic/English language detection requires Android 14 or newer");
-            return;
-        }
         if (!SpeechRecognizer.isRecognitionAvailable(getContext())) {
             call.reject("Speech recognition service is unavailable");
             return;
@@ -49,8 +48,21 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
         stopRecognizer();
         activeCall = call;
         detectedLanguage = "";
+        localeAttempt = 0;
+        collectedMatches.clear();
         try {
-            recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
+            launchRecognitionAttempt();
+        } catch (Exception error) {
+            stopRecognizer();
+            PluginCall pending = activeCall;
+            activeCall = null;
+            if (pending != null) pending.reject("Unable to start bilingual speech recognition", error);
+        }
+    }
+
+    private void launchRecognitionAttempt() {
+        stopRecognizer();
+        recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
             recognizer.setRecognitionListener(new RecognitionListener() {
                 @Override public void onReadyForSpeech(Bundle params) {}
                 @Override public void onBeginningOfSpeech() {}
@@ -58,18 +70,41 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                 @Override public void onBufferReceived(byte[] buffer) {}
                 @Override public void onEndOfSpeech() {}
                 @Override public void onError(int error) {
+                    if (Build.VERSION.SDK_INT < 34 && localeAttempt < fallbackLocales.length - 1
+                        && (error == SpeechRecognizer.ERROR_NO_MATCH
+                            || error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
+                            || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)) {
+                        localeAttempt++;
+                        launchRecognitionAttempt();
+                        return;
+                    }
                     PluginCall pending = activeCall;
                     activeCall = null;
                     stopRecognizer();
-                    if (pending != null) pending.reject("Speech recognition failed (" + error + ")");
+                    if (pending != null && !collectedMatches.isEmpty()) {
+                        JSArray list = new JSArray();
+                        for (String match : collectedMatches) list.put(match);
+                        JSObject response = new JSObject();
+                        response.put("matches", list);
+                        response.put("language", detectedLanguage);
+                        pending.resolve(response);
+                    } else if (pending != null) pending.reject("Speech recognition failed (" + error + ")");
                 }
                 @Override public void onResults(Bundle results) {
                     PluginCall pending = activeCall;
                     activeCall = null;
                     ArrayList<String> matches = results == null ? null :
                         results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    if (matches != null) for (String match : matches) {
+                        if (match != null && !collectedMatches.contains(match)) collectedMatches.add(match);
+                    }
+                    if (Build.VERSION.SDK_INT < 34 && localeAttempt < fallbackLocales.length - 1) {
+                        localeAttempt++;
+                        launchRecognitionAttempt();
+                        return;
+                    }
                     JSArray list = new JSArray();
-                    if (matches != null) for (String match : matches) list.put(match);
+                    for (String match : collectedMatches) list.put(match);
                     JSObject response = new JSObject();
                     response.put("matches", list);
                     response.put("language", detectedLanguage);
@@ -90,12 +125,16 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
             intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
-            intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
-            intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, SpeechRecognizer.LANGUAGE_SWITCH_BALANCED);
-            intent.putStringArrayListExtra(
-                RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
-                new ArrayList<>(Arrays.asList("ar-EG", "en-US"))
-            );
+            if (Build.VERSION.SDK_INT >= 34) {
+                intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
+                intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, SpeechRecognizer.LANGUAGE_SWITCH_BALANCED);
+                intent.putStringArrayListExtra(
+                    RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
+                    new ArrayList<>(Arrays.asList("ar-EG", "en-US"))
+                );
+            } else {
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, fallbackLocales[localeAttempt]);
+            }
             recognizer.startListening(intent);
         } catch (Exception error) {
             stopRecognizer();
