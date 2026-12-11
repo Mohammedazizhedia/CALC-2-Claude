@@ -5,10 +5,15 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 const app=fs.readFileSync('app.js','utf8');
-const source=html+'\n'+app;
+const css=fs.readFileSync('styles.css','utf8');
+const source=html+'\n'+css+'\n'+app;
 
-test('external application JavaScript parses without syntax errors',()=>{
+test('external application assets load and parse cleanly',()=>{
   assert.doesNotMatch(html,/<script>([\s\S]*?)<\/script>/i,'application logic should not remain inline');
+  assert.doesNotMatch(html,/<style>([\s\S]*?)<\/style>/i,'application styles should not remain inline');
+  assert.match(html,/<link[^>]+href=[\"']styles\\.css[\"']/i);
+  assert.match(css,/:root\\s*\\{/);
+  assert.match(css,/@font-face/);
   assert.match(html,/<script\s+src=[\"']app\.js[\"']/i);
   assert.doesNotThrow(()=>new vm.Script(app));
 });
