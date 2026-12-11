@@ -33,3 +33,8 @@
 - Added native Android speech recognition plugin using API 34+ automatic language detection and language switching, constrained to ar-EG and en-US. Legacy plugin/browser fallback retained.
 - Added Quick Settings tile, lock-screen-visible MainActivity declaration, and native icon asset. Phone remains keyguard-protected; no credential bypass is implemented.
 - Physical-device validation is still pending.
+
+
+## 2026-12-11 — Android speech compile correction
+- Corrected the API 34+ language-switch sensitivity constant to `RecognizerIntent.LANGUAGE_SWITCH_BALANCED` and constrained the auto-switch languages using `EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES`.
+- Root cause confirmed from Gradle compiler output; prior JavaScript regression suite passed. Awaiting a clean Android build after this correction.
