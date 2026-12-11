@@ -20,7 +20,7 @@ test('recognized complete expressions are evaluated immediately',()=>{
 });
 test('Android native recognizer supports automatic language switching on Android 14 and locale fallback below it',()=>{
   assert.match(plugin,/Build\.VERSION\.SDK_INT >= 34/);
-  assert.match(plugin,/EXTRA_LANGUAGE, fallbackLocales\[localeAttempt\]/);
+  assert.match(plugin,/EXTRA_LANGUAGE, fallbackLocales\[Math\.max\(0, localeIndex\)\]/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_DETECTION/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_SWITCH/);
   assert.match(plugin,/ar-EG.*en-US/s);
@@ -32,7 +32,7 @@ test('Android native recognizer supports automatic language switching on Android
   assert.match(html,/voiceStatus/);
 });
 test('custom Capacitor recognizer is registered and permissions are declared',()=>{
-  assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);
+  assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);\n  assert.match(main,/registerPlugin\(CalcTextToSpeechPlugin\.class\)/);
   assert.match(workflow,/android:name="android\.permission\.RECORD_AUDIO"/);
   assert.match(workflow,/native\/android/);
 });
@@ -41,4 +41,16 @@ test('Quick Settings tile supports lock-screen launch',()=>{
   assert.match(tile,/startActivity/);
   assert.match(workflow,/android:showWhenLocked="true"/);
   assert.match(workflow,/CalculatorQuickTileService/);
+});
+
+test('native Android text-to-speech plugin is registered and supports locale selection',()=>{
+  const tts=fs.readFileSync('native/android/CalcTextToSpeechPlugin.java','utf8');
+  assert.match(main,/registerPlugin\(CalcTextToSpeechPlugin\.class\)/);
+  assert.match(tts,/TextToSpeech/);
+  assert.match(tts,/Locale\.forLanguageTag\(language\)/);
+  assert.match(tts,/engine\.speak\(/);
+  assert.match(html,/CalcTextToSpeech/);
+});
+test('Android app label remains Arabic and package identity is stable',()=>{
+  assert.match(workflow,/npx cap init الحاسبة com\.mohammed\.calculator/);
 });
