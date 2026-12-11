@@ -28,11 +28,14 @@
 - Automated tests for calculation, Smart Tools, converter, date boundaries, and voice parsing.
 
 ## Visual design authority — binding user decision
-- **The sole approved CALC visual design is the design the assistant created in the very first conversation specifically about this CALC app.**
-- The user has explicitly confirmed that no later design proposal was approved. Later concepts, including 3D/depth styling and subsequent visual alternatives, are not approved and must not be treated as the product baseline.
-- Do not invent, approximate, or silently substitute a new visual identity. Recover the exact first-conversation design/artifact and compare it against the current UI before implementation.
-- Current recovery status: the first design's screenshot/source/specification has not yet been located in the accessible project records. Until recovered, visual redesign is **BLOCKED**, not complete. Preserve the current working UI and functionality rather than making another speculative redesign.
-- Once recovered, implement that design faithfully, then validate actual rendered screens on device; CI success alone is not visual acceptance.
+- **The sole approved CALC visual design is the exact image supplied by the user through Dropbox on 2026-12-11 and explicitly approved by the user.**
+- Canonical reference file: `/CALC/file_00000000384c820aadb08490f88b4cdd.png`.
+- Dropbox preview: https://www.dropbox.com/preview/CALC/file_00000000384c820aadb08490f88b4cdd.png
+- This supplied image supersedes the earlier unresolved attempt to recover the first-conversation design. The user explicitly said to adopt this image and finish.
+- No later proposal, speculative redesign, 3D alternative, or assistant-generated concept is approved. Match the supplied reference rather than inventing a new direction.
+- Implementation must preserve all existing calculation, history, voice, converter, Smart Tools, localization, and persistence behavior. Visual work must not rewrite domain logic.
+- Required execution: inspect current source and tests; map each visible reference element to the current implementation; change only necessary presentation files/components; centralize design tokens; implement responsive Arabic RTL and English LTR; run regression tests and Android debug CI; validate screenshots/device rendering before claiming visual completion.
+- Status: reference **USER_APPROVED**; implementation and device visual validation are **IN_PROGRESS / NOT_TESTED** until evidence is produced.
 
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
@@ -58,4 +61,4 @@
 3. Keep core calculator operations offline.
 4. Do not claim physical-device verification based only on CI builds.
 5. Do not add framework machinery or optional infrastructure unless a concrete CALC requirement justifies it.
-6. Never implement a later/unapproved visual proposal as a substitute for the first-conversation design.
+6. The Dropbox image above is the only approved visual reference; implement it faithfully and do not substitute another design.
