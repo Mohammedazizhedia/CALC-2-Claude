@@ -70,7 +70,7 @@
     if(!s)return null;
     if(/^(امسح|مسح|الغي|نظف|صفر الكل|clear|reset|clean)( الكل| all)?$/.test(s))return {action:'clear'};
     if(/^(احذف|تراجع|backspace|delete|undo)$/.test(s))return {action:'back'};
-    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(الحاسبه العلميه|العلميه|scientific|scientific calculator)$/.test(s))return {action:'mode',value:'sci'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى|open|show|go to|switch to|launch) ?(الحاسبه العلميه|العلميه|scientific|scientific calculator)$/.test(s))return {action:'mode',value:'sci'};
     if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(المحول|محول الوحدات|التحويل|converter|unit converter)$/.test(s))return {action:'mode',value:'conv'};
     if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(الادوات|ادوات ذكيه|smart tools|tools)$/.test(s))return {action:'mode',value:'tools'};
     if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(السجل|سجل العمليات|history)$/.test(s))return {action:'mode',value:'history'};
