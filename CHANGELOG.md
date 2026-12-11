@@ -14,3 +14,5 @@
 - Pinned direct Capacitor dependencies and added an npm audit summary to the CI build log.
 - Extracted all eight unit-converter categories into `converter-engine.js`; added tests for every unit-pair round trip, temperature offsets, data/time conversions, Egyptian feddan, and Arabic numeral input.
 - Corrected date-duration arithmetic at leap-day anniversaries and month-end boundaries; added regression coverage for calendar clamping.
+- Added an exact-version Capacitor package manifest and `tar@8.1.7` override; CI now reports dependency audit details and exports the generated lockfile.
+- Added build concurrency and path filters so documentation-only changes do not launch Android builds and superseded builds are cancelled.
