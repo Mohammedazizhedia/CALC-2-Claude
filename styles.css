@@ -398,3 +398,35 @@ body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t=
   .k.fn { font-size: clamp(.82rem, 1.05vw, 1rem); }
 }
 
+
+
+/* Accessibility refinement: consistent keyboard focus and 48px touch targets. */
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 2px;
+}
+.ib,
+#toolsShortcut,
+.settings-close,
+.hist-clear,
+.graph-submit,
+.graph-angle,
+.mode-menu-list button,
+.seg button,
+.cats button,
+.toolcats button {
+  min-height: 48px;
+}
+.ib,
+#toolsShortcut {
+  height: 48px;
+}
+.mic,
+.speak {
+  width: 48px;
+  height: 48px;
+}
