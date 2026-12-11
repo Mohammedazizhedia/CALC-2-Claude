@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BilingualSpeechRecognitionPlugin.class);
         registerPlugin(CalcTextToSpeechPlugin.class);
+        registerPlugin(CalcHapticsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
