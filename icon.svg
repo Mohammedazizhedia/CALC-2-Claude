@@ -1,29 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06112d"/><stop offset=".48" stop-color="#102c75"/><stop offset="1" stop-color="#431078"/></linearGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58e4ff"/><stop offset=".48" stop-color="#4778ff"/><stop offset="1" stop-color="#d45cff"/></linearGradient>
- <linearGradient id="key" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#477cc9"/><stop offset=".48" stop-color="#1c3d83"/><stop offset="1" stop-color="#101d4c"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff18b"/><stop offset=".42" stop-color="#ffb82e"/><stop offset="1" stop-color="#e56a0b"/></linearGradient>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="17"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".48"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF5FF"/><stop offset=".48" stop-color="#A9D3F4"/><stop offset="1" stop-color="#718FE0"/></linearGradient>
+  <radialGradient id="halo" cx=".25" cy=".12" r=".9"><stop stop-color="#FFFFFF" stop-opacity=".72"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#F6FAFF"/><stop offset="1" stop-color="#D8E8F7"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#9DBBDD"/></linearGradient>
+  <linearGradient id="display" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#193D70"/><stop offset="1" stop-color="#0B2144"/></linearGradient>
+  <linearGradient id="blueKey" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#C8E6FF"/><stop offset="1" stop-color="#8DBBEA"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC86B"/><stop offset="1" stop-color="#F18C3B"/></linearGradient>
+  <filter id="shadow" x="-40%" y="-35%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="24"/><feOffset dy="30"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="smallShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="1024" height="1024" fill="url(#bg)"/>
-<path d="M-40 150C150 -40 470 -35 690 80S1060 310 1080 550" fill="none" stroke="url(#rim)" stroke-width="26" opacity=".85"/>
-<path d="M-50 235C180 40 425 55 620 150S940 350 1080 690" fill="none" stroke="#7edfff" stroke-width="5" opacity=".32"/>
-<path d="M-50 880C180 1030 540 1060 790 930S1040 760 1080 640" fill="none" stroke="#d45cff" stroke-width="34" opacity=".42"/>
-<circle cx="820" cy="190" r="110" fill="#5b45d8" opacity=".18" filter="url(#glow)"/>
-<g filter="url(#shadow)">
- <g transform="translate(170 210)">
-  <g><rect x="0" y="0" width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="600" fill="#fff">+</text></g>
-  <g transform="translate(240 0)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="600" fill="#fff">−</text></g>
-  <g transform="translate(480 0)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="100" font-weight="600" fill="#fff">×</text></g>
-  <g transform="translate(0 225)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="92" font-weight="600" fill="#fff">÷</text></g>
-  <g transform="translate(240 225)"><rect width="205" height="190" rx="48" fill="url(#gold)" stroke="#fff0a2" stroke-width="6"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/><text x="102" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="700" fill="#fff">=</text></g>
-  <g transform="translate(480 225)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="92" font-weight="600" fill="#fff">%</text></g>
-  <g transform="translate(0 450)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="94" font-weight="600" fill="#fff">√</text></g>
-  <g transform="translate(240 450)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="86" font-weight="600" fill="#fff">( )</text></g>
-  <g transform="translate(480 450)"><rect width="205" height="190" rx="48" fill="url(#key)" stroke="#8dcfff" stroke-opacity=".7" stroke-width="5"/><path d="M28 12h145" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><text x="102" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="102" font-weight="600" fill="#fff">π</text></g>
- </g>
+<rect width="1024" height="1024" rx="236" fill="url(#bg)"/>
+<rect width="1024" height="1024" rx="236" fill="url(#halo)"/>
+<circle cx="825" cy="205" r="185" fill="#FFFFFF" opacity=".15"/>
+<circle cx="155" cy="850" r="230" fill="#3C68B8" opacity=".10"/>
+<path d="M80 720C250 850 650 900 930 660" fill="none" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="22" stroke-linecap="round"/>
+<g filter="url(#shadow)" transform="rotate(-5 512 512)">
+  <rect x="260" y="175" width="520" height="690" rx="116" fill="#5579B1" opacity=".22"/>
+  <rect x="246" y="145" width="532" height="690" rx="112" fill="url(#body)" stroke="url(#edge)" stroke-width="9"/>
+  <path d="M300 195Q300 180 325 180H699Q724 180 724 205" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="16" stroke-linecap="round"/>
+  <rect x="310" y="222" width="404" height="152" rx="42" fill="url(#display)" filter="url(#smallShadow)"/>
+  <path d="M350 250H674" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/>
+  <path d="M626 281h42" stroke="#B8DFFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M626 315h24" stroke="#B8DFFF" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+  <g filter="url(#smallShadow)">
+    <rect x="310" y="418" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="460" y="418" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="610" y="418" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="310" y="550" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="460" y="550" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="610" y="550" width="104" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="310" y="682" width="254" height="94" rx="30" fill="url(#blueKey)"/>
+    <rect x="610" y="682" width="104" height="94" rx="30" fill="url(#accent)"/>
+  </g>
+  <g fill="#24517F" opacity=".9">
+    <circle cx="362" cy="465" r="13"/><path d="M499 465h26" stroke="#24517F" stroke-width="13" stroke-linecap="round"/>
+    <path d="M648 465h28M662 451v28" stroke="#24517F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M347 597h30M362 582v30" stroke="#24517F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M497 597h30" stroke="#24517F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M648 597h28" stroke="#24517F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M365 729h144" stroke="#24517F" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <path d="M646 729h32" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
 </g>
-<path d="M110 930C300 980 610 990 840 900" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="5"/>
 </svg>
