@@ -18,7 +18,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .app{height:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
 header{display:flex;gap:8px;align-items:center}
 .tabs{flex:1;display:flex;padding:4px;border-radius:16px;background:var(--sur);border:1px solid var(--line)}
-.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.95rem;font-weight:600;padding:9px 4px;border-radius:12px;cursor:pointer}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.82rem;font-weight:600;padding:9px 3px;border-radius:12px;cursor:pointer;white-space:nowrap;min-width:0}
 .tabs button.on{background:var(--ac);color:var(--eqtx)}
 .ib{width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);background:var(--sur);color:var(--ac2);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
 #calc{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
@@ -85,7 +85,7 @@ header{display:flex;gap:8px;align-items:center}
 .resultrow span:first-child{color:var(--mut)}
 .resultrow strong{direction:ltr;text-align:end;font-variant-numeric:tabular-nums}
 .toolnote{font-size:.84rem;color:var(--mut);line-height:1.6}
-@media(max-width:420px){.toolfields{grid-template-columns:1fr}.toolcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tabs{gap:2px}.tabs button{font-size:.72rem;padding-inline:1px}.toolfields{grid-template-columns:1fr}.toolcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cats button{flex:0 0 auto;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--sur);color:var(--tx);font:inherit;cursor:pointer}
 .cats button.on{background:var(--ac);color:var(--eqtx);border-color:transparent}
 .card{display:flex;gap:10px;padding:14px;border-radius:22px;background:var(--sur);border:1px solid var(--line);direction:ltr}
@@ -169,8 +169,8 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات ذكية',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'الإعدادات',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
- en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Smart Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
+ ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم، حاول مرة أخرى',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'الإعدادات',themeMode:'المظهر',accent:'اللون',font:'الخط',language:'اللغة'},
+ en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"Didn't catch that, try again",perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings',themeMode:'Appearance',accent:'Accent',font:'Font',language:'Language'}
 };
 var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0};
 var historyItems=[];
