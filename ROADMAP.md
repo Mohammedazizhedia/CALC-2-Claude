@@ -20,10 +20,10 @@
 - [ ] Improve accessibility, keyboard support, and screen-reader labels.
 - [ ] Add robust input validation and localized number formatting.
 - [ ] Add converter-wide regression tests, pin npm dependencies, commit a lockfile, and make the Android build reproducible.
-- [ ] Verify voice recognition on actual Android devices.
+- [ ] Verify voice recognition and spoken-result TTS on actual Android devices.
 
 ## Phase 3 — Consolidation
-- [x] Review KIMI-CALC history and voice/TTS features; port persistent history. Voice/TTS enhancements remain open.
+- [x] Review KIMI-CALC history and voice/TTS features; port persistent history and spoken-result playback. Device-level voice/TTS verification remains open.
 - [ ] Port only verified improvements, with regression tests.
 - [ ] Generate and install a debug APK on Android.
 - [ ] Archive superseded repositories only after successful verification and explicit final review.
