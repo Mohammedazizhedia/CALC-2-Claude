@@ -1,3 +1,9 @@
+## 2026-12-11 — Premium night-sky visual implementation
+- Applied a new user-authorized CALC visual direction: deep navy surfaces, teal-blue glass accents, warm gold actions, clearer calculator display, and coordinated tools/history/settings surfaces.
+- Updated dark theme defaults and amber accent defaults while retaining user-selectable light/dark modes and existing font/language controls.
+- Presentation-layer change only; calculation, voice, converter, Smart Tools and history engines were not intentionally modified.
+- Regression and Android build verification are pending; device rendering and visual acceptance are NOT_TESTED.
+
 # Changelog
 
 ## Unreleased
