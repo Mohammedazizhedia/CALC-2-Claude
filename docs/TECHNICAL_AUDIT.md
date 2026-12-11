@@ -49,3 +49,12 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - `npm ci` uses a committed lockfile; a separate workflow updates only the lockfile after manifest changes.
 - Keep changes on the feature branch until verified.
 - Do not delete/archive CALC or KIMI-CALC until parity review and backup verification are complete.
+
+
+## Repository hygiene review — 2026-12-11
+- Reviewed the complete recursive tree on `feature/smart-tools-foundation`; retained the app's HTML shell, standalone calculation engines, native Android bridge sources, regression tests, approved icon source, font asset, package manifest/lockfile, and continuity documents.
+- Removed the obsolete root-level `build-apk.yml`. It duplicated the active `.github/workflows/build-apk.yml` but used a different build recipe, unpacked a hard-coded ZIP, and attempted an automatic source commit/push. The GitHub Actions workflow under `.github/workflows/` is the single build source of truth.
+- Expanded `.gitignore` for local environment files, signing material, generated Android packages/classes/logs, local Gradle properties, and IDE state. Generated `www/`, `android/`, and `assets/` remain ignored because CI recreates them.
+- The active build workflow requires the four protected signing secrets and does not need a signing keystore committed to the source tree. No keystore or APK is present in the inspected branch tree.
+- The build workflow currently reports npm audit findings without failing the build (`npm audit ... || true`). A full dependency remediation decision still requires reviewing the actual current audit output; do not equate a successful APK build with a clean dependency audit.
+- This was a source/repository hygiene review, not a runtime, visual, accessibility, or physical-device audit.
