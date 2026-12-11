@@ -145,3 +145,10 @@
 - Automatic Y scaling considers all plotted series together; manual X/Y bounds and DEG/RAD remain supported.
 - Safe sampling continues to use the strict offline expression parser and does not execute arbitrary code.
 - Automated verification and Android debug CI are pending. Multi-function plotting is source-implemented but has not yet been visually verified on a physical device.
+
+
+## Lock-screen launch investigation — 2026-12-11
+- The project includes an Android Quick Settings tile intended to launch CALC, and the generated manifest marks MainActivity as showWhenLocked/turnScreenOn.
+- Root cause found in the tile service: while locked, it attempted to start MainActivity using getApplicationContext().startActivity(), which Android background-activity-launch restrictions can reject.
+- Replaced that path with TileService.startActivityAndCollapse (PendingIntent overload on Android 14+, Intent overload on older versions), preserving the existing show-on-lock-screen manifest behavior.
+- The launch path is source-corrected and regression-covered; physical verification from the lock screen remains NOT_TESTED. Lock-screen privacy behavior (basic calculator only vs unlock-first) still requires the user's preference.
