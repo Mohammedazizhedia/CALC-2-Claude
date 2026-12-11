@@ -242,3 +242,13 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Add regression assertions for dictionary entries and dynamic aria-label assignment.
 - [x] Verify JavaScript tests, Android debug build, and artifact uploads in workflow 254.
 - [ ] Verify announcements and navigation using TalkBack on Android phone and tablet.
+
+
+## Choice-control selected-state accessibility — 2026-12-11
+- [x] Expose selected/unselected state for settings segmented controls.
+- [x] Expose selected/unselected state for accent choices.
+- [x] Expose selected/unselected state for converter categories.
+- [x] Expose selected/unselected state for Smart Tools categories.
+- [x] Add regression assertions for all control families; JavaScript tests passed in workflow 256.
+- [ ] Confirm Android debug build and artifact upload in workflow 256.
+- [ ] Manually verify announcements and state changes with TalkBack on Android phone and tablet.
