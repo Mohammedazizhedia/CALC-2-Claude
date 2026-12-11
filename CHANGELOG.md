@@ -124,3 +124,10 @@
 - Moved the 36 KB embedded CSS block into `styles.css` without changing its contents or rule order.
 - Reduced `index.html` to approximately 7.4 KB; it now references `styles.css` and `app.js` as external assets.
 - Updated Android asset packaging, CSS workflow triggers, and regression tests. CI verification pending.
+
+
+## CSS modularization — CI verified (2026-12-11)
+- GitHub Actions run 241 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads all passed.
+- Debug artifact: `CALC-v0.1.241-debug` (6,069,790 bytes).
+- The Android packaging workflow successfully completed with the extracted `styles.css` asset included in its web asset copy step.
+- Physical-device installation and rendered visual parity remain unverified.
