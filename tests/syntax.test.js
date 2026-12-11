@@ -11,9 +11,9 @@ const source=html+'\n'+css+'\n'+app;
 test('external application assets load and parse cleanly',()=>{
   assert.doesNotMatch(html,/<script>([\s\S]*?)<\/script>/i,'application logic should not remain inline');
   assert.doesNotMatch(html,/<style>([\s\S]*?)<\/style>/i,'application styles should not remain inline');
-  assert.match(html,/<link[^>]+href=[\"']styles\\.css[\"']/i);
-  assert.match(css,/:root\\s*\\{/);
-  assert.match(css,/@font-face/);
+  assert.ok(html.includes('href="styles.css"'),'external stylesheet must be linked');
+  assert.ok(css.includes(':root{') || css.includes(':root {'),'design tokens must remain in the stylesheet');
+  assert.ok(css.includes('@font-face'),'custom font declarations must remain in the stylesheet');
   assert.match(html,/<script\s+src=[\"']app\.js[\"']/i);
   assert.doesNotThrow(()=>new vm.Script(app));
 });
