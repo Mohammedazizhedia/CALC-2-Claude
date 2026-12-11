@@ -32,7 +32,8 @@ test('Android native recognizer supports automatic language switching on Android
   assert.match(html,/voiceStatus/);
 });
 test('custom Capacitor recognizer is registered and permissions are declared',()=>{
-  assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);\n  assert.match(main,/registerPlugin\(CalcTextToSpeechPlugin\.class\)/);
+  assert.match(main,/registerPlugin\(BilingualSpeechRecognitionPlugin\.class\)/);
+  assert.match(main,/registerPlugin\(CalcTextToSpeechPlugin\.class\)/);
   assert.match(workflow,/android:name="android\.permission\.RECORD_AUDIO"/);
   assert.match(workflow,/native\/android/);
 });
