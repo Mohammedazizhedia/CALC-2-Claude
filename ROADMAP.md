@@ -163,3 +163,9 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Add numerical root finding, curve intersections, and derivative/tangent analysis with accuracy/conditioning limits.
 - [ ] Add tap-to-inspect coordinates and graph zoom/pan controls.
 - [ ] Validate graph rendering on phone and tablet in light/dark modes and both device skins.
+
+
+## Lock-screen Quick Settings launch reliability — 2026-12-11
+- [x] Replace background-context Activity launch from the CALC Quick Settings tile with the system-authorized TileService launch API (PendingIntent overload on Android 14+, Intent overload on older versions).
+- [ ] Verify tile launch from locked and unlocked states on the user's Android device; CI cannot prove keyguard behavior.
+- [ ] Confirm whether lock-screen mode should expose only the basic calculator or require unlocking before showing app content.
