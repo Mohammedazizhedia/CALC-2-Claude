@@ -34,6 +34,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           mkdir -p www/fonts && cp index.html expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js www/
           curl -L -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
@@ -68,9 +73,58 @@ jobs:
               raise SystemExit('CALC label verification failed')
           print('Verified Android application label: CALC')
           PY
-          # Stable DEBUG signing key: debug-only, never use for a production release.
-          mkdir -p "$HOME/.android"
-          base64 --decode debug-signing.keystore.b64 > "$HOME/.android/debug.keystore"
+          # Stable DEBUG signing key: prefer protected Actions Secrets; use the tracked
+          # legacy file only until the owner finishes adding the four secrets.
+          python3 - <<'PY'
+          import base64, os
+          from pathlib import Path
+          encoded = os.environ.get('ANDROID_KEYSTORE_BASE64', '').strip()
+          if not encoded:
+              encoded = Path('debug-signing.keystore.b64').read_text().strip()
+              print('NOTICE: using legacy repository debug keystore; add Actions Secrets to complete migration')
+          required = {
+              'ANDROID_KEYSTORE_PASSWORD': 'android',
+              'ANDROID_KEY_ALIAS': 'androiddebugkey',
+              'ANDROID_KEY_PASSWORD': 'android',
+          }
+          for name, fallback in required.items():
+              if not os.environ.get(name):
+                  os.environ[name] = fallback
+          keystore = base64.b64decode(encoded, validate=True)
+          if not keystore:
+              raise SystemExit('Signing keystore is empty')
+          target = Path.home() / '.android' / 'debug.keystore'
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(keystore)
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              for name in required:
+                  env.write(f'{name}={os.environ[name]}\\n')
+              env.write(f'ANDROID_KEYSTORE_PATH={target}\\n')
+          print('Stable debug signing material configured')
+          PY
+          # Bind Gradle's DEBUG signing config to the same stable key and protected credentials.
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path('android/app/build.gradle')
+          s = p.read_text()
+          if 'signingConfigs {' not in s:
+              s = s.replace('android {', '''android {
+              signingConfigs {
+                  debug {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }''', 1)
+          if re.search(r'(?m)^\\s*debug\\s*\\{', s) is None:
+              s, count = re.subn(r'(?m)^(\\s*buildTypes\\s*\\{)', r'\\1\\n        debug { signingConfig signingConfigs.debug }', s, count=1)
+              if count != 1:
+                  raise SystemExit('Could not bind Gradle debug signing configuration')
+          p.write_text(s)
+          print('Gradle debug signing configuration uses the stable key')
+          PY
           # Give every CI APK a higher versionCode so Android installs it as an update.
           python3 - <<'PY'
           import os, re
