@@ -18,7 +18,9 @@ test('normalizes Arabic and Western digit forms and decimals',()=>{
 test('supports common scientific voice phrases',()=>{
   assert.equal(Voice.parse('square root of nine').expression,'√(9)');
   assert.equal(Voice.parse('five squared').expression,'5^2');
-  assert.equal(Voice.parse('sin thirty').expression,'sin30');
+  assert.equal(Voice.parse('sin thirty').expression,'sin(30)');
+  assert.equal(Voice.parse('cos sixty').expression,'cos(60)');
+  assert.equal(Voice.parse('جتا ستين').expression,'cos(60)');
 });
 test('keeps explicit clear and undo commands',()=>{
   assert.deepEqual(Voice.parse('clear all'),{action:'clear'});
@@ -37,4 +39,10 @@ test('voice commands navigate app sections in Arabic and English',()=>{
 });
 test('voice commands include spoken-result playback',()=>{
   assert.deepEqual(Voice.parse('read result'),{action:'speak'});
+});
+
+test('spoken trigonometric commands produce expressions accepted by the calculator engine',()=>{
+  const Engine=require('../expression-engine.js');
+  assert.equal(Engine.evaluate(Voice.parse('sin thirty').expression),0.5);
+  assert.equal(Engine.evaluate(Voice.parse('cos sixty').expression),0.5);
 });
