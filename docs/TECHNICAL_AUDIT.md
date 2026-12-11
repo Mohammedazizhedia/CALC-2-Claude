@@ -79,3 +79,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - The canonical Android build copies `app.js` into `www/`, ensuring the script is present in the packaged WebView assets.
 - Six HTML/source regression suites now combine `index.html` and `app.js` when inspecting behavior; the syntax suite separately verifies no inline application script remains and compiles `app.js` with `vm.Script`.
 - Workflow run 232 passed the JavaScript regression step. Android build completion and artifact upload remain pending; no device runtime verification is claimed.
+
+
+## CSS extraction — 2026-12-11
+- The single embedded style block (36,188 characters) was moved verbatim to `styles.css`; `index.html` now links it from the document head.
+- Rule order, responsive breakpoints, font-face definitions, design tokens, and relative font paths were preserved exactly by extracting the original block contents.
+- Android workflow now watches `*.css` changes and copies `styles.css` to `www/` before Capacitor packaging.
+- Six source-based regression tests now include `styles.css` when checking application UI and behavior; syntax test checks the external link and stylesheet invariants.
+- GitHub Actions validation for this extraction is pending; browser/WebView visual parity has not yet been device-verified.
