@@ -118,3 +118,11 @@ test('primary navigation and dialog controls expose localized accessible names',
   assert.match(source,/\$\('settingsClose'\)\.setAttribute\('aria-label',t\('close'\)\)/);
   assert.match(source,/\$\('graphCanvas'\)\.setAttribute\('aria-label',t\('graphCanvasLabel'\)\)/);
 });
+
+test('settings, converter, and smart-tool selections expose their selected state',()=>{
+  assert.match(app,/b\.setAttribute\('aria-pressed',it\[0\]===cur\?'true':'false'\)/);
+  assert.match(app,/b\.setAttribute\('aria-pressed',k===S\.accent\?'true':'false'\)/);
+  assert.match(app,/b\.setAttribute\('aria-pressed',k===i\?'true':'false'\)/);
+  assert.match(app,/b\.setAttribute\('aria-pressed',i===ci\?'true':'false'\)/);
+  assert.match(app,/b\.setAttribute\('aria-pressed',k===activeTool\?'true':'false'\)/);
+});
