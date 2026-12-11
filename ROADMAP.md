@@ -3,27 +3,27 @@
 ## Phase 0 — Stabilize the baseline
 - [x] Select CALC-2-Claude as the primary development baseline.
 - [x] Create an isolated development branch.
-- [ ] Record a complete functional inventory of the current app.
+- [x] Record a source-level functional inventory of the current app (device behavior still requires hands-on testing).
 - [x] Add automated regression tests for the first Smart Tools calculation engine (percentage, discount, tax, profit/margin, installments, and date arithmetic).
 - [x] Replace the permissive expression parser with a strict tested parser; retain the current calculator UI.
 
 ## Phase 1 — Smart Tools (offline-first)
-- [ ] Percentage, discount, markup, VAT, and margin calculator.
-- [ ] Profit / cost / selling-price calculator with explicit margin-vs-markup distinction.
-- [ ] Installment calculator with principal, down payment, term, and entered rate assumptions.
-- [ ] Date and duration calculator.
-- [ ] Reusable favorites and recent calculations.
+- [x] Percentage, increase/decrease, discount, VAT, markup, profit, and target-margin pricing tools.
+- [x] Profit / cost / selling-price calculator with explicit margin-vs-markup distinction.
+- [x] Installment calculator with principal, down payment, term, and entered rate assumptions (estimate only).
+- [x] Date and duration calculator.
+- [x] Recent calculation history with restore, individual delete, and clear-all. Favorites remain open.
 - [ ] Explainable results: formula, inputs, units, and assumptions.
 
 ## Phase 2 — Product quality
 - [ ] Improve tablet and phone responsive layouts.
 - [ ] Improve accessibility, keyboard support, and screen-reader labels.
 - [ ] Add robust input validation and localized number formatting.
-- [ ] Add automated regression tests and a reproducible Android build.
+- [ ] Add converter-wide regression tests, pin npm dependencies, commit a lockfile, and make the Android build reproducible.
 - [ ] Verify voice recognition on actual Android devices.
 
 ## Phase 3 — Consolidation
-- [ ] Review useful capabilities from KIMI-CALC and CALC.
+- [x] Review KIMI-CALC history and voice/TTS features; port persistent history. Voice/TTS enhancements remain open.
 - [ ] Port only verified improvements, with regression tests.
 - [ ] Generate and install a debug APK on Android.
 - [ ] Archive superseded repositories only after successful verification and explicit final review.
