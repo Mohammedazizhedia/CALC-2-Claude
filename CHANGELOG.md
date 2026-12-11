@@ -25,3 +25,11 @@
 - Improved settings panel presentation for phone and larger screens; preserved 3D depth on/off and intensity options with reduced-motion support.
 - Added regression tests for UI preference persistence, flat fallback, and icon structure.
 - Verification baseline before this UI batch: GitHub Actions run 77 passed 29 tests and Android assembleDebug; the UI batch itself awaits its own CI run and device testing.
+
+
+## 2026-12-11 — Bilingual voice and lock-screen access
+- Added standalone voice command engine and tests for Arabic/Egyptian Arabic and English number/operator phrases, Arabic numerals, decimals, and scientific commands.
+- Complete spoken expressions are evaluated immediately; parser is independent of the selected app UI language.
+- Added native Android speech recognition plugin using API 34+ automatic language detection and language switching, constrained to ar-EG and en-US. Legacy plugin/browser fallback retained.
+- Added Quick Settings tile, lock-screen-visible MainActivity declaration, and native icon asset. Phone remains keyguard-protected; no credential bypass is implemented.
+- Physical-device validation is still pending.
