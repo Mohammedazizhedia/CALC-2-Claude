@@ -208,3 +208,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Confirm JavaScript regression suite and Android debug build for CSS extraction (workflow run 241 succeeded; debug artifact uploaded).
 - [ ] Perform browser/WebView visual checks on phone and tablet before claiming visual equivalence; CI success does not replace device rendering checks.
 - [ ] Review performance and resource loading; avoid claiming extraction alone improves runtime speed.
+
+
+## Frontend resource-loading review — 2026-12-11
+- [x] Verify stylesheet and application script are loaded as local packaged assets after extraction.
+- [x] Check CSS imports, font-face declarations, responsive breakpoints, and runtime network references.
+- [x] Confirm no recurring JavaScript interval timer or dynamic code execution (`eval` / `new Function`) is present in the application shell.
+- [x] Retain CSS cascade unchanged because minification/cascade cleanup has no demonstrated benefit without visual regression evidence.
+- [ ] Verify actual WebView rendering, font loading, responsiveness, and interaction on phone and tablet.
+- [ ] Reassess the four moderate build-tool npm advisories when upstream fixes become available.
