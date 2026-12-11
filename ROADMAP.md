@@ -182,6 +182,7 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 
 
 ## Repository hygiene — 2026-12-11
+- [x] Make CI font downloads fail safely on HTTP errors and verify required font assets before packaging.
 - [x] Inspect the complete active-branch file tree and identify the canonical Android build workflow.
 - [x] Remove the obsolete root-level build workflow that duplicated and conflicted with the GitHub Actions build.
 - [x] Expand ignore rules for local secrets, signing files, generated packages/build output, and IDE state.
