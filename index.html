@@ -137,12 +137,14 @@ body[data-motion="off"] *,body[data-motion="off"] *::before,body[data-motion="of
 @media (prefers-reduced-motion:reduce){.k,.toast,.mic.on{transition:none;animation:none}}
 
 /* CALC premium night-sky design system — presentation layer only */
+body[data-t="light"]{color-scheme:light}
+body[data-t="dark"]{color-scheme:dark}
 :root{color-scheme:dark;--gold:#FFC247;--gold-soft:#FFE5A0;--glass:rgba(9,31,55,.82);--glow:rgba(44,190,229,.22)}
 body{background:radial-gradient(ellipse at 50% 0%,#124568 0%,#09243D 38%,#041326 78%,#020B17 100%);color:var(--tx)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;background:radial-gradient(circle at 12% 18%,rgba(36,176,212,.22),transparent 28%),radial-gradient(circle at 88% 10%,rgba(255,190,70,.13),transparent 24%),repeating-linear-gradient(135deg,transparent 0 46px,rgba(119,190,220,.035) 47px 48px)}
 .app{max-width:760px;gap:12px;padding-inline:clamp(12px,3vw,26px)}
 header{display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-template-areas:"brand settings" "nav nav";gap:9px;align-items:center;padding:4px 2px}
-header::before{grid-area:brand;content:"CALC  ·  SMART CALCULATOR";font-size:clamp(1.12rem,3.8vw,1.65rem);font-weight:900;letter-spacing:.075em;color:#FFE2A0;text-shadow:0 0 18px rgba(255,194,71,.22)}
+header::before{grid-area:brand;content:attr(data-brand);font-size:clamp(1.12rem,3.8vw,1.65rem);font-weight:900;letter-spacing:.075em;color:#FFE2A0;text-shadow:0 0 18px rgba(255,194,71,.22)}
 #set{grid-area:settings}
 .tabs{grid-area:nav;flex:initial;gap:5px;padding:5px;border-radius:17px;background:rgba(5,22,40,.72);border:1px solid rgba(108,177,213,.27);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .tabs button{min-height:42px;color:#B7C7D9;font-size:clamp(.72rem,2.4vw,.9rem);border-radius:12px}
@@ -471,6 +473,7 @@ $('swap').onclick=function(){var a=$('uA').value;$('uA').value=$('uB').value;$('
 
 function applyLang(){
   var ar=S.lang==='ar';
+  document.querySelector('header').setAttribute('data-brand',ar?'CALC  ·  الحاسبة الذكية':'CALC  ·  SMART CALCULATOR');
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
   document.title=t('title');$('set').setAttribute('aria-label',t('settings'));
