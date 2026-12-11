@@ -108,3 +108,7 @@
 - Expanded `.gitignore` to exclude local environment/signing material, generated Android packages and build output, local Gradle properties, and IDE state.
 - Reviewed the active branch tree and retained the application engines, native Android integration, tests, dependencies, approved icon source, and project continuity records.
 - No application feature or calculation behavior was intentionally changed. A fresh regression run and Android debug build are required for this cleanup commit.
+
+
+## 2026-12-11 — CI reliability
+- Hardened CI font downloads with HTTP failure checks, bounded retries/timeouts, and asset validation before packaging.
