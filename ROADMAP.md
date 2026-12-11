@@ -199,3 +199,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] JavaScript regression suite passed in GitHub Actions run 232.
 - [ ] Confirm Android debug build and artifact upload for run 232.
 - [ ] Consider CSS extraction as a separate, independently tested follow-up; preserve cascade order and responsive overrides.
+
+
+## Application maintainability — follow-up
+- [x] Extract CSS into `styles.css` without changing rule order, media queries, tokens, or font paths.
+- [x] Add CSS packaging and workflow path triggers.
+- [x] Update regression coverage for external stylesheet and app script.
+- [ ] Confirm JavaScript regression suite and Android debug build for CSS extraction.
+- [ ] Perform browser/WebView visual checks on phone and tablet before claiming visual equivalence.
+- [ ] Review performance and resource loading; avoid claiming extraction alone improves runtime speed.
