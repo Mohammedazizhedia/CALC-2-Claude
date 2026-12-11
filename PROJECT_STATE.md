@@ -258,3 +258,11 @@
 - Added Arabic/English accessible names to calculator keypad actions, including the icon-only backspace key; labels refresh when the application language changes.
 - Debug artifact: `CALC-v0.1.261-debug`, 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
 - Physical TalkBack, actual keypad announcement quality, and device operation remain NOT_TESTED.
+
+
+## Verified angle-mode accessibility — Workflow 263 (2026-12-11 23:24 UTC)
+- Workflow 263 completed successfully on `feature/smart-tools-foundation`: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48897421348.
+- JavaScript regression suite, Android debug build, and both artifact uploads succeeded.
+- Added localized Arabic/English accessible names and `aria-pressed` degree/radian state for the scientific keypad angle toggle and graph angle toggle; state refreshes when toggled or language changes.
+- Debug artifact: `CALC-v0.1.263-debug`, 6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`.
+- Physical TalkBack and device verification remain NOT_TESTED.
