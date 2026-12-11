@@ -285,16 +285,8 @@ function voice(txt){
   S.expr=command.expression;S.done=false;preview();act('eq');
   return S.prev!==t('err');
 }
-function recognize(){
-  var cap=window.Capacitor&&Capacitor.Plugins||{};
-  var bilingual=cap.BilingualSpeechRecognition;
-  if(bilingual){
-    return bilingual.requestPermissions().then(function(p){
-      if(p&&p.microphone&&p.microphone!=='granted')throw 'perm';
-      return bilingual.start();
-    }).then(function(r){return r&&r.matches||[]});
-  }
-  var P=cap.SpeechRecognition;
+function recognizeFallback(){
+  var cap=window.Capacitor&&Capacitor.Plugins||{},P=cap.SpeechRecognition;
   if(P)return P.requestPermissions().then(function(p){
     if(p&&p.speechRecognition&&p.speechRecognition!=='granted')throw 'perm';
     var locale=(navigator.language||'en-US');
@@ -307,6 +299,17 @@ function recognize(){
     var r=new SR();r.lang=navigator.language||'en-US';r.maxAlternatives=5;
     r.onresult=function(e){var a=[];for(var i=0;i<e.results[0].length;i++)a.push(e.results[0][i].transcript);resolve(a)};
     r.onerror=function(){reject('verr')};r.onnomatch=function(){reject('verr')};r.start();
+  });
+}
+function recognize(){
+  var cap=window.Capacitor&&Capacitor.Plugins||{},bilingual=cap.BilingualSpeechRecognition;
+  if(!bilingual)return recognizeFallback();
+  return bilingual.requestPermissions().then(function(p){
+    if(p&&p.microphone&&p.microphone!=='granted')throw 'perm';
+    return bilingual.start();
+  }).then(function(r){return r&&r.matches||[]}).catch(function(error){
+    if(error==='perm')throw error;
+    return recognizeFallback();
   });
 }
 function speakResult(){
