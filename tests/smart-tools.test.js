@@ -52,6 +52,14 @@ test('date arithmetic clamps end-of-month safely',()=>{
   assert.equal(T.addMonths('2024-01-31',1),'2024-02-29');
   assert.equal(T.addDays('2024-02-28',2),'2024-03-01');
 });
+test('calendar duration clamps leap-day anniversaries and month ends',()=>{
+  const leap=T.durationBetween('2024-02-29','2025-02-28');
+  assert.deepEqual([leap.years,leap.months,leap.days,leap.totalDays],[1,0,0,365]);
+  const monthEnd=T.durationBetween('2024-01-31','2024-03-30');
+  assert.deepEqual([monthEnd.years,monthEnd.months,monthEnd.days],[0,1,30]);
+  const reverse=T.durationBetween('2025-02-28','2024-02-29');
+  assert.deepEqual([reverse.sign,reverse.years,reverse.months,reverse.days],[-1,1,0,0]);
+});
 test('invalid calendar dates are rejected',()=>{
   assert.throws(()=>T.parseDate('2025-02-29'),RangeError);
 });
