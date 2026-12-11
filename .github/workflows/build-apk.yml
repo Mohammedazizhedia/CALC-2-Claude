@@ -75,6 +75,10 @@ jobs:
           PY
           # Stable DEBUG signing key: prefer protected Actions Secrets; use the tracked
           # legacy file only until the owner finishes adding the four secrets.
+          export ANDROID_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD:-android}"
+          export ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS:-androiddebugkey}"
+          export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-android}"
+          export ANDROID_KEYSTORE_PATH="$HOME/.android/debug.keystore"
           python3 - <<'PY'
           import base64, os
           from pathlib import Path
@@ -96,10 +100,6 @@ jobs:
           target = Path.home() / '.android' / 'debug.keystore'
           target.parent.mkdir(parents=True, exist_ok=True)
           target.write_bytes(keystore)
-          with open(os.environ['GITHUB_ENV'], 'a') as env:
-              for name in required:
-                  env.write(f'{name}={os.environ[name]}\\n')
-              env.write(f'ANDROID_KEYSTORE_PATH={target}\\n')
           print('Stable debug signing material configured')
           PY
           # Bind Gradle's DEBUG signing config to the same stable key and protected credentials.
