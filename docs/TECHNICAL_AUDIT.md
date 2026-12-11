@@ -71,3 +71,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - No `eval`, `new Function`, or `document.write` use was found in the inspected app shell.
 - No source modules or native files were deleted in this pass because each tracked runtime component has a build or app reference; no orphaned source file was proven.
 - Verification: workflow run 208 passed after the CI font-validation change; its logs confirmed all three downloaded fonts and the committed IBM Plex Arabic font were recognized as TrueType files, the npm audit gate reported 4 moderate / 0 high / 0 critical findings, and Gradle completed with `BUILD SUCCESSFUL`.
+
+
+## Application script extraction — 2026-12-11
+- `index.html` originally contained a 42,050-character inline application script and five external engine scripts. The inline script was extracted verbatim into `app.js` and remains a classic script wrapped in the same IIFE.
+- `index.html` now references `app.js` after `expression-engine.js`, `voice-command-engine.js`, `smart-tools.js`, `converter-engine.js`, and `graph-engine.js`; engine order is unchanged.
+- The canonical Android build copies `app.js` into `www/`, ensuring the script is present in the packaged WebView assets.
+- Six HTML/source regression suites now combine `index.html` and `app.js` when inspecting behavior; the syntax suite separately verifies no inline application script remains and compiles `app.js` with `vm.Script`.
+- Workflow run 232 passed the JavaScript regression step. Android build completion and artifact upload remain pending; no device runtime verification is claimed.
