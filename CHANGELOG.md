@@ -16,3 +16,4 @@
 - Corrected date-duration arithmetic at leap-day anniversaries and month-end boundaries; added regression coverage for calendar clamping.
 - Added an exact-version Capacitor package manifest and `tar@8.1.7` override; CI now reports dependency audit details and exports the generated lockfile.
 - Added build concurrency and path filters so documentation-only changes do not launch Android builds and superseded builds are cancelled.
+- Committed `package-lock.json` and switched the Android build to `npm ci`; a dedicated workflow keeps the lockfile synchronized with `package.json`.
