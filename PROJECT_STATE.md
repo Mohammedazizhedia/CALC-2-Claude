@@ -172,4 +172,4 @@
 
 
 ## CI asset validation — 2026-12-11
-- Latest CI hardening also makes remote font downloads fail loudly on HTTP errors, retries transient failures with bounded timeouts, and verifies the downloaded font files are non-empty before Android packaging. Latest cleanup change is awaiting its own CI run.
+- Latest CI hardening makes remote font downloads fail loudly on HTTP errors, retries transient failures with bounded timeouts, and verifies the downloaded font files are non-empty before Android packaging. Workflow run 208 completed successfully after this change: regression tests, font checks, Android debug build, and artifact upload all passed.
