@@ -35,7 +35,7 @@
 - No later proposal, speculative redesign, 3D alternative, or assistant-generated concept is approved. Match the supplied reference rather than inventing a new direction.
 - Implementation must preserve all existing calculation, history, voice, converter, Smart Tools, localization, and persistence behavior. Visual work must not rewrite domain logic.
 - Required execution: inspect current source and tests; map each visible reference element to the current implementation; change only necessary presentation files/components; centralize design tokens; implement responsive Arabic RTL and English LTR; run regression tests and Android debug CI; validate screenshots/device rendering before claiming visual completion.
-- Status: reference **USER_APPROVED**; implementation and device visual validation are **IN_PROGRESS / NOT_TESTED** until evidence is produced.
+- Status: reference **USER_APPROVED** and its Dropbox file identity is verified. The Dropbox connector currently exposes preview/metadata but not the PNG pixel data to the implementation workspace; therefore detailed visual inspection and faithful coding are **BLOCKED pending direct image attachment/access**. Do not infer colors, geometry, typography or keypad arrangement from the filename. Device visual validation remains **NOT_TESTED**.
 
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
