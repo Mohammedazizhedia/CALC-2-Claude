@@ -55,3 +55,15 @@
 
 ## Current execution status
 The Dropbox reference remains unavailable at pixel level, but the user explicitly authorized a fresh assistant-designed direction. Initial premium night-sky styling is committed on the feature branch. JavaScript regression, Android CI, and physical-device visual validation remain pending; do not equate source commit or CI success with user acceptance.
+
+
+## Phase 2 corrective batch — user feedback (2026-12-11)
+- [x] Restore Arabic Android display name `الحاسبة`; preserve application ID.
+- [x] Add BFB.AI textual signature to the in-app version footer.
+- [x] Add pure-black and pure-white appearance modes.
+- [x] Add standard / matte / glossy finish controls for the active color system.
+- [x] Add native Android TTS integration with browser fallback.
+- [x] Improve Arabic/English native recognition fallback paths.
+- [ ] Run JS regression tests and Android debug build for this corrective batch.
+- [ ] Install on Android phone/tablet and test Arabic recognition, English recognition, Arabic TTS, English TTS, permission denial, and missing voice-data behavior.
+- [ ] Confirm exact BFB signature artwork/wording if a graphic logo or expanded tagline is required; current implementation uses the concise BFB.AI text mark.
