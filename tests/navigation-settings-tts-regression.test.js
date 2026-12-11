@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
 const app=fs.readFileSync('app.js','utf8');
-const source=html+'\n'+app;
+const css=fs.readFileSync('styles.css','utf8');
+const source=html+'\n'+css+'\n'+app;
 const main=fs.readFileSync('native/android/MainActivity.java','utf8');
 const tts=fs.readFileSync('native/android/CalcTextToSpeechPlugin.java','utf8');
 
