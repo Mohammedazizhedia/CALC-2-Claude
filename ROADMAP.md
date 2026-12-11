@@ -130,3 +130,17 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Retry through the alternate Arabic/English recognition path only when native candidates do not form a valid CALC voice command.
 - [x] Merge unique native and fallback candidates so either language service can supply a usable transcript.
 - [ ] Verify Arabic and English speech on the user's Android device, including mixed-language speech and noisy environments.
+
+
+## 2026-12-11 19:40 — compact navigation, voice controls and signing continuity
+- [x] Replace the full-width mode tabs with a compact dropdown beside the CALC title.
+- [x] Add a direct Tools shortcut beside Settings.
+- [x] Keep Standard, Scientific, Converter and History reachable from the dropdown.
+- [x] Add a persistent setting to show/hide microphone and speaker controls.
+- [x] Prevent automatic execution when speech alternatives contain multiple distinct valid interpretations.
+- [ ] Run regression suite and Android debug build for this batch.
+- [ ] Verify compact layout and dropdown behavior on phone and tablet.
+- [ ] Test Arabic/English recognition, especially numbers and mixed-language names, on-device.
+- [x] Confirm CI decodes the same fixed debug keystore before each debug build.
+- [ ] Move the debug signing key from the public repository into protected Actions Secrets without changing its certificate; the current GitHub connector cannot write Actions secrets.
+- [ ] If the installed app has a certificate different from the fixed CI key, perform a one-time uninstall/reinstall migration; verify all later APKs update in place.
