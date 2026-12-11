@@ -54,6 +54,6 @@ test('native Android text-to-speech plugin is registered and supports locale sel
   assert.match(tts,/isLanguageAvailable\(locale\)/);
   assert.match(html,/CalcTextToSpeech/);
 });
-test('Android app label remains Arabic and package identity is stable',()=>{
+test('Android app label is CALC and package identity is stable',()=>{
   assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
 });
