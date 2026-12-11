@@ -62,3 +62,12 @@
 4. Do not claim physical-device verification based only on CI builds.
 5. Do not add framework machinery or optional infrastructure unless a concrete CALC requirement justifies it.
 6. The Dropbox image above is the only approved visual reference; implement it faithfully and do not substitute another design.
+
+
+## User feedback and corrective batch (2026-12-11 16:34 UTC)
+- User reported the Android display name had been changed; build initialization now restores the Arabic app name `الحاسبة` while retaining the stable application ID `com.mohammed.calculator`.
+- Added a visible `BFB.AI` signature in the in-app version footer. This is a text mark, not a supplied logo asset.
+- Added true black and pure-white theme modes and a global finish selector (standard, matte, glossy) applied to the selected accent palette.
+- Added a native Android TextToSpeech Capacitor plugin and routed result speech through it first, retaining browser speech as fallback.
+- Improved native Arabic/English speech-recognition fallback: Android 14+ attempts automatic language detection first, then explicit ar-EG and en-US recognition if needed; older Android versions use explicit locale fallback.
+- Status: source changes committed; device microphone permissions, installed Arabic/English speech services, TTS voice availability, pronunciation quality, and actual hardware operation remain NOT_TESTED until exercised on the user's Android device.
