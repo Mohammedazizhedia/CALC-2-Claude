@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const app=fs.readFileSync('app.js','utf8');
+const source=html+'\n'+app;
 const main = fs.readFileSync('native/android/MainActivity.java', 'utf8');
 const plugin = fs.readFileSync('native/android/CalcHapticsPlugin.java', 'utf8');
 
@@ -18,12 +20,12 @@ test('native haptics plugin is registered and maps semantic feedback styles', ()
 });
 
 test('haptics are user-configurable, persistent, and wired to calculator actions', () => {
-  assert.match(html, /id="sHaptics"/);
-  assert.match(html, /calcHaptics/);
-  assert.match(html, /function haptic\(kind\)/);
-  assert.match(html, /haptic\('tap'\)/);
-  assert.match(html, /haptic\(S\.prev===t\('err'\)\?'error':'success'\)/);
-  assert.match(html, /Haptic feedback/);
-  assert.match(html, /الاهتزاز اللمسي/);
-  assert.match(html, /plugin\.impact\(\{style:kind\|\|'tap'\}\)\.catch\(function\(\)\{\}\)/);
+  assert.match(source, /id="sHaptics"/);
+  assert.match(source, /calcHaptics/);
+  assert.match(source, /function haptic\(kind\)/);
+  assert.match(source, /haptic\('tap'\)/);
+  assert.match(source, /haptic\(S\.prev===t\('err'\)\?'error':'success'\)/);
+  assert.match(source, /Haptic feedback/);
+  assert.match(source, /الاهتزاز اللمسي/);
+  assert.match(source, /plugin\.impact\(\{style:kind\|\|'tap'\}\)\.catch\(function\(\)\{\}\)/);
 });
