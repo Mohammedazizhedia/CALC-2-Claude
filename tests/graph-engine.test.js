@@ -19,6 +19,13 @@ test('graph engine respects angle mode and isolates undefined samples',()=>{
   const tangent=Graph.sample('tan(x)',{xMin:80,xMax:100,points:200,degrees:true});
   assert.ok(tangent.points.some(p=>p===null));
 });
+test('graph engine plots multiple functions together and limits plot count',()=>{
+  const plots=Graph.sampleMany('x^2\nsin(x)\n2x+1',{xMin:-2,xMax:2,points:100});
+  assert.equal(plots.length,3);
+  assert.deepEqual(plots.map(p=>p.expression),['x^2','sin(x)','2x+1']);
+  assert.throws(()=>Graph.sampleMany('x\nx^2\nsin(x)\ncos(x)\ntan(x)\n2x'));
+  assert.throws(()=>Graph.sampleMany('x^2; sin(1)'));
+});
 test('graph engine rejects unsafe, malformed and unbounded requests',()=>{
   assert.throws(()=>Graph.sample('x;alert(1)'));
   assert.throws(()=>Graph.sample('sin(1)'));
