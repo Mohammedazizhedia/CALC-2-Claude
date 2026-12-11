@@ -86,6 +86,7 @@
     var tokens=words.filter(function(w){return w!=='and'&&allowed.test(w)});
     if(!tokens.length)return null;
     var expr=tokens.join('').replace(/ROOT/g,'√(');
+    expr=expr.replace(/(sin|cos|tan|asin|acos|atan|ln|log)(\\d+(?:\\.\\d+)?)/g,'$1($2)');
     if(expr.indexOf('√(')===0&&/^√\(\d+(?:\.\d+)?$/.test(expr))expr+=')';
     if(!/^[\d.πe(√a-z+−×÷^!%]/i.test(expr))return null;
     return {expression:expr,language:/[\u0600-\u06FF]/.test(s)?'ar':'en',autoCalculate:true};
