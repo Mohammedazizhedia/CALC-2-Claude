@@ -153,3 +153,16 @@ test('scientific keypad functions and constants expose localized accessible name
   assert.match(app,/Euler constant to the power/);
   assert.match(app,/return names\[v\]\|\|v/);
 });
+
+test('primary action buttons and converter fields receive localized accessible names',()=>{
+  assert.match(source,/<button class="ib" id="set" type="button"><\/button>/);
+  assert.match(source,/<button class="mic" id="mic" type="button"><\/button>/);
+  assert.match(app,/\$\('set'\)\.setAttribute\('aria-label',t\('settings'\)\)/);
+  assert.match(app,/\$\('toolsShortcut'\)\.setAttribute\('aria-label',t\('tools'\)\)/);
+  assert.match(app,/\$\('mic'\)\.setAttribute\('aria-label',t\('mic'\)\)/);
+  assert.match(app,/\$\('swap'\)\.setAttribute\('aria-label',t\('swap'\)\)/);
+  assert.match(app,/\$\('vA'\)\.setAttribute\('aria-label',t\('sourceValue'\)\)/);
+  assert.match(app,/\$\('uA'\)\.setAttribute\('aria-label',t\('sourceUnit'\)\)/);
+  assert.match(app,/\$\('vB'\)\.setAttribute\('aria-label',t\('convertedValue'\)\)/);
+  assert.match(app,/\$\('uB'\)\.setAttribute\('aria-label',t\('targetUnit'\)\)/);
+});
