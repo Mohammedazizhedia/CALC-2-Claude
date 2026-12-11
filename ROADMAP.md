@@ -99,3 +99,18 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Install on the user's device and verify update behavior and displayed app name.
 - [ ] User confirms Pure Black/Pure White rendering and all three finishes.
 - [ ] User verifies Arabic/English speech input, Arabic/English spoken output, and haptic feedback on-device.
+
+
+## 2026-12-11 17:19 — navigation, settings, voice output and brand follow-up
+- [x] Add native Android back interception; Settings closes before tab navigation, and app exit is last resort.
+- [x] Return from History/Tools/Converter/Scientific tab to Standard calculator on Back.
+- [x] Stop active recognition or speech when Back is pressed.
+- [x] Harden Settings Studio opening and expose an actionable error if initialization fails.
+- [x] Ensure the settings sheet and panel accept pointer/touch interaction.
+- [x] Add full in-app BFB.AI / Built For Benefits signature.
+- [x] Serialize TTS output, stop previous utterance, set speech audio attributes, select an installed language voice, and track utterance completion.
+- [ ] Run JS regression tests and Android debug build for this batch.
+- [ ] User confirms settings controls respond and Android Back stays inside CALC.
+- [ ] User confirms whether ChatGPT appears as installer-source attribution or as a field within the install dialog; APK cannot rewrite Android's installer package attribution.
+- [ ] Ask user to identify the remaining microphone symptom (wrong transcript, delayed result, repeated transcript, or no recognition) before choosing a targeted recognition fix.
+- [ ] Physical test Arabic/English TTS for natural speech without duplicate playback.
