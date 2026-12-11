@@ -67,3 +67,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Run JS regression tests and Android debug build for this corrective batch.
 - [ ] Install on Android phone/tablet and test Arabic recognition, English recognition, Arabic TTS, English TTS, permission denial, and missing voice-data behavior.
 - [ ] Confirm exact BFB signature artwork/wording if a graphic logo or expanded tagline is required; current implementation uses the concise BFB.AI text mark.
+
+
+## Haptic feedback
+- [x] Add native Android haptic feedback bridge without requesting vibration permission.
+- [x] Add tap, success, and error feedback semantics.
+- [x] Add persistent Arabic/English enable/disable control.
+- [ ] Verify behavior and system-setting compliance on supported Android phone/tablet hardware.
