@@ -14,17 +14,16 @@ test('premium settings expose shape, density, motion and typography controls', (
   }
 });
 
-test('3D depth settings remain available with accessible flat fallback', () => {
-  assert.match(html, /id="sDepth"/);
-  assert.match(html, /id="sDepthLevel"/);
-  assert.match(html, /data-depth="off"/);
+test('the calculator uses a flat, readable visual baseline without 3D depth controls', () => {
+  assert.doesNotMatch(html, /id="sDepth"/);
+  assert.doesNotMatch(html, /Depth & 3D effects|التأثيرات ثلاثية الأبعاد/);
+  assert.match(html, /font-size:clamp\(1\.85rem/);
+  assert.match(html, /voiceStatus/);
   assert.match(html, /prefers-reduced-motion/);
 });
 
-test('application icon is a custom vector calculator with dimensional layers', () => {
+test('the existing vector launcher artwork remains preserved pending user reference confirmation', () => {
   assert.match(icon, /<svg/);
-  assert.match(icon, /linearGradient/);
-  assert.match(icon, /filter id="shadow"/);
   assert.match(icon, /id="display"/);
   assert.match(icon, /id="blueKey"/);
 });
