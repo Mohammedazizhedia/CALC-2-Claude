@@ -19,9 +19,9 @@
 - [x] Create a distinct premium vector launcher-icon direction.
 - [x] Add vector-to-PNG generation to the Android build pipeline.
 - [x] Reorganize settings into a cohesive Settings Studio.
-- [x] Add optional 3D depth styling with three intensity levels and persistent preference.
+- [x] Establish a flat visual baseline; 3D depth treatment was removed after user feedback.
 - [ ] Validate the new icon on launcher masks and themed-icon mode.
-- [ ] Review every app surface for consistent elevation, shadows, gradients, pressed/focused states, and readable contrast.
+- [ ] Review every app surface for consistent flat surfaces, pressed/focused states, and readable contrast.
 - [ ] Improve phone/tablet adaptive layouts and screen-reader/keyboard support.
 - [ ] Pin font revisions and verify checksums.
 - [ ] Verify voice recognition and spoken-result TTS on actual Android devices.
@@ -39,3 +39,12 @@
 
 ## Current priority
 Finish and verify the new visual system and launcher icon, complete dependency audit remediation, then run physical-device checks before repository retirement.
+
+## User correction priorities — 2026-12-11
+- [x] Remove the rejected 3D treatment and return to flat surfaces.
+- [x] Improve key/result/navigation typography sizing and weight.
+- [x] Add visible partial voice transcription feedback.
+- [x] Correct spoken trigonometric function syntax and add engine-level regression tests.
+- [ ] Receive and apply the exact previously approved launcher-icon image; current shared-chat URL was inaccessible.
+- [ ] Validate voice capture, recognition accuracy, and typography visually on the Galaxy S25.
+- [ ] Tune the voice flow based on the actual device test, not CI alone.
