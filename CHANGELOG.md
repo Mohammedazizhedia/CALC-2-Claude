@@ -9,4 +9,6 @@
 - Integrated a new Smart Tools workspace into the app without replacing the standard, scientific, or converter modes.
 - Replaced the permissive calculator expression parser with a strict parser that validates parentheses, malformed expressions, percentage semantics, and operator precedence.
 - Added persistent calculation history (up to 100 successful results) with restore, individual deletion, and clear-all.
+- Added spoken calculation results using the device's Arabic or English text-to-speech voice when available.
 - Removed build-time ZIP extraction and automatic Git pushes; restricted the build workflow token to read-only.
+- Pinned direct Capacitor dependencies and added an npm audit summary to the CI build log.
