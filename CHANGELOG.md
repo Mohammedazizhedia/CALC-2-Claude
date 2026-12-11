@@ -17,3 +17,11 @@
 - Added an exact-version Capacitor package manifest and `tar@8.1.7` override; CI now reports dependency audit details and exports the generated lockfile.
 - Added build concurrency and path filters so documentation-only changes do not launch Android builds and superseded builds are cancelled.
 - Committed `package-lock.json` and switched the Android build to `npm ci`; a dedicated workflow keeps the lockfile synchronized with `package.json`.
+
+
+## 2026-12-11 — Premium visual foundation
+- Added a new custom layered calculator icon in SVG and included SVG changes in the Android build workflow path filters so launcher assets are regenerated.
+- Expanded Settings Studio with saved controls for corner geometry, compact/comfortable density, motion effects, and font scale.
+- Improved settings panel presentation for phone and larger screens; preserved 3D depth on/off and intensity options with reduced-motion support.
+- Added regression tests for UI preference persistence, flat fallback, and icon structure.
+- Verification baseline before this UI batch: GitHub Actions run 77 passed 29 tests and Android assembleDebug; the UI batch itself awaits its own CI run and device testing.
