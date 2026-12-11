@@ -250,3 +250,11 @@
 - Added regression assertions for focus indicators and touch sizing. The first test attempt exposed an overly strict regex in the new test (not an app build defect); the assertion was corrected and the rerun passed.
 - Artifact: `CALC-v0.1.259-debug`, 6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`.
 - Physical device, TalkBack, actual touch comfort, and keyboard-navigation checks remain NOT_TESTED.
+
+
+## Verified accessibility refinement — Workflow 261 (2026-12-11 22:54 UTC)
+- Workflow 261 completed successfully on `feature/smart-tools-foundation`; run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48892917775.
+- JavaScript regression suite, Android debug build, and both artifact uploads succeeded.
+- Added Arabic/English accessible names to calculator keypad actions, including the icon-only backspace key; labels refresh when the application language changes.
+- Debug artifact: `CALC-v0.1.261-debug`, 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
+- Physical TalkBack, actual keypad announcement quality, and device operation remain NOT_TESTED.
