@@ -74,3 +74,17 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Add tap, success, and error feedback semantics.
 - [x] Add persistent Arabic/English enable/disable control.
 - [ ] Verify behavior and system-setting compliance on supported Android phone/tablet hardware.
+
+
+## User clarification corrective batch — 2026-12-11 17:00 UTC
+- [x] Set product identity to exactly CALC in the HTML title, app header, and Android build initialization.
+- [x] Keep BFB.AI as the exact in-app signature; do not expand or rename it.
+- [x] Move Black and White out of the Light/Dark mode selector and into the accent palette.
+- [x] Keep Standard, Matte, and Glossy finish choices independent of accent and appearance mode.
+- [x] Add explicit black/white surface, key, text, control, and border contrast overrides.
+- [x] Make the native haptic bridge report when Android did not perform the requested feedback instead of always resolving success.
+- [x] Make native TTS wait briefly for Android engine initialization and check locale voice availability before speaking.
+- [ ] Run full JavaScript regression suite and Android debug build for this corrective batch.
+- [ ] Inspect APK metadata to verify app label CALC and signature/artifact metadata.
+- [ ] Test Arabic voice commands, English voice commands, Arabic TTS, English TTS, and haptics on the user's physical device; all remain NOT_TESTED until then.
+- [ ] If Android shows "Installed from ChatGPT", explain this is installer-source attribution controlled by Android, not the app's product name or editable APK publisher field.
