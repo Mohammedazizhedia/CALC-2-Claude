@@ -5,6 +5,8 @@
 - Kept the existing lightweight architecture and continuity documents; did not add unrelated framework infrastructure or high-risk financial-ledger controls.
 - CI now initializes the Android app display label as CALC.
 - CI now creates a versioned artifact filename: `CALC-v0.1.<run>-debug.apk`.
+- Added a version footer to Settings Studio; CI injects the same `0.1.<run>` value used by Android versionName.
+- Run 122 passed regression tests and Android debug assembly; its artifact contains `CALC-v0.1.122-debug.apk`.
 - Preserved the existing application ID and debug signing identity; no signing-key rotation or destructive migration was performed.
 - Consolidated the app icon source to the assistant-created `icon.svg`.
 - Removed conflicting root-level icon variants `icon-background.png`, `icon-foreground.png`, and `icon-only.png`.
