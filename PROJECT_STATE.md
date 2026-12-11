@@ -241,3 +241,12 @@
 - Debug artifact: `CALC-v0.1.256-debug`, 6,070,894 bytes; artifact SHA-256: `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
 - Source/test commit for this batch: `931d33ee674badb19e34736072f1dc1f84a5a3fa`; CI success verifies the code at that commit.
 - Selected-state accessibility is implemented for settings segmented controls, accent choices, converter categories, and Smart Tools categories. TalkBack/device verification remains NOT_TESTED.
+
+
+## Verified accessibility refinement — Workflow 259 (2026-12-11 22:42 UTC)
+- Workflow 259 completed successfully on `feature/smart-tools-foundation`: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48891147657.
+- JavaScript regression suite, Android debug build, and both artifact uploads succeeded.
+- Added visible `:focus-visible` indicators for buttons, role buttons, inputs, selects, and textareas, plus 48px minimum touch sizing for key navigation/category controls and 48px microphone/speaker controls.
+- Added regression assertions for focus indicators and touch sizing. The first test attempt exposed an overly strict regex in the new test (not an app build defect); the assertion was corrected and the rerun passed.
+- Artifact: `CALC-v0.1.259-debug`, 6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`.
+- Physical device, TalkBack, actual touch comfort, and keyboard-navigation checks remain NOT_TESTED.
