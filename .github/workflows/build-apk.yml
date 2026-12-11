@@ -31,7 +31,7 @@ jobs:
           java-version: 21
       - name: Build
         run: |
-          mkdir -p www/fonts && cp index.html www/
+          mkdir -p www/fonts && cp index.html smart-tools.js www/
           curl -L -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
           curl -L -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
           curl -L -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
