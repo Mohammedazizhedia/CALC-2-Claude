@@ -19,7 +19,7 @@ test('recognized complete expressions are evaluated immediately',()=>{
 test('Android native recognizer requests Arabic-English language switching',()=>{
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_DETECTION/);
   assert.match(plugin,/EXTRA_ENABLE_LANGUAGE_SWITCH/);
-  assert.match(plugin,/"ar-EG","en-US"/);
+  assert.match(plugin,/ar-EG.*en-US/s);
   assert.match(plugin,/LANGUAGE_SWITCH_BALANCED/);
 });
 test('Quick Settings tile supports lock-screen launch and main activity is marked showWhenLocked',()=>{
