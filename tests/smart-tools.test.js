@@ -1,0 +1,48 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const T=require('../smart-tools.js');
+
+test('percentage calculations',()=>{
+  assert.equal(T.percentageOf(200,10).amount,20);
+  assert.equal(T.adjustByPercent(200,10,'increase').result,220);
+  assert.equal(T.adjustByPercent(200,10,'decrease').result,180);
+});
+test('discount and tax are explicit',()=>{
+  assert.deepEqual([T.discount(1000,15).discount,T.discount(1000,15).final],[150,850]);
+  assert.deepEqual([T.tax(1000,14).tax,T.tax(1000,14).gross],[140,1140]);
+});
+test('markup and margin are not conflated',()=>{
+  const p=T.profit(80,100);
+  assert.equal(p.markupPercent,25);
+  assert.equal(p.marginPercent,20);
+  assert.equal(T.priceFromMargin(80,20).sellingPrice,100);
+});
+test('installment at zero interest',()=>{
+  const r=T.installment({principal:12000,downPayment:2000,annualRate:0,months:10});
+  assert.equal(r.monthlyPayment,1000);
+  assert.equal(r.totalPaid,12000);
+  assert.equal(r.financingCost,0);
+});
+test('installment with reducing-balance interest',()=>{
+  const r=T.installment({principal:12000,downPayment:0,annualRate:12,months:12});
+  assert.equal(r.monthlyPayment,1066.19);
+  assert.ok(r.totalPaid>12000);
+});
+test('invalid finance inputs are rejected',()=>{
+  assert.throws(()=>T.installment({principal:100,downPayment:100,months:2}),RangeError);
+  assert.throws(()=>T.priceFromMargin(100,100),RangeError);
+  assert.throws(()=>T.discount(-1,10),RangeError);
+});
+test('date differences handle leap days and reverse order',()=>{
+  const r=T.durationBetween('2024-02-28','2024-03-01');
+  assert.equal(r.totalDays,2);
+  assert.equal(T.durationBetween('2024-03-01','2024-02-28').sign,-1);
+});
+test('date arithmetic clamps end-of-month safely',()=>{
+  assert.equal(T.addMonths('2024-01-31',1),'2024-02-29');
+  assert.equal(T.addDays('2024-02-28',2),'2024-03-01');
+});
+test('invalid calendar dates are rejected',()=>{
+  assert.throws(()=>T.parseDate('2025-02-29'),RangeError);
+});
