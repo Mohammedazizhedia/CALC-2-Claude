@@ -19,6 +19,8 @@
 - Expression parser does not consistently reject unmatched parentheses.
 - Percentage handling is incomplete: the current parser's relative-percent branch does not match the way the percent token is consumed.
 - The parser needs explicit tests for precedence, unary operators, malformed decimals, implicit multiplication, division by zero, and scientific functions.
+- A separate offline Smart Tools engine now exists in `smart-tools.js`, with Node regression tests in `tests/smart-tools.test.js`.
+- GitHub Actions test step completed successfully on the foundation commit; Android packaging of the newly integrated Smart Tools screen is still being verified.
 - The workflow downloads font assets at build time and performs repository mutation during a build; this reduces reproducibility and should be removed in a later build-pipeline pass.
 - Converter values and labels need test coverage, especially temperature offsets and Egyptian feddan conversion.
 
