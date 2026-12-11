@@ -166,3 +166,11 @@
 - Added regression coverage across all five control families.
 - Verified by GitHub Actions workflow 256: JavaScript tests, Android debug build, and artifact uploads all succeeded.
 - Artifact: `CALC-v0.1.256-debug` (6,070,894 bytes; SHA-256 `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`). Physical TalkBack testing remains outstanding.
+
+
+## 2026-12-11 — Keyboard focus and touch sizing (build 259)
+- Added consistent visible keyboard-focus outlines using the active accent color.
+- Standardized important navigation/category controls and voice controls to 48px touch dimensions.
+- Added regression assertions. A first assertion version was too strict and failed; it was corrected, then the complete workflow passed.
+- Workflow 259 verified JavaScript tests, Android debug build, and artifact uploads.
+- Artifact: `CALC-v0.1.259-debug` (6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`). Physical accessibility/device checks remain outstanding.
