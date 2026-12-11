@@ -43,6 +43,6 @@ test('voice commands include spoken-result playback',()=>{
 
 test('spoken trigonometric commands produce expressions accepted by the calculator engine',()=>{
   const Engine=require('../expression-engine.js');
-  assert.equal(Engine.evaluate(Voice.parse('sin thirty').expression),0.5);
-  assert.equal(Engine.evaluate(Voice.parse('cos sixty').expression),0.5);
+  assert.ok(Math.abs(Engine.evaluate(Voice.parse('sin thirty').expression)-0.5)<1e-12);
+  assert.ok(Math.abs(Engine.evaluate(Voice.parse('cos sixty').expression)-0.5)<1e-12);
 });
