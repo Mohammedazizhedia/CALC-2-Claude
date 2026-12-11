@@ -173,3 +173,12 @@
 
 ## CI asset validation — 2026-12-11
 - Latest CI hardening makes remote font downloads fail loudly on HTTP errors, retries transient failures with bounded timeouts, and verifies the downloaded font files are non-empty before Android packaging. Workflow run 208 completed successfully after this change: regression tests, font checks, Android debug build, and artifact upload all passed.
+
+
+## Application shell modularization — 2026-12-11
+- Extracted the 42 KB inline application IIFE from `index.html` into `app.js`; the HTML shell is now about 43.6 KB instead of 85.6 KB.
+- Kept all five standalone engines loaded before `app.js`, preserving their global initialization order and the existing IIFE boundary.
+- Updated the canonical Android workflow to copy `app.js` into `www/` alongside the HTML and engine files.
+- Updated regression tests to inspect the combined shell/application source and added a syntax/load-order check for the external application script.
+- GitHub Actions run 232: JavaScript regression suite passed; Android debug build was still running at the time of this state update. Do not call the APK build successful until the run completes.
+- `main` remains source-identical for the six affected test files; all feature work is on `feature/smart-tools-foundation`.
