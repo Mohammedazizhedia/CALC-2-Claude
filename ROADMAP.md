@@ -269,3 +269,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Keyboard focus and touch-target CSS assertions passed.
 - [ ] Verify keyboard navigation and TalkBack on physical Android phone/tablet.
 - Artifact `CALC-v0.1.259-debug`; 6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`.
+
+
+## Calculator keypad accessibility — 2026-12-11
+- [x] Add localized Arabic/English accessible names for keypad actions, including icon-only backspace.
+- [x] Refresh keypad accessible names when application language changes.
+- [x] Add regression assertions for localized key names and relocalization.
+- [x] Verify JavaScript regression suite, Android debug build, and artifact uploads in workflow 261.
+- [ ] Verify announcements and keypad navigation with TalkBack on Android phone and tablet.
+- Artifact `CALC-v0.1.261-debug`; 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
