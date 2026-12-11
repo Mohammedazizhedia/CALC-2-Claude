@@ -41,6 +41,7 @@ test('invalid finance inputs are rejected',()=>{
   assert.throws(()=>T.installment({principal:100,downPayment:100,months:2}),RangeError);
   assert.throws(()=>T.priceFromMargin(100,100),RangeError);
   assert.throws(()=>T.discount(-1,10),RangeError);
+  assert.throws(()=>T.discount(100,101),RangeError);
 });
 test('date differences handle leap days and reverse order',()=>{
   const r=T.durationBetween('2024-02-28','2024-03-01');
