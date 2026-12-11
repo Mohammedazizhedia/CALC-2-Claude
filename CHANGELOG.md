@@ -182,3 +182,11 @@
 - Added regression coverage for localized backspace/equal names and keypad relocalization.
 - Workflow 261 passed JavaScript tests, Android debug build, and both artifact uploads.
 - Artifact: `CALC-v0.1.261-debug` (6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`). TalkBack/device verification remains outstanding.
+
+
+## 2026-12-11 — Angle-mode accessibility (build 263)
+- Added localized Arabic/English accessible labels for the DEG/RAD controls in the scientific keypad and graph screen.
+- Exposed current degree/radian selection using `aria-pressed`; updates on both controls when the angle mode changes and after language changes.
+- Added regression coverage for localized labels and selected state.
+- Workflow 263 passed JavaScript tests, Android debug build, and both artifact uploads.
+- Artifact: `CALC-v0.1.263-debug` (6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`). TalkBack/device verification remains outstanding.
