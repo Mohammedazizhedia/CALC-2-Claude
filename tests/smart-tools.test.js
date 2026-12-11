@@ -8,6 +8,10 @@ test('percentage calculations',()=>{
   assert.equal(T.adjustByPercent(200,10,'increase').result,220);
   assert.equal(T.adjustByPercent(200,10,'decrease').result,180);
 });
+test('Arabic-Indic digits and Arabic decimal separators are accepted',()=>{
+  assert.equal(T.percentageOf('١٬٠٠٠٫٥','١٠').amount,100.05);
+  assert.equal(T.tax('۱۰۰۰','۱۴').gross,1140);
+});
 test('discount and tax are explicit',()=>{
   assert.deepEqual([T.discount(1000,15).discount,T.discount(1000,15).final],[150,850]);
   assert.deepEqual([T.tax(1000,14).tax,T.tax(1000,14).gross],[140,1140]);
