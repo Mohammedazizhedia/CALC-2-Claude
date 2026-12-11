@@ -9,6 +9,7 @@ on:
       - 'package-lock.json'
       - '.github/workflows/build-apk.yml'
       - '*.png'
+      - '*.svg'
       - '*.ttf'
   workflow_dispatch:
 concurrency:
