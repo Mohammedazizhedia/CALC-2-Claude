@@ -8,3 +8,5 @@
 - Added automated regression tests and a CI test step before Android packaging.
 - Integrated a new Smart Tools workspace into the app without replacing the standard, scientific, or converter modes.
 - Replaced the permissive calculator expression parser with a strict parser that validates parentheses, malformed expressions, percentage semantics, and operator precedence.
+- Added persistent calculation history (up to 100 successful results) with restore, individual deletion, and clear-all.
+- Removed build-time ZIP extraction and automatic Git pushes; restricted the build workflow token to read-only.
