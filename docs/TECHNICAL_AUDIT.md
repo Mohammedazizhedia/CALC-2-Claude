@@ -132,3 +132,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Confirmed job status `completed/success`; JavaScript regression step, Android `Build` step, and both artifact upload steps completed successfully.
 - Uploaded debug artifact: `CALC-v0.1.256-debug`, 6,070,894 bytes. Artifact digest: `sha256:e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
 - This validates CI packaging only. TalkBack, actual touch/focus behavior, voice, haptics, visual rendering, and installation/update on physical devices remain NOT_TESTED unless separately confirmed.
+
+
+## Workflow 259 — completed
+- Workflow 259 completed successfully: regression suite, Android debug build, and both artifact uploads passed.
+- The added CSS provides visible keyboard focus for common interactive controls and 48px touch sizing for selected key controls.
+- Artifact `CALC-v0.1.259-debug` (6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`).
+- CI does not establish physical-device behavior; TalkBack, keyboard navigation, visual fit, and touch comfort remain unverified on hardware.
