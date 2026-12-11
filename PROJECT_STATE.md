@@ -206,3 +206,14 @@
 - Added regression coverage for converter accessible names, associated graph labels, keyboard focus styles, reduced-motion support, and safe-area styling.
 - Workflow 244 passed all JavaScript tests, Android debug build, and both artifact uploads. Artifact: `CALC-v0.1.244-debug` (6,069,928 bytes; SHA-256 `025597527f0a7484af861d6ccd9fb92a758a8b997e1719f717138787aff68ebe`).
 - Physical screen-reader testing and device verification remain NOT_TESTED.
+
+
+## Settings dialog keyboard accessibility — CI verified (2026-12-11 20:46 UTC)
+- Settings dialog now saves the element that opened it, moves keyboard focus to the close control on opening, marks the background application inert and hidden from assistive technology, and restores the background and prior focus on closing.
+- Added Escape-to-close behavior and a Tab/Shift+Tab focus trap within the dialog; the fallback focus target is the Settings button if the original opener is no longer connected.
+- Added regression tests for dialog semantics, initial focus, background inertness, forward/reverse focus trapping, focus restoration, and Escape handling; updated the existing navigation/settings regression assertions.
+- GitHub Actions workflow 249 succeeded on feature/smart-tools-foundation at commit 4f26aae1d568750ae1e65e000e73384ffe3e6d4b: JavaScript regression suite, Android debug build, and artifact uploads all passed.
+- Debug artifact: CALC-v0.1.249-debug, 6,070,445 bytes; SHA-256 77e8010ddf77463c0b110873a3bc5d24e65b7048fcccc5a65ab30c07b49a1de7.
+- Workflow: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48871931877
+- Physical keyboard navigation and TalkBack behavior remain NOT_TESTED on Android hardware; source-level automated checks do not establish complete accessibility conformance.
+- main remains unchanged at 974289718e0cccd0271743f6be2f2ee45f1f1aa4.
