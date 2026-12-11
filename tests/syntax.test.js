@@ -14,3 +14,13 @@ test('inline application JavaScript parses without syntax errors',()=>{
 test('Smart Tools engine is loaded by the app shell',()=>{
   assert.match(html,/<script\s+src=["']smart-tools\.js["']/i);
 });
+test('history workspace and its persistence controls are present',()=>{
+  assert.match(html,/data-m=["']history["']/);
+  assert.match(html,/id=["']histList["']/);
+  assert.match(html,/calcHistoryV1/);
+  assert.match(html,/function addHistory\(/);
+});
+test('all standalone calculation engines are loaded before the app script',()=>{
+  assert.match(html,/<script\s+src=["']expression-engine\.js["']/i);
+  assert.match(html,/<script\s+src=["']smart-tools\.js["']/i);
+});
