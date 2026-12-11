@@ -7,7 +7,7 @@ const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
 test('product identity is CALC only and BFB.Ai remains the in-app signature',()=>{
   assert.match(html,/<title>CALC<\/title>/);
   assert.match(html,/data-brand','CALC'/);
-  assert.match(html,/<strong class="bfb-signature">BFB\.AI<\/strong>/);
+  assert.match(html,/<strong class="bfb-signature">BFB\.Ai<\/strong>/);
   assert.match(html,/<span class="bfb-tagline">Built For Benefits<\/span>/);
   assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
   assert.doesNotMatch(workflow,/npx cap init (?:الحاسبة|Calculator|Calculator Plus)/);
