@@ -1,0 +1,93 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const source=fs.readFileSync('index.source','utf8');
+const app=fs.readFileSync('app.js','utf8');
+const source=source+'\\n'+app;
+const main=fs.readFileSync('native/android/MainActivity.java','utf8');
+const tts=fs.readFileSync('native/android/CalcTextToSpeechPlugin.java','utf8');
+
+test('Settings Studio opens safely and reports its own initialization errors',()=>{
+  assert.match(source,/function openSettings\(\)/);
+  assert.match(source,/buildSettings\(\);\s*\$\('sheet'\)\.hidden=false/);
+  assert.match(source,/CALC settings failed to open/);
+  assert.match(source,/\.sheet\{[^}]*pointer-events:auto/);
+  assert.match(source,/window\.calcHandleBack=function\(\)/);
+});
+
+test('Android Back closes overlays and returns to calculator before exiting',()=>{
+  assert.match(main,/getOnBackPressedDispatcher\(\)\.addCallback/);
+  assert.match(main,/window\.calcHandleBack/);
+  assert.match(source,/if\(!\$\('sheet'\)\.hidden\)\{closeSettings\(\);return true\}/);
+  assert.match(source,/document\.body\.dataset\.mode!=='std'/);
+});
+
+test('spoken results are serialized and use speech-only audio attributes',()=>{
+  assert.match(tts,/CONTENT_TYPE_SPEECH/);
+  assert.match(tts,/USAGE_ASSISTANCE_ACCESSIBILITY/);
+  assert.match(tts,/setOnUtteranceProgressListener/);
+  assert.match(tts,/TextToSpeech\.QUEUE_FLUSH/);
+  assert.match(tts,/engine\.stop\(\)/);
+  assert.match(tts,/calc-result-/);
+  assert.match(tts,/onDone\(String utteranceId\)/);
+});
+
+test('compact top bar replaces the full-width mode tabs with a dropdown and direct Tools shortcut',()=>{
+  assert.match(source,/<div class="top-actions">/);
+  assert.match(source,/id="modeMenuToggle"/);
+  assert.match(source,/id="modeMenuList"/);
+  assert.match(source,/id="toolsShortcut"/);
+  assert.match(source,/\.tabs\{display:none!important\}/);
+  assert.match(source,/function selectMode\(mode\)/);
+  assert.match(source,/data-mode-choice="sci"/);
+});
+test('microphone and speaker visibility is a persistent user setting',()=>{
+  assert.match(source,/id="sVoice"/);
+  assert.match(source,/calcVoiceControls/);
+  assert.match(source,/function applyVoiceControls\(\)/);
+  assert.match(source,/data-voice-controls="off"/);
+});
+test('ambiguous voice alternatives are not executed as if they were certain',()=>{
+  assert.match(source,/var heard=matches\[0\]\|\|'',valid=\[\],seen=\{\}/);
+  assert.match(source,/valid\.length===1&&voice\(valid\[0\]\.text\)/);
+  assert.match(source,/valid\.length>1/);
+  assert.match(source,/voiceAmbiguous/);
+});
+
+test('iPhone and Samsung skins are independent persisted interface choices',()=>{
+  assert.match(source,/id="sSkin"/);
+  assert.match(source,/calcSkin/);
+  assert.match(source,/data-skin="iphone"/);
+  assert.match(source,/data-skin="samsung"/);
+});
+test('graphing mode is reachable and uses the safe graph engine',()=>{
+  assert.match(source,/data-mode-choice="graph"/);
+  assert.match(source,/id="graphCanvas"/);
+  assert.match(source,/CalcGraphEngine\.sample/);
+  assert.match(source,/graph-engine\.js/);
+});
+
+test('graphing UI accepts multiple function expressions and renders a legend',()=>{
+  assert.match(source,/textarea id="graphExpr"/);
+  assert.match(source,/id="graphLegend"/);
+  assert.match(source,/CalcGraphEngine\.sampleMany/);
+});
+
+const tile=fs.readFileSync('native/android/CalculatorQuickTileService.java','utf8');
+test('Quick Settings tile launches through Android TileService API while keyguard is active',()=>{
+  assert.match(tile,/startActivityAndCollapse\(pending\)/);
+  assert.match(tile,/startActivityAndCollapse\(intent\)/);
+  assert.match(tile,/Build\.VERSION\.SDK_INT\s*>=\s*34/);
+  assert.doesNotMatch(tile,/getApplicationContext\(\)\.startActivity/);
+  assert.doesNotMatch(tile,/if\s*\(isLocked\(\)\)/);
+});
+
+
+test('tablet layout prioritizes a large display and compact keypad',()=>{
+  assert.match(source,/Tablet-first professional layout/);
+  assert.match(source,/@media \(min-width: 700px\)/);
+  assert.match(source,/max-width: 1440px/);
+  assert.match(source,/grid-template-columns: minmax\(420px, 1\.18fr\) minmax\(0, \.82fr\)/);
+  assert.match(source,/\.screen \{[\s\S]*?min-height: clamp\(190px, 26vh, 285px\)/);
+  assert.match(source,/\.k \{[\s\S]*?font-size: clamp\(1rem, 1\.45vw, 1\.42rem\)/);
+});
