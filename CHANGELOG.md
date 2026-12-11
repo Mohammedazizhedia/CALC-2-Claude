@@ -59,3 +59,11 @@
 - Expanded in-app brand footer to BFB.AI — Built For Benefits.
 - Reworked Android TTS to avoid overlapping/repeated utterances and to use speech audio attributes and matching installed voices.
 - Device verification and new APK build pending.
+
+
+## 2026-12-11 — exact brand signature and recognition clarification
+- Confirmed the in-app signature's exact casing as `BFB.Ai`; the product name remains `CALC`.
+- Kept `Built For Benefits` as the signature tagline.
+- Documented that Android's `ChatGPT` installer-source attribution is controlled by the app used to install the APK, not by the APK's product label or in-app signature.
+- User clarified speech capture works but transcription accuracy is intermittent; recognition quality remains an open issue.
+- Run 170 successfully built the Android debug APK and uploaded artifact `CALC-v0.1.170-debug`. The final signature-case adjustment requires a new build.
