@@ -12,6 +12,7 @@ on:
       - '*.png'
       - '*.svg'
       - '*.ttf'
+      - '*.b64'
   workflow_dispatch:
 concurrency:
   group: calc-android-build-${{ github.ref }}
@@ -41,11 +42,28 @@ jobs:
           cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
           npm ci --legacy-peer-deps --no-audit --no-fund
           mkdir -p assets
-          node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Original 3D app icon rasterized'))"
+          node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
           npx cap init Calculator com.mohammed.calculator --web-dir=www
           npx cap add android
+          # Reuse one dedicated DEBUG signing identity on every CI build.
+          mkdir -p "$HOME/.android"
+          base64 --decode debug-signing.keystore.b64 > "$HOME/.android/debug.keystore"
+          # Give every CI APK a monotonically increasing versionCode so Android treats it as an update.
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          p = Path('android/app/build.gradle')
+          s = p.read_text()
+          run = os.environ['GITHUB_RUN_NUMBER']
+          s, c1 = re.subn(r'(?m)^(\\s*versionCode\\s+)\\d+', lambda m: m.group(1) + run, s, count=1)
+          s, c2 = re.subn(r'(?m)^(\\s*versionName\\s+)[\"\'][^\"\']+[\"\']', lambda m: m.group(1) + '\"0.1.' + run + '\"', s, count=1)
+          if c1 != 1 or c2 != 1:
+              raise SystemExit(f'Could not set Android version metadata (versionCode={c1}, versionName={c2})')
+          p.write_text(s)
+          print(f'Android versionCode={run}, versionName=0.1.{run}')
+          PY
           mkdir -p android/app/src/main/java/com/mohammed/calculator android/app/src/main/res/drawable
           cp native/android/*.java android/app/src/main/java/com/mohammed/calculator/
           cp native/android/ic_qs_calc.xml android/app/src/main/res/drawable/
