@@ -44,3 +44,12 @@
 - Moved Black and White to the accent palette, separate from Light/Dark appearance mode; kept Standard/Matte/Glossy as an independent finish control and strengthened monochrome contrast.
 - Improved Android TTS initialization handling and locale voice availability checks; changed haptics to report a failed native feedback request honestly.
 - Full regression/CI and physical-device voice/TTS/haptic verification pending.
+
+## 2026-12-11 — CALC identity and monochrome correction verified
+- Product name set to exactly CALC in the page title, app header, Capacitor initialization, and generated Android application label.
+- BFB.AI retained as the exact in-app signature.
+- Black and White moved into the accent palette, independent of Light/Dark appearance mode; Standard/Matte/Glossy remain independent finishes.
+- Strengthened monochrome surface, key, text, and control contrast.
+- Improved native TTS startup/voice availability handling and browser fallback voice selection; haptics now report native failure and respect Android system haptic settings.
+- Run 160: 53/53 JavaScript tests passed; Android debug build and artifact upload succeeded. APK extracted and SHA-256 recorded in PROJECT_STATE.md.
+- Device testing for visuals, microphone, TTS voices, and haptics remains NOT_TESTED.
