@@ -112,3 +112,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Added tests/dialog-accessibility.test.js for modal semantics, focus entry, background inertness, forward/reverse focus trapping, focus restoration, and Escape. Updated navigation/settings regression coverage to assert the new behavior.
 - Workflow 249 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads all passed. Artifact CALC-v0.1.249-debug is 6,070,445 bytes (SHA-256 77e8010ddf77463c0b110873a3bc5d24e65b7048fcccc5a65ab30c07b49a1de7).
 - Automated source tests do not prove real keyboard usability or TalkBack announcement order; physical-device verification remains outstanding.
+
+
+## Bilingual accessible names — 2026-12-11
+- The primary mode menu, Settings close control, and graph canvas now receive Arabic/English accessible names from the existing language dictionary during `applyLang()`.
+- Regression coverage verifies the language entries and the dynamic aria-label assignments.
+- Workflow 254 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads passed. Artifact CALC-v0.1.254-debug is 6,070,860 bytes (SHA-256 0e627abf5b688e508c5c4516566bf6d53c4b101e46cd9ba056f754bdeca4dc56).
+- This is source/CI verification only; actual TalkBack announcement quality and device accessibility remain unverified.
