@@ -48,6 +48,7 @@
     [/\b(plus|add)\b|زائد|زايد|جمع|زياده/g,' + '],
     [/\b(minus|subtract)\b|ناقص|طرح/g,' − '],
     [/\b(divided by|divide by|over)\b|مقسوم علي|قسمه علي|مقسوم|قسمه|على|علي/g,' ÷ '],
+    [/\bby\b|في(?=\s)/g,' × '],
     [/\b(square root of|square root|root)\b|الجذر التربيعي|الجذر|جذر/g,' ROOT '],
     [/\b(squared)\b|تربيع|مربع/g,' ^2 '],
     [/\b(cubed)\b|تكعيب|مكعب/g,' ^3 '],
@@ -75,7 +76,7 @@
       .replace(/\b(x)\b/g,' × ').replace(/\*/g,' × ').replace(/\//g,' ÷ ')
       .replace(/-/g,' − ').replace(/([+−×÷^()!%=])/g,' $1 ');
     var words=numberTokens(s.trim().split(/\s+/));
-    var allowed=/^(?:\d+(?:\.\d*)?|\.\d+|[+−×÷^()!%=πe]|sin|cos|tan|asin|acos|atan|ln|log|√|ROOT)$/;
+    var allowed=/^(?:\d+(?:\.\d*)?|\.\d+|\.|[+−×÷^()!%=πe]|sin|cos|tan|asin|acos|atan|ln|log|√|ROOT)$/;
     var tokens=words.filter(function(w){return w!=='and'&&allowed.test(w)});
     if(!tokens.length)return null;
     var expr=tokens.join('').replace(/ROOT/g,'√(');
