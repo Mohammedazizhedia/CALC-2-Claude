@@ -196,3 +196,8 @@
 - Preserved raw-key fallback for unmapped keys and added regression coverage.
 - Workflow 265 passed JavaScript tests, Android debug build, and artifact uploads. Artifact: `CALC-v0.1.265-debug` (6,071,785 bytes); archive digest `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552`.
 - Physical TalkBack and device-level validation remain outstanding.
+
+## 2026-12-11 — Localized control-label regression coverage (Workflow 266)
+- Added regression assertions for localized accessible names on Settings, Tools, microphone, converter swap, and converter value/unit controls.
+- Workflow 266 passed JavaScript tests, Android debug build, and both artifact uploads.
+- Artifact `CALC-v0.1.266-debug`, 6,071,794 bytes; archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
