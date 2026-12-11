@@ -1,11 +1,16 @@
 # Changelog
 
 ## Unreleased
+- Applied the BFB.AI v5.0 Lean Operational Profile to CALC as a Tier 2 project, retaining only relevant quality, security, testing, localization and adaptive-layout controls.
+- Kept the existing lightweight architecture and continuity documents; did not add unrelated framework infrastructure or high-risk financial-ledger controls.
+- CI now initializes the Android app display label as CALC.
+- CI now creates a versioned artifact filename: `CALC-v0.1.<run>-debug.apk`.
+- Preserved the existing application ID and debug signing identity; no signing-key rotation or destructive migration was performed.
 - Consolidated the app icon source to the assistant-created `icon.svg`.
 - Removed conflicting root-level icon variants `icon-background.png`, `icon-foreground.png`, and `icon-only.png`.
 - Kept Android launcher icon generation sourced from the single SVG via Sharp and Capacitor Assets.
 - Recorded that Run 118 was not accepted as the requested visual restoration; broader UI recovery remains open.
-- Stable DEBUG signing and monotonic version metadata are configured; validate the first fixed-key migration carefully.
+- Physical-device validation, visual acceptance, next-build metadata verification and secure signing-material migration remain outstanding.
 
 ## Existing functionality
 - Arabic-first standard/scientific calculator with strict parser and no `eval`.
