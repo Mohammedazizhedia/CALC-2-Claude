@@ -15,7 +15,7 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 - Standard and scientific calculator with trigonometry, inverse trigonometry, logarithms, square root, factorial, powers, and constants.
 - Strict expression parsing without `eval`, with tests for precedence, malformed syntax, parentheses, percentages, and scientific functions.
 - Arabic/English interface and voice-command recognition through the Capacitor speech plugin with browser fallback.
-- Unit converter with eight categories.
+- Unit converter with eight categories, isolated in `converter-engine.js` and covered by pairwise round-trip tests.
 - Theme mode, accent palette, font selection, language selection, and local preference persistence.
 - Offline Smart Tools: percentages, increase/decrease, discount, VAT/tax, profit and margin, target-margin pricing, installment estimates, and date duration.
 - Persistent local calculation history with a 100-entry cap, restore, individual deletion, and clear-all.
@@ -29,9 +29,9 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 - This evidence is a CI build only, not an install/runtime test on Android or HarmonyOS hardware.
 
 ## Findings and remaining work
-1. **Converter correctness:** add regression tests for affine temperature conversions, precision, invalid numeric input, and all unit factors, including local area units.
+1. **Converter correctness:** regression tests now cover every unit pair, affine temperature offsets, invalid values, data/time conversions, and Egyptian feddan. Continue reviewing source factors against authoritative standards before release.
 2. **Dependency security:** the successful build log reported 5 npm vulnerabilities (4 moderate, 1 high). Identify the exact dependency tree and remediate before any release.
-3. **Dependency reproducibility:** pin direct Capacitor dependencies, commit a package lockfile, and avoid floating npm resolution.
+3. **Dependency reproducibility:** direct Capacitor packages are now pinned (core/CLI/Android 8.6.3, speech recognition 8.0.0, assets 4.0.0). A committed package lockfile is still needed.
 4. **Font reproducibility:** font files are downloaded from moving upstream URLs on each build. Vendor approved font files or pin immutable revisions and verify checksums.
 5. **Native project reproducibility:** the workflow creates a fresh Capacitor Android project on every run. Move toward a committed, reviewed native project after the baseline is stable.
 6. **Voice/TTS parity:** added a speak-result action using the system SpeechSynthesis API and the current interface locale. Android WebView voice availability and Arabic pronunciation still require device testing.
