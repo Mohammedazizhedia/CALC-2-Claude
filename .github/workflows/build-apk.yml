@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - name: Test Smart Tools engine
-        run: node --test tests/smart-tools.test.js
+        run: node --test tests/*.test.js
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
