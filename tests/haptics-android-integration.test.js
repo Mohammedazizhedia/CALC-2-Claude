@@ -12,7 +12,9 @@ test('native haptics plugin is registered and maps semantic feedback styles', ()
   assert.match(plugin, /HapticFeedbackConstants\.KEYBOARD_TAP/);
   assert.match(plugin, /HapticFeedbackConstants\.CONFIRM/);
   assert.match(plugin, /HapticFeedbackConstants\.REJECT/);
-  assert.match(plugin, /performHapticFeedback\(feedback\)/);
+  assert.match(plugin, /boolean performed = webView\.performHapticFeedback\(feedback\)/);
+  assert.match(plugin, /if \(performed\) call\.resolve\(\)/);
+  assert.match(plugin, /call\.reject\("Android did not perform haptic feedback/);
 });
 
 test('haptics are user-configurable, persistent, and wired to calculator actions', () => {
