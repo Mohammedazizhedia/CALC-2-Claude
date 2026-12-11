@@ -68,6 +68,10 @@
 - Increased baseline typography sizing/weight for the expression, result, keypad, and navigation; added a visible live voice transcript/status line.
 - Android speech plugin now emits partial recognition text to the web UI; partial results are enabled. The UI subscribes to the partial-result event and shows interim text rather than remaining silent until recognition finishes.
 - Corrected spoken trigonometric phrases such as "sin thirty" / "cos sixty" to valid function-call expressions and added tests that evaluate them through the strict calculator expression engine.
-- CI run 112 was triggered by the latest correction commit; final result is pending. No new APK is considered verified until that run succeeds.
+- CI run 112 exposed a malformed regex escape in the new spoken-trigonometry test; run 113 then exposed an overly strict floating-point equality assertion. Both test defects were corrected. CI run 114 (48809076136, commit b14522f) passed all 46 JavaScript tests and is currently running Android assembleDebug; no new APK is considered verified until packaging and artifact upload complete.
 - The icon reference link supplied in chat could not be opened by the web client. The currently committed icon.svg is preserved but is not assumed to be the icon the user intended. Awaiting the exact image uploaded directly to the conversation before replacing launcher artwork.
 - Physical microphone behavior and visual legibility still require user/device confirmation on the Galaxy S25. CI can verify code/build, not actual microphone capture, speech-service language models, or visual preference.
+
+- Run 112: failed in JavaScript tests (trigonometric argument normalization regex).
+- Run 113: 45/46 tests passed; remaining failure was floating-point precision in the regression assertion, not calculator output. Assertion corrected to use a numeric tolerance.
+- Run 114: 46/46 JavaScript tests passed; Android packaging is in progress at the time of this update.
