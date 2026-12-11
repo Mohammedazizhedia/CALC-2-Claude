@@ -53,6 +53,9 @@ test('native Android text-to-speech plugin is registered and supports locale sel
   assert.match(tts,/waitingCalls/);
   assert.match(tts,/isLanguageAvailable\(locale\)/);
   assert.match(html,/CalcTextToSpeech/);
+  assert.match(html,/function browserSpeakResult\(text,language\)/);
+  assert.match(html,/voices\.find\(function\(v\)\{return v\.lang&&v\.lang\.toLowerCase\(\)\.indexOf\(prefix\)===0\}\)/);
+  assert.match(html,/utterance\.onerror=function\(\)/);
 });
 test('Android app label is CALC and package identity is stable',()=>{
   assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
