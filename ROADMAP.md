@@ -233,3 +233,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Add regression tests for dialog semantics, focus behavior, background state, and Escape handling.
 - [x] Verify JavaScript tests, Android debug build, and artifact upload in workflow 249.
 - [ ] Manually verify keyboard operation and TalkBack announcements on Android phone and tablet.
+
+
+## Bilingual accessible names — 2026-12-11
+- [x] Localize primary mode menu accessible name in Arabic and English.
+- [x] Localize Settings close control accessible name in Arabic and English.
+- [x] Localize graph canvas accessible name in Arabic and English.
+- [x] Add regression assertions for dictionary entries and dynamic aria-label assignment.
+- [x] Verify JavaScript tests, Android debug build, and artifact uploads in workflow 254.
+- [ ] Verify announcements and navigation using TalkBack on Android phone and tablet.
