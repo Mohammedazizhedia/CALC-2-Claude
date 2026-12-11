@@ -143,3 +143,13 @@ test('angle mode controls expose localized names and selected degree/radian stat
   assert.match(app,/b\.setAttribute\('aria-pressed',S\.deg\?'true':'false'\)/);
   assert.match(app,/updateAngleAccessibility\(\);drawGraph\(\)/);
 });
+
+
+test('scientific keypad functions and constants expose localized accessible names',()=>{
+  assert.match(app,/sin\(':ar\?/);
+  assert.match(app,/جيب تمام الزاوية/);
+  assert.match(app,/Natural logarithm/);
+  assert.match(app,/Square root/);
+  assert.match(app,/Euler constant to the power/);
+  assert.match(app,/return names\[v\]\|\|v/);
+});
