@@ -97,3 +97,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - No minification or cascade rewrite was applied: the CSS is modest in size, and the existing stylesheet contains 150 `!important` declarations whose safe consolidation requires rendered visual regression coverage. No selectors or feature code were removed based on static suspicion.
 - Workflow 241 npm audit: 4 moderate, 0 high, 0 critical findings, all in the build-only `@capacitor/assets` dependency chain (`node-html-parser`, `css-select`, `css-what`); no automatic fix was offered. Keep this visible and reassess when upstream fixes become available.
 - This review is static source inspection only. It does not establish WebView paint performance, font flash behavior, memory use, visual equivalence, or device interaction quality.
+
+
+## Accessibility source audit — 2026-12-11
+- The four converter fields now receive bilingual `aria-label` values from the current language dictionary during `applyLang()`, keeping names synchronized when switching Arabic/English.
+- Graph expression and range controls have associated `<label for>` elements. Existing CSS includes visible focus treatment, reduced-motion handling, and safe-area inset support.
+- New regression suite covers these contracts. Workflow 244 completed successfully, including Android debug build and artifact upload (`CALC-v0.1.244-debug`, 6,069,928 bytes).
+- Remaining limitation: source-level assertions do not prove TalkBack announcement quality, focus order, or real device usability. Perform manual TalkBack testing on phone/tablet before claiming full accessibility conformance.
