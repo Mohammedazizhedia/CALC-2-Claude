@@ -67,3 +67,7 @@
 - Documented that Android's `ChatGPT` installer-source attribution is controlled by the app used to install the APK, not by the APK's product label or in-app signature.
 - User clarified speech capture works but transcription accuracy is intermittent; recognition quality remains an open issue.
 - Run 170 successfully built the Android debug APK and uploaded artifact `CALC-v0.1.170-debug`. The final signature-case adjustment requires a new build.
+
+
+## 2026-12-11 — adaptive recognition fallback
+- When Android speech recognition returns text that does not parse as a valid calculator voice command, CALC now retries the alternate bilingual recognition route and merges unique transcript candidates. Valid native commands bypass the extra retry. Real-device accuracy remains unverified.
