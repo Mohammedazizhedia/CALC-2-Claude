@@ -148,3 +148,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Workflow 261 completed successfully: JavaScript regression suite, Android debug build, and both artifact uploads passed.
 - Artifact `CALC-v0.1.261-debug`: 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
 - Actual TalkBack announcements and device usability remain NOT_TESTED.
+
+
+## Angle-mode accessibility — Workflow 263
+- Added Arabic/English accessible names and `aria-pressed` selected state to the scientific keypad and graph DEG/RAD controls.
+- Both controls update their accessibility state when the mode changes; `applyLang()` refreshes localized labels/state.
+- Regression coverage was added. Workflow 263 completed successfully: JS tests, Android debug build, and both artifact uploads passed.
+- Artifact `CALC-v0.1.263-debug`: 6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`.
+- Actual TalkBack announcements and physical device behavior remain NOT_TESTED.
