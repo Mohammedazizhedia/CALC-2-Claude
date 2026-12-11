@@ -50,7 +50,7 @@ function act(a){
   if(a==='clear'){S.expr='';S.prev='';S.done=false}
   else if(a==='back'){if(S.done)S.done=false;else S.expr=S.expr.replace(/(asin|acos|atan|sin|cos|tan|ln|log|√)\($|[\s\S]$/,'');preview()}
   else if(a==='eq'){if(!S.expr)return;var wasDone=S.done,expression=S.expr;try{var r=calc(S.expr);S.raw=raw(r);S.prev=show(r);if(!wasDone)addHistory(expression,S.prev)}catch(e){S.raw='';S.prev=t('err')}S.done=true;haptic(S.prev===t('err')?'error':'success')}
-  else if(a==='deg'){S.deg=!S.deg;document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';preview()}
+  else if(a==='deg'){S.deg=!S.deg;document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';updateAngleAccessibility();preview()}
   render();
 }
 function keyName(v){
@@ -68,6 +68,7 @@ function keyName(v){
  };
  return names[v]||v;
 }
+function updateAngleAccessibility(){var label=S.lang==='ar'?(S.deg?'وضع الزوايا: درجات':'وضع الزوايا: راديان'):(S.deg?'Angle mode: degrees':'Angle mode: radians');['graphAngle',document.querySelector('.tog')].forEach(function(b){if(b){b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',S.deg?'true':'false')}})}
 function mk(host,rows){rows.forEach(function(r){var b=document.createElement('button');b.className='k '+(r[2]||'');if(r[0][0]==='<')b.innerHTML=r[0];else b.textContent=r[0];b.dataset.v=r[1];b.type='button';b.setAttribute('aria-label',keyName(r[1]));host.appendChild(b)})}
 mk($('std'),[['C','clear','cl'],[IC.back,'back','op'],['%','%','op'],['÷','÷','op'],['7','7'],['8','8'],['9','9'],['×','×','op'],['4','4'],['5','5'],['6','6'],['−','−','op'],['1','1'],['2','2'],['3','3'],['+','+','op'],['0','0','zero'],['.','.'],['=','eq','eq']]);
 mk($('sci'),[['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['(','(','fn'],[')',')','fn'],
@@ -466,7 +467,7 @@ function drawGraph(){
   }catch(error){$('graphLegend').innerHTML='';graphMessage(t('graphInvalid')+(error&&error.message?' — '+error.message:''));ctx.fillStyle=mut;ctx.font='14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t('graphInvalid'),width/2,height/2)}
 }
 $('graphForm').addEventListener('submit',function(e){e.preventDefault();drawGraph()});
-$('graphAngle').addEventListener('click',function(){S.deg=!S.deg;$('graphAngle').textContent=S.deg?'DEG':'RAD';document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';drawGraph()});
+$('graphAngle').addEventListener('click',function(){S.deg=!S.deg;$('graphAngle').textContent=S.deg?'DEG':'RAD';document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';updateAngleAccessibility();drawGraph()});
 window.addEventListener('resize',function(){if(document.body.dataset.mode==='graph')drawGraph()});
 
 /* ---------- Converter: base = x*a + b ---------- */
@@ -498,7 +499,7 @@ function applyLang(){
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
   document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
   $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));$('vA').setAttribute('aria-label',t('sourceValue'));$('uA').setAttribute('aria-label',t('sourceUnit'));$('vB').setAttribute('aria-label',t('convertedValue'));$('uB').setAttribute('aria-label',t('targetUnit'));
-  applyTheme();applyVoiceControls();updateModeMenu();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
+  applyTheme();applyVoiceControls();updateModeMenu();updateAngleAccessibility();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
 }
 
 
