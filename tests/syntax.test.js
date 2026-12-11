@@ -36,3 +36,18 @@ test('all standalone calculation engines are loaded before the app script',()=>{
   assert.match(source,/<script\s+src=["']expression-engine\.js["']/i);
   assert.match(source,/<script\s+src=["']smart-tools\.js["']/i);
 });
+
+
+test('interactive controls retain visible keyboard focus and accessible touch target sizing',()=>{
+  assert.match(css,/button:focus-visible/);
+  assert.match(css,/input:focus-visible/);
+  assert.match(css,/select:focus-visible/);
+  assert.match(css,/textarea:focus-visible/);
+  assert.match(css,/#toolsShortcut,[\\s\\S]*?min-height: 48px/);
+  assert.match(css,/\.mode-menu-list button,[\\s\\S]*?min-height: 48px/);
+  assert.match(css,/\.seg button,[\\s\\S]*?min-height: 48px/);
+  assert.match(css,/\.cats button,[\\s\\S]*?min-height: 48px/);
+  assert.match(css,/\.toolcats button,[\\s\\S]*?min-height: 48px/);
+  assert.match(css,/\.mic,[\\s\\S]*?width: 48px/);
+  assert.match(css,/\.speak[\\s\\S]*?height: 48px/);
+});
