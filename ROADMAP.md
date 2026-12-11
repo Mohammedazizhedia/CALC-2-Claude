@@ -217,3 +217,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Retain CSS cascade unchanged because minification/cascade cleanup has no demonstrated benefit without visual regression evidence.
 - [ ] Verify actual WebView rendering, font loading, responsiveness, and interaction on phone and tablet.
 - [ ] Reassess the four moderate build-tool npm advisories when upstream fixes become available.
+
+
+## Accessibility follow-up — 2026-12-11
+- [x] Add bilingual accessible names to all four converter controls.
+- [x] Add regression tests for converter labels, graph input labels, focus visibility, reduced motion, and safe-area styling.
+- [x] Verify the fix with successful JavaScript tests and Android debug APK build (workflow 244).
+- [ ] Verify with an actual screen reader (TalkBack) on Android phone and tablet; automated DOM/source checks are not a substitute.
