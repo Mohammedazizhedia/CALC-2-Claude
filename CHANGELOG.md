@@ -45,4 +45,4 @@
 - Native Android recognition now forwards partial speech results to the app, and partial results are requested from the recognizer.
 - Fixed spoken trigonometric phrases so the generated expressions are accepted by the calculator engine; added direct evaluation tests.
 - The expected launcher icon remains pending the exact image reference; the shared-chat URL could not be retrieved.
-- Build run 112 is pending; no APK delivery claim is made for this correction batch.
+- Build runs 112 and 113 caught two regression-test defects, both corrected. Run 114 passed all 46 JavaScript tests and is running Android assembleDebug; APK delivery remains pending until the build and artifact are verified.
