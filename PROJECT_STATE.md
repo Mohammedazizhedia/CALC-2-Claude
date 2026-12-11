@@ -19,9 +19,12 @@
 - Expression parser does not consistently reject unmatched parentheses.
 - Percentage handling is incomplete: the current parser's relative-percent branch does not match the way the percent token is consumed.
 - The strict expression engine now has regression tests for precedence, right-associative powers, unary minus, relative percentages, malformed decimals/parentheses, implicit multiplication, division by zero, and scientific functions.
+- Added persistent calculation history (up to 100 successful results), individual deletion, clear-all, and restore-to-calculator behavior. History uses a dedicated localStorage key and is separate from calculator preferences.
 - A separate offline Smart Tools engine now exists in `smart-tools.js`, with Node regression tests in `tests/smart-tools.test.js`.
-- GitHub Actions test step completed successfully on the foundation commit; Android packaging of the newly integrated Smart Tools screen is still being verified.
-- The workflow downloads font assets at build time and performs repository mutation during a build; this reduces reproducibility and should be removed in a later build-pipeline pass.
+- GitHub Actions run 37 completed successfully: JavaScript regression tests passed, Android `assembleDebug` succeeded, and the `calculator-apk` artifact was uploaded. This build predates the History workspace; the latest History changes require their own CI run.
+- The workflow no longer unpacks archives or pushes commits during a build, and its GitHub token permission is read-only.
+- The successful build reported 5 npm dependency vulnerabilities (4 moderate, 1 high); package pinning and dependency remediation remain open before release.
+- The workflow still downloads font assets from moving upstream URLs and installs unpinned npm dependency versions; a committed lockfile and pinned font revisions are still required for reproducible builds.
 - Converter values and labels need test coverage, especially temperature offsets and Egyptian feddan conversion.
 
 ## Working rules
