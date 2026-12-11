@@ -9,21 +9,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack CALC.zip
-        run: |
-          if [ -f CALC.zip ]; then
-            unzip -o CALC.zip
-            rm CALC.zip
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Unpack CALC.zip" || true
-            git push || true
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test Smart Tools engine
+      - name: Run JavaScript regression suite
         run: node --test tests/*.test.js
       - uses: actions/setup-java@v4
         with:
@@ -36,7 +25,7 @@ jobs:
           curl -L -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
           curl -L -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
           cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
-          mkdir assets && cp icon-*.png assets/
+          mkdir -p assets && cp icon-*.png assets/
           npm init -y
           npm i --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/speech-recognition
           npm i -D --legacy-peer-deps @capacitor/assets
