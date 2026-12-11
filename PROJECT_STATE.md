@@ -217,3 +217,13 @@
 - Workflow: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48871931877
 - Physical keyboard navigation and TalkBack behavior remain NOT_TESTED on Android hardware; source-level automated checks do not establish complete accessibility conformance.
 - main remains unchanged at 974289718e0cccd0271743f6be2f2ee45f1f1aa4.
+
+
+## Bilingual accessible names — CI verified (2026-12-11 21:41 UTC)
+- Added Arabic/English accessible names for the primary mode menu, Settings close control, and graph canvas; names update through the existing language application routine.
+- Added regression coverage for both language dictionaries and dynamic aria-label assignment.
+- GitHub Actions workflow 254 succeeded: JavaScript regression suite, Android debug build, and both artifact uploads passed.
+- Debug artifact: `CALC-v0.1.254-debug`, 6,070,860 bytes; SHA-256 `0e627abf5b688e508c5c4516566bf6d53c4b101e46cd9ba056f754bdeca4dc56`.
+- Workflow: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48881421730
+- Physical screen-reader and Android device verification remain NOT_TESTED.
+- main remains unchanged at 974289718e0cccd0271743f6be2f2ee45f1f1aa4.
