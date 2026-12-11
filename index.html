@@ -389,15 +389,34 @@ function recognize(){
   });
 }
 function speakResult(){
-  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){toast(t('ttsUnavailable'));return}
   if(!S.done||!S.prev||S.prev===t('err')){toast(t('noResult'));return}
+  var text=String(S.prev).replace(/,/g,'');
+  var language=S.lang==='ar'?'ar-EG':'en-US';
+  var plugins=window.Capacitor&&Capacitor.Plugins||{};
+  var nativeTts=plugins.CalcTextToSpeech;
+  if(nativeTts&&typeof nativeTts.speak==='function'){
+    nativeTts.speak({text:text,language:language}).then(function(){})
+      .catch(function(error){
+        if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){
+          try{
+            speechSynthesis.cancel();
+            var u=new SpeechSynthesisUtterance(text);u.lang=language;
+            var voices=speechSynthesis.getVoices()||[];
+            var match=voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(S.lang==='ar'?'ar':'en')===0});
+            if(match)u.voice=match;
+            speechSynthesis.speak(u);
+          }catch(e){toast(t('ttsUnavailable'))}
+        }else toast(t('ttsUnavailable')+' ('+(error&&error.message?error.message:'TTS')+')');
+      });
+    return;
+  }
+  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){toast(t('ttsUnavailable'));return}
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(S.prev.replace(/,/g,'').replace(/\\./g,S.lang==='ar'?' فاصلة ':' point '));
-  u.lang=S.lang==='ar'?'ar-EG':'en-US';
-  var voices=speechSynthesis.getVoices();
-  var voiceMatch=voices.find(function(v){return v.lang&&v.lang.toLowerCase().startsWith(S.lang==='ar'?'ar':'en')});
-  if(voiceMatch)u.voice=voiceMatch;
-  speechSynthesis.speak(u);
+  var utterance=new SpeechSynthesisUtterance(text);utterance.lang=language;
+  var available=speechSynthesis.getVoices()||[];
+  var selected=available.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(S.lang==='ar'?'ar':'en')===0});
+  if(selected)utterance.voice=selected;
+  speechSynthesis.speak(utterance);
 }
 $('speak').addEventListener('click',speakResult);
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
@@ -488,7 +507,7 @@ $('swap').onclick=function(){var a=$('uA').value;$('uA').value=$('uB').value;$('
 
 function applyLang(){
   var ar=S.lang==='ar';
-  document.querySelector('header').setAttribute('data-brand',ar?'CALC  ·  الحاسبة الذكية':'CALC  ·  SMART CALCULATOR');
+  document.querySelector('header').setAttribute('data-brand',ar?'الحاسبة':'Calculator');
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
   document.title=t('title');$('set').setAttribute('aria-label',t('settings'));
