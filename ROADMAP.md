@@ -187,6 +187,6 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Remove the obsolete root-level build workflow that duplicated and conflicted with the GitHub Actions build.
 - [x] Expand ignore rules for local secrets, signing files, generated packages/build output, and IDE state.
 - [x] Update project state, changelog, and technical audit with the cleanup and its verification boundaries.
-- [ ] Run the full regression suite and Android debug build after cleanup.
+- [x] Run the full regression suite and Android debug build after cleanup (workflow run 208 succeeded).
 - [ ] Review current npm audit advisories and resolve material findings without unreviewed major-version upgrades.
 - [ ] Perform a follow-up unused-code/dependency review using test and runtime evidence; do not delete feature modules based only on static suspicion.
