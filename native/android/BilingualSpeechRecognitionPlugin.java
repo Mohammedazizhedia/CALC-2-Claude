@@ -59,7 +59,16 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                 @Override public void onRmsChanged(float rmsdB) {}
                 @Override public void onBufferReceived(byte[] buffer) {}
                 @Override public void onEndOfSpeech() {}
-                @Override public void onPartialResults(Bundle partialResults) {}
+                @Override public void onPartialResults(Bundle partialResults) {
+                    ArrayList<String> partial = partialResults == null ? null :
+                        partialResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    if (partial != null && !partial.isEmpty() && partial.get(0) != null) {
+                        JSObject event = new JSObject();
+                        event.put("transcript", partial.get(0));
+                        event.put("language", detectedLanguage);
+                        notifyListeners("partialResult", event);
+                    }
+                }
                 @Override public void onEvent(int eventType, Bundle params) {}
                 @Override public void onLanguageDetection(Bundle results) {
                     if (results != null) {
@@ -96,7 +105,7 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
             Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
             if (Build.VERSION.SDK_INT >= 34) {
                 intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
                 intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, RecognizerIntent.LANGUAGE_SWITCH_BALANCED);
