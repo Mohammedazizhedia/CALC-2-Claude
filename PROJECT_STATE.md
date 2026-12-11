@@ -6,6 +6,16 @@
 - Active development branch: `feature/smart-tools-foundation`.
 - Product direction: Arabic-first, bilingual (Arabic/English), offline-capable calculator.
 - Delivery target: Android debug APK through GitHub Actions / Capacitor.
+- Engineering profile: **BFB.AI Tier 2 (Standard / Moderate)**, applied proportionately. This is a consumer utility with voice input, local history/preferences, converters and calculation tools; it is not an accounting ledger, regulated financial system or mission-critical service.
+
+## Applied BFB.AI rules — lean project scope
+- Preserve the current simple Capacitor/WebView architecture; no microservices, backend, cloud database, agent hierarchy or heavyweight governance files without a demonstrated requirement.
+- Keep core calculation and conversion offline. Do not add Google services or external analytics as incidental dependencies.
+- Preserve existing behavior and user data; no destructive cleanup, package-ID changes or signing-identity rotation without explicit approval.
+- Use evidence-based status: CI success is not device verification; distinguish VERIFIED, NOT_TESTED and BLOCKED.
+- Keep this repository's existing state, roadmap and changelog as the continuity record. Do not create the framework's full reference document set inside this app repo.
+- Apply focused regression tests, dependency/security review, Arabic/English and RTL/LTR checks, accessibility/contrast checks, and representative phone/tablet/layout validation before release.
+- Maintain import/export, backup/recovery and audit controls only if a corresponding data or business feature is introduced; they are not blanket requirements for the current calculator.
 
 ## Integrated capabilities
 - Standard and scientific calculator with strict expression parsing; no `eval`.
@@ -28,11 +38,13 @@
 - Prior delivery did not meet the user's expectation for restoring the earlier overall app design. Do not mark the visual redesign complete or present a build as final until the original UI baseline is recovered and compared.
 - Typography/voice transcript adjustments are present; physical-device validation remains outstanding.
 
-## Build and dependency status
-- Run 118 previously succeeded with Android `assembleDebug`; its APK was not accepted by the user as a valid visual/icon correction.
-- A new build is triggered by the icon-source cleanup. Verify artifact, signing certificate, version metadata, and extracted launcher resources before sharing.
-- Stable DEBUG signing identity and monotonically increasing Android version codes are configured in the workflow. First transition from earlier ephemeral-signed APKs may require one uninstall/reinstall and could clear app-local data.
+## Build, identity and security status
+- CI config now initializes the Android app display label as `CALC` and packages the APK under a versioned filename `CALC-v0.1.<run>-debug.apk`; this changes naming only, not package identity.
+- Android application ID remains `com.mohammed.calculator`; do not change without explicit approval.
+- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Verify the built APK metadata and artifact name after the next run.
+- Stable DEBUG signing identity is currently loaded from a repository-tracked Base64 keystore file. Treat this as debug-only and not as a production signing secret. Moving it to GitHub Actions Secrets and any key rotation require a controlled migration; do not rotate or remove it in a way that breaks updates.
 - Physical-device validation on Android phones/tablets remains open. HarmonyOS compatibility has not been demonstrated.
+- Run 118 previously succeeded with Android `assembleDebug`; its APK was not accepted by the user as a valid visual/icon correction.
 
 ## Repository retirement safety
 - `CALC-2-Claude` is the active canonical repository.
@@ -44,3 +56,4 @@
 2. Preserve existing functions and data behavior.
 3. Keep core calculator operations offline.
 4. Do not claim physical-device verification based only on CI builds.
+5. Do not add framework machinery or optional infrastructure unless a concrete CALC requirement justifies it.
