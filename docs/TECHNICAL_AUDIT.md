@@ -86,4 +86,4 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Rule order, responsive breakpoints, font-face definitions, design tokens, and relative font paths were preserved exactly by extracting the original block contents.
 - Android workflow now watches `*.css` changes and copies `styles.css` to `www/` before Capacitor packaging.
 - Six source-based regression tests now include `styles.css` when checking application UI and behavior; syntax test checks the external link and stylesheet invariants.
-- GitHub Actions validation for this extraction is pending; browser/WebView visual parity has not yet been device-verified.
+- GitHub Actions run 241 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads passed. Artifact `CALC-v0.1.241-debug` was uploaded (6,069,790 bytes). The workflow's Android packaging step includes `styles.css` in the generated `www/` assets. Browser/WebView visual parity and physical-device installation remain NOT_TESTED.
