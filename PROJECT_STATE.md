@@ -227,3 +227,9 @@
 - Workflow: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48881421730
 - Physical screen-reader and Android device verification remain NOT_TESTED.
 - main remains unchanged at 974289718e0cccd0271743f6be2f2ee45f1f1aa4.
+
+
+## Choice-control selected-state accessibility — validation pending (2026-12-11 22:30 UTC)
+- Added `aria-pressed` state to settings segmented controls, accent choices, converter categories, and Smart Tools categories; selected state follows the same state used for the visual active class.
+- Added regression assertions for all five control families. JavaScript regression suite passed in workflow 256; Android debug build and artifact upload are still pending.
+- Source commit: fb60482e3c9659e6652e3023305ed1a877cbe169; test commit: 931d33ee674badb19e34736072f1dc1f84a5a3fa.
