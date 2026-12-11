@@ -2,7 +2,7 @@
 
 ## Unreleased
 - User supplied the canonical CALC visual reference from Dropbox on 2026-12-11 and explicitly approved it as the sole design authority. Reference: `/CALC/file_00000000384c820aadb08490f88b4cdd.png`.
-- Replaced the previous “design artifact not found / visual redesign blocked” status with “reference approved; implementation active.” No substitute design or later concept is authorized.
+- Replaced the previous unresolved-reference status: the exact Dropbox file is now identified and user-approved. The connector provides metadata and an Open-in-Dropbox preview but has not exposed the PNG pixels to the implementation workspace; faithful implementation remains blocked until the image can be inspected. No substitute design is authorized.
 - Visual implementation scope is presentation-only: preserve calculation, history, voice, converter, Smart Tools, localization and persistence behavior.
 - Applied the BFB.AI v5.0 Lean Operational Profile to CALC as a Tier 2 project, retaining only relevant quality, security, testing, localization and adaptive-layout controls.
 - Kept the existing lightweight architecture and continuity documents; did not add unrelated framework infrastructure or high-risk financial-ledger controls.
