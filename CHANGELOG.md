@@ -36,3 +36,6 @@
 - Added native Android text-to-speech integration for Arabic/English result reading, with Web Speech fallback.
 - Improved Arabic/English recognition fallback on Android.
 - Build and device validation pending.
+
+- Added native Android haptic feedback for key taps, successful calculations, and errors, with a persistent Settings Studio toggle and browser fallback.
+- Hardware response remains NOT_TESTED until installed and exercised on a physical device.
