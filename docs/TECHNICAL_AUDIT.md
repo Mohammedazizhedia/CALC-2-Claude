@@ -22,11 +22,12 @@ Reviewed the current `main` branch `index.html` and `.github/workflows/build-apk
 - Theme mode, accent palette, font selection, language selection.
 - Local preference persistence.
 
-## Findings requiring correction
-1. **Parenthesis validation:** parser branches currently consume a closing parenthesis only when present, instead of requiring it. Expressions such as an unmatched opening parenthesis may be accepted.
-2. **Percentage semantics:** the relative-percent handling in `expr()` checks for two consumed tokens, but `term()` consumes the percent token as a postfix operation. This means common expressions such as `200+10%` are not evaluated as intended.
-3. **Malformed input:** tokenization and parser tests are needed for repeated decimal points, trailing operators, empty function arguments, and mismatched parentheses.
-4. **Exponentiation:** verify right associativity and precedence with unary minus (for example, `2^3^2` and `-2^2`).
+## Findings and fixes
+1. **Parenthesis validation:** fixed by requiring every opening parenthesis and function call to close.
+2. **Percentage semantics:** fixed; standalone percentages and relative addition/subtraction now have explicit behavior.
+3. **Malformed input:** repeated decimals, trailing operators, empty arguments, and mismatched parentheses are rejected.
+4. **Exponentiation:** right associativity and unary-minus precedence are covered by regression tests (`2^3^2` and `-2^2`).
+5. **Strict parser:** the new `expression-engine.js` replaces the old permissive parser in the app shell.
 5. **Converter:** add tests for affine temperature conversion, precision, invalid numeric input, and all unit factors.
 6. **Build reproducibility:** workflow downloads fonts from external URLs on each run and creates a new Capacitor project during each build. Pinning dependencies and making the build deterministic should be a separate task.
 7. **Workflow side effects:** the workflow commits extracted ZIP contents back into the repository. A build should not silently rewrite its source branch.
