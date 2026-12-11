@@ -52,7 +52,9 @@ test('native Android text-to-speech plugin is registered and supports locale sel
   assert.match(tts,/TextToSpeech/);
   assert.match(tts,/Locale\.forLanguageTag\(language\)/);
   assert.match(tts,/engine\.speak\(/);
-  assert.match(tts,/waitingCalls/);
+  assert.match(tts,/setOnUtteranceProgressListener/);
+  assert.match(tts,/TextToSpeech\.QUEUE_FLUSH/);
+  assert.match(tts,/USAGE_ASSISTANCE_ACCESSIBILITY/);
   assert.match(tts,/isLanguageAvailable\(locale\)/);
   assert.match(html,/CalcTextToSpeech/);
   assert.match(html,/function browserSpeakResult\(text,language\)/);
