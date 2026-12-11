@@ -126,14 +126,24 @@ jobs:
                   }''', s, count=1)
                   if count != 1:
                       raise SystemExit('Could not add debug signing config')
-          # Capacitor templates may omit buildTypes entirely; create it if needed.
+          # Capacitor templates may omit buildTypes entirely; append it at the END of android {}.
           if re.search(r'(?m)^\s*buildTypes\s*\{', s) is None:
-              s, count = re.subn(r'(?m)^(\s*android\s*\{)', r'''\1
-              buildTypes {
-                  debug { signingConfig signingConfigs.debug }
-              }''', s, count=1)
-              if count != 1:
-                  raise SystemExit('Could not create Gradle buildTypes block')
+              android = re.search(r'(?m)^\s*android\s*\{', s)
+              if android is None:
+                  raise SystemExit('Could not locate Gradle android block')
+              depth = 0
+              insert_at = None
+              for i in range(android.end() - 1, len(s)):
+                  if s[i] == '{':
+                      depth += 1
+                  elif s[i] == '}':
+                      depth -= 1
+                      if depth == 0:
+                          insert_at = i
+                          break
+              if insert_at is None:
+                  raise SystemExit('Could not locate end of Gradle android block')
+              s = s[:insert_at] + '\n    buildTypes { debug { signingConfig signingConfigs.debug } }\n' + s[insert_at:]
           elif re.search(r'(?s)buildTypes\s*\{.*?debug\s*\{', s) is None:
               s, count = re.subn(r'(?m)^(\s*buildTypes\s*\{)', r'\1\n        debug { signingConfig signingConfigs.debug }', s, count=1)
               if count != 1:
