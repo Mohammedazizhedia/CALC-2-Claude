@@ -233,3 +233,11 @@
 - Added `aria-pressed` state to settings segmented controls, accent choices, converter categories, and Smart Tools categories; selected state follows the same state used for the visual active class.
 - Added regression assertions for all five control families. JavaScript regression suite passed in workflow 256; Android debug build and artifact upload are still pending.
 - Source commit: fb60482e3c9659e6652e3023305ed1a877cbe169; test commit: 931d33ee674badb19e34736072f1dc1f84a5a3fa.
+
+
+## Verified accessibility-state build — 2026-12-11 22:38 UTC
+- Workflow 256 completed successfully on `feature/smart-tools-foundation`; run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48889503003.
+- JavaScript regression suite, Android debug build, and both artifact uploads completed successfully.
+- Debug artifact: `CALC-v0.1.256-debug`, 6,070,894 bytes; artifact SHA-256: `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
+- Source/test commit for this batch: `931d33ee674badb19e34736072f1dc1f84a5a3fa`; CI success verifies the code at that commit.
+- Selected-state accessibility is implemented for settings segmented controls, accent choices, converter categories, and Smart Tools categories. TalkBack/device verification remains NOT_TESTED.
