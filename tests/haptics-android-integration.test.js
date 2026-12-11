@@ -25,4 +25,5 @@ test('haptics are user-configurable, persistent, and wired to calculator actions
   assert.match(html, /haptic\(S\.prev===t\('err'\)\?'error':'success'\)/);
   assert.match(html, /Haptic feedback/);
   assert.match(html, /الاهتزاز اللمسي/);
+  assert.match(html, /plugin\.impact\(\{style:kind\|\|'tap'\}\)\.catch\(function\(\)\{\}\)/);
 });
