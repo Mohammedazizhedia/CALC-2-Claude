@@ -1,39 +1,50 @@
-# Technical Audit — Baseline
+# Technical Audit — CALC Foundation
 
 Date: 2026-12-11
 
 ## Scope
-Reviewed the current `main` branch `index.html` and `.github/workflows/build-apk.yml`. This is a source-level audit; it is not a device test or a successful APK build.
+Source-level review of the baseline and the active `feature/smart-tools-foundation` branch, including the calculator shell, expression engine, Smart Tools engine, history workspace, and Android build workflow. The audit does not claim physical-device verification.
 
 ## Architecture
-- Single-page HTML application.
-- CSS design tokens and responsive layouts embedded in `index.html`.
-- JavaScript is wrapped in a single IIFE.
-- Calculator parser is handwritten and avoids `eval`.
-- Converter data and UI logic are embedded in the same script.
-- Capacitor is initialized during the GitHub Actions build.
+- Single-page HTML application with CSS design tokens and one main JavaScript IIFE.
+- Standalone `expression-engine.js` and `smart-tools.js` modules are loaded before the application shell.
+- Calculator and Smart Tools calculations run locally; no network service is required for core calculations.
+- Capacitor Android wrapper is generated during GitHub Actions.
 
-## Existing feature inventory
-- Standard calculator.
-- Scientific functions: trigonometry, inverse trigonometry, logarithms, square root, factorial, powers, constants.
-- Arabic and English labels and voice command normalization.
-- Speech recognition through Capacitor plugin when available, browser API fallback otherwise.
+## Existing and integrated capabilities
+- Standard and scientific calculator with trigonometry, inverse trigonometry, logarithms, square root, factorial, powers, and constants.
+- Strict expression parsing without `eval`, with tests for precedence, malformed syntax, parentheses, percentages, and scientific functions.
+- Arabic/English interface and voice-command recognition through the Capacitor speech plugin with browser fallback.
 - Unit converter with eight categories.
-- Theme mode, accent palette, font selection, language selection.
-- Local preference persistence.
+- Theme mode, accent palette, font selection, language selection, and local preference persistence.
+- Offline Smart Tools: percentages, increase/decrease, discount, VAT/tax, profit and margin, target-margin pricing, installment estimates, and date duration.
+- Persistent local calculation history with a 100-entry cap, restore, individual deletion, and clear-all.
 
-## Findings and fixes
-1. **Parenthesis validation:** fixed by requiring every opening parenthesis and function call to close.
-2. **Percentage semantics:** fixed; standalone percentages and relative addition/subtraction now have explicit behavior.
-3. **Malformed input:** repeated decimals, trailing operators, empty arguments, and mismatched parentheses are rejected.
-4. **Exponentiation:** right associativity and unary-minus precedence are covered by regression tests (`2^3^2` and `-2^2`).
-5. **Strict parser:** the new `expression-engine.js` replaces the old permissive parser in the app shell.
-5. **Converter:** add tests for affine temperature conversion, precision, invalid numeric input, and all unit factors.
-6. **Build reproducibility:** workflow downloads fonts from external URLs on each run and creates a new Capacitor project during each build. Pinning dependencies and making the build deterministic should be a separate task.
-7. **Workflow side effects:** the workflow commits extracted ZIP contents back into the repository. A build should not silently rewrite its source branch.
+## Verified CI evidence
+- GitHub Actions run 37 completed successfully.
+- The JavaScript regression suite passed.
+- Android `assembleDebug` completed successfully and a `calculator-apk` artifact was uploaded.
+- That APK predates the newly added History workspace; the History changes need a fresh CI build and device verification.
+- This evidence is a CI build only, not an install/runtime test on Android or HarmonyOS hardware.
+
+## Findings and remaining work
+1. **Converter correctness:** add regression tests for affine temperature conversions, precision, invalid numeric input, and all unit factors, including local area units.
+2. **Dependency security:** the successful build log reported 5 npm vulnerabilities (4 moderate, 1 high). Identify the exact dependency tree and remediate before any release.
+3. **Dependency reproducibility:** pin direct Capacitor dependencies, commit a package lockfile, and avoid floating npm resolution.
+4. **Font reproducibility:** font files are downloaded from moving upstream URLs on each build. Vendor approved font files or pin immutable revisions and verify checksums.
+5. **Native project reproducibility:** the workflow creates a fresh Capacitor Android project on every run. Move toward a committed, reviewed native project after the baseline is stable.
+6. **Voice/TTS parity:** KIMI-CALC has persistent voice-language and text-to-speech preferences; only the current CALC-2-Claude recognition path is retained so far. Port TTS only after validating Android WebView behavior and Arabic voice availability.
+7. **Responsive layout:** verify the five-tab navigation and history list on narrow phones and tablets.
+8. **Accessibility:** add keyboard focus styling, announce calculation-history changes, and verify contrast and screen-reader labels.
+
+## CI safety
+- The workflow no longer extracts a ZIP and pushes generated commits to the source branch.
+- The workflow token now has read-only repository permissions.
+- APK artifacts are retained for 30 days.
 
 ## Guardrails
-- Do not replace the parser or UI wholesale before a test baseline exists.
-- Keep changes isolated on `feature/smart-tools-foundation`.
-- Do not remove existing voice, converter, themes, fonts, or scientific functions.
-- Do not introduce live currency rates in the first Smart Tools release; add them only with a trustworthy data source, timestamp, and offline/stale-data behavior.
+- Keep changes isolated on `feature/smart-tools-foundation` until regression and device tests pass.
+- Do not delete or archive the other CALC repositories until feature parity and final verification.
+- Do not remove existing voice recognition, converter, themes, fonts, or scientific functions.
+- Keep history local; calculation expressions/results are not uploaded.
+- Do not add live currency rates until a reliable source, timestamp, and stale/offline behavior are specified.
