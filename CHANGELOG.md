@@ -174,3 +174,11 @@
 - Added regression assertions. A first assertion version was too strict and failed; it was corrected, then the complete workflow passed.
 - Workflow 259 verified JavaScript tests, Android debug build, and artifact uploads.
 - Artifact: `CALC-v0.1.259-debug` (6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`). Physical accessibility/device checks remain outstanding.
+
+
+## 2026-12-11 — Localized keypad accessibility (build 261)
+- Added Arabic/English accessible names for keypad actions, including clear, backspace, equals, angle mode, arithmetic operators and decimal point.
+- Names refresh when the user changes application language; visible key labels and calculation behavior are unchanged.
+- Added regression coverage for localized backspace/equal names and keypad relocalization.
+- Workflow 261 passed JavaScript tests, Android debug build, and both artifact uploads.
+- Artifact: `CALC-v0.1.261-debug` (6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`). TalkBack/device verification remains outstanding.
