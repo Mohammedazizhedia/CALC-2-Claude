@@ -1,10 +1,14 @@
 package com.mohammed.calculator;
 
+import android.media.AudioAttributes;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
-import java.util.ArrayList;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -16,7 +20,9 @@ public class CalcTextToSpeechPlugin extends Plugin {
     private boolean ready = false;
     private String initFailure = null;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ArrayList<PluginCall> waitingCalls = new ArrayList<>();
+    private final AtomicInteger utteranceSequence = new AtomicInteger(0);
+    private PluginCall activeCall;
+    private String activeUtteranceId;
 
     @Override
     public void load() {
@@ -24,12 +30,22 @@ public class CalcTextToSpeechPlugin extends Plugin {
             ready = status == TextToSpeech.SUCCESS;
             if (!ready) {
                 initFailure = "Android text-to-speech initialization failed";
-                rejectWaiting(initFailure);
+                rejectActive(initFailure);
                 return;
             }
-            ArrayList<PluginCall> pending = new ArrayList<>(waitingCalls);
-            waitingCalls.clear();
-            for (PluginCall call : pending) speakNow(call);
+            engine.setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build());
+            engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String utteranceId) {}
+                @Override public void onDone(String utteranceId) {
+                    mainHandler.post(() -> completeUtterance(utteranceId, null));
+                }
+                @Override public void onError(String utteranceId) {
+                    mainHandler.post(() -> completeUtterance(utteranceId, "Android speech synthesis failed"));
+                }
+            });
         }));
     }
 
@@ -49,32 +65,14 @@ public class CalcTextToSpeechPlugin extends Plugin {
             return;
         }
         if (!ready) {
-            if (waitingCalls.size() >= 3) {
-                call.reject("Text-to-speech is still initializing; try again shortly");
-                return;
-            }
-            waitingCalls.add(call);
-            mainHandler.postDelayed(() -> {
-                if (waitingCalls.remove(call)) {
-                    call.reject("Android text-to-speech initialization timed out");
-                }
-            }, 5000);
+            call.reject("Android text-to-speech engine is still initializing; try again shortly");
             return;
         }
-        speakNow(call);
+        speakNow(call, text);
     }
 
-    private void speakNow(PluginCall call) {
-        if (engine == null || !ready) {
-            call.reject("Android text-to-speech engine is not ready");
-            return;
-        }
-        String text = call.getString("text", "");
+    private void speakNow(PluginCall call, String text) {
         String language = call.getString("language", "ar-EG");
-        if (text == null || text.trim().isEmpty()) {
-            call.reject("There is no result text to read");
-            return;
-        }
         Locale locale = Locale.forLanguageTag(language);
         int availability = engine.isLanguageAvailable(locale);
         if (availability == TextToSpeech.LANG_MISSING_DATA || availability == TextToSpeech.LANG_NOT_SUPPORTED) {
@@ -86,32 +84,69 @@ public class CalcTextToSpeechPlugin extends Plugin {
             call.reject("The selected language voice is not installed: " + language);
             return;
         }
-        engine.setSpeechRate(1.0f);
+
+        Voice preferred = null;
+        Set<Voice> voices = engine.getVoices();
+        if (voices != null) {
+            for (Voice voice : voices) {
+                if (voice == null || voice.getLocale() == null) continue;
+                Locale voiceLocale = voice.getLocale();
+                if (!voiceLocale.getLanguage().equalsIgnoreCase(locale.getLanguage())) continue;
+                if (preferred == null
+                    || (preferred.isNetworkConnectionRequired() && !voice.isNetworkConnectionRequired())
+                    || (preferred.getQuality() < voice.getQuality() && !voice.isNetworkConnectionRequired())) {
+                    preferred = voice;
+                }
+            }
+        }
+        if (preferred != null) engine.setVoice(preferred);
+
+        engine.stop();
+        resolveActive();
+        engine.setSpeechRate(0.92f);
         engine.setPitch(1.0f);
-        int result = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "calc-result");
+        String utteranceId = "calc-result-" + utteranceSequence.incrementAndGet();
+        activeCall = call;
+        activeUtteranceId = utteranceId;
+        int result = engine.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, null, utteranceId);
         if (result == TextToSpeech.ERROR) {
+            activeCall = null;
+            activeUtteranceId = null;
             call.reject("Android could not start speech output");
-        } else {
-            call.resolve();
         }
     }
 
-    private void rejectWaiting(String message) {
-        ArrayList<PluginCall> pending = new ArrayList<>(waitingCalls);
-        waitingCalls.clear();
-        for (PluginCall call : pending) call.reject(message);
+    private void completeUtterance(String utteranceId, String error) {
+        if (activeCall == null || !utteranceId.equals(activeUtteranceId)) return;
+        PluginCall call = activeCall;
+        activeCall = null;
+        activeUtteranceId = null;
+        if (error == null) call.resolve();
+        else call.reject(error);
+    }
+
+    private void resolveActive() {
+        if (activeCall != null) activeCall.resolve();
+        activeCall = null;
+        activeUtteranceId = null;
+    }
+
+    private void rejectActive(String message) {
+        if (activeCall != null) activeCall.reject(message);
+        activeCall = null;
+        activeUtteranceId = null;
     }
 
     @PluginMethod
     public void stop(PluginCall call) {
-        waitingCalls.clear();
         if (engine != null) engine.stop();
+        resolveActive();
         call.resolve();
     }
 
     @Override
     protected void handleOnDestroy() {
-        rejectWaiting("Calculator is closing");
+        rejectActive("CALC is closing");
         if (engine != null) {
             engine.stop();
             engine.shutdown();
