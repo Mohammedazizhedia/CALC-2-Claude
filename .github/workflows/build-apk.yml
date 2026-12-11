@@ -73,34 +73,28 @@ jobs:
               raise SystemExit('CALC label verification failed')
           print('Verified Android application label: CALC')
           PY
-          # Stable DEBUG signing key: prefer protected Actions Secrets; use the tracked
-          # legacy file only until the owner finishes adding the four secrets.
-          export ANDROID_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD:-android}"
-          export ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS:-androiddebugkey}"
-          export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-android}"
+          # Stable DEBUG signing identity: protected Actions Secrets are mandatory.
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Required GitHub Actions secret $name is missing"
+              exit 1
+            fi
+          done
           export ANDROID_KEYSTORE_PATH="$HOME/.android/debug.keystore"
           python3 - <<'PY'
           import base64, os
           from pathlib import Path
-          encoded = os.environ.get('ANDROID_KEYSTORE_BASE64', '').strip()
-          if not encoded:
-              encoded = Path('debug-signing.keystore.b64').read_text().strip()
-              print('NOTICE: using legacy repository debug keystore; add Actions Secrets to complete migration')
-          required = {
-              'ANDROID_KEYSTORE_PASSWORD': 'android',
-              'ANDROID_KEY_ALIAS': 'androiddebugkey',
-              'ANDROID_KEY_PASSWORD': 'android',
-          }
-          for name, fallback in required.items():
-              if not os.environ.get(name):
-                  os.environ[name] = fallback
-          keystore = base64.b64decode(encoded, validate=True)
+          encoded = os.environ['ANDROID_KEYSTORE_BASE64'].strip()
+          try:
+              keystore = base64.b64decode(encoded, validate=True)
+          except Exception as exc:
+              raise SystemExit(f'ANDROID_KEYSTORE_BASE64 is invalid: {exc}')
           if not keystore:
               raise SystemExit('Signing keystore is empty')
-          target = Path.home() / '.android' / 'debug.keystore'
+          target = Path(os.environ['ANDROID_KEYSTORE_PATH'])
           target.parent.mkdir(parents=True, exist_ok=True)
           target.write_bytes(keystore)
-          print('Stable debug signing material configured')
+          print('Protected stable debug signing material configured')
           PY
           # Bind Gradle's DEBUG signing config to the same stable key and protected credentials.
           python3 - <<'PY'
