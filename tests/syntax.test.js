@@ -18,7 +18,7 @@ test('Smart Tools engine is loaded by the app shell',()=>{
 test('spoken result action is present and guarded for unsupported devices',()=>{
   assert.match(html,/id=["']speak["']/);
   assert.match(html,/function speakResult\(/);
-  assert.match(html,/speechSynthesis\.speak\(u\)/);
+  assert.match(html,/speechSynthesis\.speak\(utterance\)/);
 });
 test('history workspace and its persistence controls are present',()=>{
   assert.match(html,/data-m=["']history["']/);
