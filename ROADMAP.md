@@ -25,6 +25,8 @@
 - [ ] Improve phone/tablet adaptive layouts and screen-reader/keyboard support.
 - [ ] Pin font revisions and verify checksums.
 - [ ] Verify voice recognition and spoken-result TTS on actual Android devices.
+- [x] Add bilingual Arabic/English spoken-command parser and Android API 34+ automatic language switching integration.
+- [ ] Complete clean Android build and physical S25 validation for voice and lock-screen entry points.
 
 ## Phase 3 — Consolidation and release readiness
 - [x] Review KIMI-CALC history and voice/TTS features; port history and spoken-result playback.
