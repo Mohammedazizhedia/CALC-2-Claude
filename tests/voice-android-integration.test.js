@@ -56,6 +56,6 @@ test('native Android text-to-speech plugin is registered and supports locale sel
 });
 test('Android app label is CALC and package identity is stable',()=>{
   assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
-  assert.match(workflow,/android:label=\\\"CALC\\\"/);
+  assert.match(workflow,/android:label="CALC"/);
   assert.match(workflow,/Verified Android application label: CALC/);
 });
