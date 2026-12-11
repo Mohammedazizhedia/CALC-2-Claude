@@ -144,3 +144,14 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Confirm CI decodes the same fixed debug keystore before each debug build.
 - [ ] Move the debug signing key from the public repository into protected Actions Secrets without changing its certificate; the current GitHub connector cannot write Actions secrets.
 - [ ] If the installed app has a certificate different from the fixed CI key, perform a one-time uninstall/reinstall migration; verify all later APKs update in place.
+
+
+## Phase 4 — Graphing calculator and interface skins (2026-12-11)
+- [x] Add independently selectable CALC, iPhone-inspired, and Samsung One UI-inspired interface skins.
+- [x] Persist selected skin locally without changing the calculation engine or user-selected accent/finish settings.
+- [x] Add a dedicated Graphing mode reachable from the compact mode menu.
+- [x] Plot safe x-based expressions offline using the existing strict expression parser; do not use eval or remote plotting services.
+- [x] Support X range, optional manual Y range, automatic Y scaling, and DEG/RAD angle mode.
+- [ ] Add multi-function overlays, derivative/tangent analysis, roots and intersections, and a coordinate inspection tool.
+- [ ] Run full JavaScript regression suite and Android debug build.
+- [ ] Verify graph readability, responsive behavior, and both skins on phone/tablet in light and dark appearance.
