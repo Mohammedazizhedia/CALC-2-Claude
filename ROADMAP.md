@@ -48,3 +48,11 @@ Finish and verify the new visual system and launcher icon, complete dependency a
 - [x] Recover and verify the previously approved launcher icon (`icon.svg`) in the run 114 APK.
 - [ ] Validate voice capture, recognition accuracy, and typography visually on the Galaxy S25.
 - [ ] Tune the voice flow based on the actual device test, not CI alone.
+
+
+## Install/update reliability — 2026-12-11
+- [x] Identify per-run ephemeral Android debug keystore as the cause of incompatible APK signatures.
+- [x] Add a stable DEBUG-only signing identity for future CI APKs.
+- [x] Set monotonic Android versionCode/versionName on each CI build.
+- [ ] Verify run 118 APK signature fingerprint and version metadata.
+- [ ] Provide a safe one-time migration/backup path before replacing installations signed with previous ephemeral keys.
