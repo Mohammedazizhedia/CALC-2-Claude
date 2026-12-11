@@ -169,3 +169,13 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Replace background-context Activity launch from the CALC Quick Settings tile with the system-authorized TileService launch API (PendingIntent overload on Android 14+, Intent overload on older versions).
 - [ ] Verify tile launch from locked and unlocked states on the user's Android device; CI cannot prove keyguard behavior.
 - [ ] Confirm whether lock-screen mode should expose only the basic calculator or require unlocking before showing app content.
+
+
+## Tablet-first interface redesign — 2026-12-11
+- [x] Expand the app canvas to use the tablet's available width instead of the narrow phone-style maximum width.
+- [x] Enlarge the calculation/result display area and improve expression/result typography.
+- [x] Reduce keypad button visual weight, corner radius, and label size while preserving clear touch targets.
+- [x] Use a landscape tablet split layout: large calculation display on one side and compact keypad on the other.
+- [x] Keep portrait tablet layout vertically balanced, with a larger display and denser keypad.
+- [ ] Run regression tests and Android debug build for the redesign.
+- [ ] Verify actual Huawei/Android tablet rendering in portrait and landscape; screenshots/device verification remain pending.
