@@ -32,7 +32,13 @@
     if(!validCount)fail('No valid samples in the selected range');
     return {expression:source,xMin:xMin,xMax:xMax,points:points,validCount:validCount};
   }
-  var api={sample:sample};
+  function sampleMany(expressions,options){
+    var source=String(expressions||'').split(/[\n;]+/).map(function(x){return x.trim()}).filter(Boolean);
+    if(!source.length)fail('Enter at least one function');
+    if(source.length>5)fail('A maximum of five functions can be plotted together');
+    return source.map(function(expression){return sample(expression,options)});
+  }
+  var api={sample:sample,sampleMany:sampleMany};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.CalcGraphEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
