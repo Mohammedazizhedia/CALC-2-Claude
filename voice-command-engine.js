@@ -70,6 +70,12 @@
     if(!s)return null;
     if(/^(امسح|مسح|الغي|نظف|صفر الكل|clear|reset|clean)( الكل| all)?$/.test(s))return {action:'clear'};
     if(/^(احذف|تراجع|backspace|delete|undo)$/.test(s))return {action:'back'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(الحاسبه العلميه|العلميه|scientific|scientific calculator)$/.test(s))return {action:'mode',value:'sci'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(المحول|محول الوحدات|التحويل|converter|unit converter)$/.test(s))return {action:'mode',value:'conv'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(الادوات|ادوات ذكيه|smart tools|tools)$/.test(s))return {action:'mode',value:'tools'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(السجل|سجل العمليات|history)$/.test(s))return {action:'mode',value:'history'};
+    if(/^(افتح|شغل|روح|انتقل الي|انتقل الى)? ?(الحاسبه|العاديه|standard|calculator)$/.test(s))return {action:'mode',value:'std'};
+    if(/^(اقرا النتيجه|اقرا الناتج|speak result|read result)$/.test(s))return {action:'speak'};
     s=s.replace(/\b(and)\b/g,' and ');
     replacements.forEach(function(pair){s=s.replace(pair[0],pair[1])});
     s=s.replace(/\bminus\b/g,' − ').replace(/\bnegative\b/g,' − ')
