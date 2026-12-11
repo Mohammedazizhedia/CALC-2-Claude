@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
-import android.util.Log;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -23,7 +22,6 @@ import java.util.Arrays;
     permissions = {@Permission(alias = "microphone", strings = {Manifest.permission.RECORD_AUDIO})}
 )
 public class BilingualSpeechRecognitionPlugin extends Plugin {
-    private static final String TAG = "CalcBilingualSpeech";
     private SpeechRecognizer recognizer;
     private PluginCall activeCall;
     private String detectedLanguage = "";
@@ -41,34 +39,34 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
             call.reject("Microphone permission is not granted");
             return;
         }
-        getActivity().runOnUiThread(() -> beginRecognition(call));
-    }
-
-    private void beginRecognition(PluginCall call) {
-        stopRecognizer();
-        activeCall = call;
-        detectedLanguage = "";
-        localeAttempt = 0;
-        collectedMatches.clear();
-        try {
-            launchRecognitionAttempt();
-        } catch (Exception error) {
+        getActivity().runOnUiThread(() -> {
             stopRecognizer();
-            PluginCall pending = activeCall;
-            activeCall = null;
-            if (pending != null) pending.reject("Unable to start bilingual speech recognition", error);
-        }
+            activeCall = call;
+            detectedLanguage = "";
+            localeAttempt = 0;
+            collectedMatches.clear();
+            launchRecognitionAttempt();
+        });
     }
 
     private void launchRecognitionAttempt() {
         stopRecognizer();
-        recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
+        try {
+            recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
             recognizer.setRecognitionListener(new RecognitionListener() {
                 @Override public void onReadyForSpeech(Bundle params) {}
                 @Override public void onBeginningOfSpeech() {}
                 @Override public void onRmsChanged(float rmsdB) {}
                 @Override public void onBufferReceived(byte[] buffer) {}
                 @Override public void onEndOfSpeech() {}
+                @Override public void onPartialResults(Bundle partialResults) {}
+                @Override public void onEvent(int eventType, Bundle params) {}
+                @Override public void onLanguageDetection(Bundle results) {
+                    if (results != null) {
+                        String language = results.getString(SpeechRecognizer.DETECTED_LANGUAGE, "");
+                        if (language != null && !language.isEmpty()) detectedLanguage = language;
+                    }
+                }
                 @Override public void onError(int error) {
                     if (Build.VERSION.SDK_INT < 34 && localeAttempt < fallbackLocales.length - 1
                         && (error == SpeechRecognizer.ERROR_NO_MATCH
@@ -78,21 +76,9 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                         launchRecognitionAttempt();
                         return;
                     }
-                    PluginCall pending = activeCall;
-                    activeCall = null;
-                    stopRecognizer();
-                    if (pending != null && !collectedMatches.isEmpty()) {
-                        JSArray list = new JSArray();
-                        for (String match : collectedMatches) list.put(match);
-                        JSObject response = new JSObject();
-                        response.put("matches", list);
-                        response.put("language", detectedLanguage);
-                        pending.resolve(response);
-                    } else if (pending != null) pending.reject("Speech recognition failed (" + error + ")");
+                    finishRecognition(error);
                 }
                 @Override public void onResults(Bundle results) {
-                    PluginCall pending = activeCall;
-                    activeCall = null;
                     ArrayList<String> matches = results == null ? null :
                         results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     if (matches != null) for (String match : matches) {
@@ -103,21 +89,7 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                         launchRecognitionAttempt();
                         return;
                     }
-                    JSArray list = new JSArray();
-                    for (String match : collectedMatches) list.put(match);
-                    JSObject response = new JSObject();
-                    response.put("matches", list);
-                    response.put("language", detectedLanguage);
-                    stopRecognizer();
-                    if (pending != null) pending.resolve(response);
-                }
-                @Override public void onPartialResults(Bundle partialResults) {}
-                @Override public void onEvent(int eventType, Bundle params) {}
-                @Override public void onLanguageDetection(Bundle results) {
-                    if (results != null) {
-                        String language = results.getString(SpeechRecognizer.DETECTED_LANGUAGE, "");
-                        if (language != null && !language.isEmpty()) detectedLanguage = language;
-                    }
+                    finishRecognition(0);
                 }
             });
 
@@ -137,10 +109,24 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
             }
             recognizer.startListening(intent);
         } catch (Exception error) {
-            stopRecognizer();
-            PluginCall pending = activeCall;
-            activeCall = null;
-            if (pending != null) pending.reject("Unable to start bilingual speech recognition", error);
+            finishRecognition(-1);
+        }
+    }
+
+    private void finishRecognition(int error) {
+        PluginCall pending = activeCall;
+        activeCall = null;
+        stopRecognizer();
+        if (pending == null) return;
+        if (!collectedMatches.isEmpty()) {
+            JSArray list = new JSArray();
+            for (String match : collectedMatches) list.put(match);
+            JSObject response = new JSObject();
+            response.put("matches", list);
+            response.put("language", detectedLanguage);
+            pending.resolve(response);
+        } else {
+            pending.reject("Speech recognition failed (" + error + ")");
         }
     }
 
