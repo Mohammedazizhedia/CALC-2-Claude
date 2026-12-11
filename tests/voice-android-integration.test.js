@@ -50,6 +50,8 @@ test('native Android text-to-speech plugin is registered and supports locale sel
   assert.match(tts,/TextToSpeech/);
   assert.match(tts,/Locale\.forLanguageTag\(language\)/);
   assert.match(tts,/engine\.speak\(/);
+  assert.match(tts,/waitingCalls/);
+  assert.match(tts,/isLanguageAvailable\(locale\)/);
   assert.match(html,/CalcTextToSpeech/);
 });
 test('Android app label remains Arabic and package identity is stable',()=>{
