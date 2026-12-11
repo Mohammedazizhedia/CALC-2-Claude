@@ -26,7 +26,8 @@
 - [ ] Pin font revisions and verify checksums.
 - [ ] Verify voice recognition and spoken-result TTS on actual Android devices.
 - [x] Add bilingual Arabic/English spoken-command parser and Android API 34+ automatic language switching integration.
-- [ ] Complete clean Android build and physical S25 validation for voice and lock-screen entry points.
+- [x] Complete clean Android debug build for bilingual voice and lock-screen entry points (run 105).
+- [ ] Install and validate voice recognition and lock-screen access on Galaxy S25.
 
 ## Phase 3 — Consolidation and release readiness
 - [x] Review KIMI-CALC history and voice/TTS features; port history and spoken-result playback.
