@@ -27,8 +27,10 @@ jobs:
           cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
           mkdir -p assets && cp icon-*.png assets/
           npm init -y
-          npm i --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/speech-recognition
-          npm i -D --legacy-peer-deps @capacitor/assets
+          npm i --legacy-peer-deps --save-exact @capacitor/core@8.6.3 @capacitor/cli@8.6.3 @capacitor/android@8.6.3 @capacitor-community/speech-recognition@8.0.0
+          npm i -D --legacy-peer-deps --save-exact @capacitor/assets@4.0.0
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,v.severity,v.isDirect?'direct':'transitive',v.fixAvailable)"
           npx cap init Calculator com.mohammed.calculator --web-dir=www
           npx cap add android
           sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
