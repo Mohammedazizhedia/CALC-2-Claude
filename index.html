@@ -437,7 +437,11 @@ function recognize(){
     return bilingual.start();
   }).then(function(r){return r&&r.matches||[]}).catch(function(error){
     if(error==='perm')throw error;
-    return recognizeFallback();
+    var nativeMessage=error&&error.message?error.message:String(error||'Android recognition failed');
+    return recognizeFallback().catch(function(fallbackError){
+      var fallbackMessage=fallbackError&&fallbackError.message?fallbackError.message:String(fallbackError||'Fallback recognition failed');
+      throw new Error('Android: '+nativeMessage+' | fallback: '+fallbackMessage);
+    });
   }).then(function(matches){
     if(listener&&listener.remove)listener.remove();
     return matches;
@@ -494,7 +498,12 @@ $('mic').addEventListener('click',function(){
     }
     if(accepted){$('voiceStatus').textContent='✓ '+accepted;toast('🎤 '+accepted+' → '+S.prev,3000)}
     else{$('voiceStatus').textContent=t('verr')+(heard?' — '+heard:'');toast(t('verr'),2500)}
-  }).catch(function(e){$('voiceStatus').textContent=t(e==='perm'||e==='nov'?e:'verr');toast(t(e==='perm'||e==='nov'?e:'verr'),3000)}).then(function(){b.classList.remove('on')});
+  }).catch(function(e){
+    var key=e==='perm'||e==='nov'?e:'verr',message=t(key);
+    var detail=e&&e.message?e.message:(typeof e==='string'&&e!==key&&e!=='verr'?e:'');
+    $('voiceStatus').textContent=message+(detail?' — '+detail:'');
+    toast(message,3500);
+  }).then(function(){b.classList.remove('on')});
 });
 
 /* ---------- Tabs, language, theme ---------- */
