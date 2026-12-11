@@ -169,3 +169,7 @@
 - Latest verified build before this cleanup: workflow run 206, commit `5aad67412108a2e0ef14a8f13765b28934de25a7`, successful JavaScript regression suite and Android debug build; artifact `CALC-v0.1.206-debug`. The APK was downloaded and delivered separately. The cleanup changes have not yet been built.
 - Dependency audit from run 206 reported 4 moderate, 0 high, and 0 critical findings in the build-only `@capacitor/assets` dependency chain (`node-html-parser`, `css-select`, `css-what`); npm reported no automatic fix. The workflow has since been hardened to fail on high/critical findings or an invalid audit report while retaining moderate findings as warnings. This does not certify the dependency tree as vulnerability-free.
 - Physical-device verification and user acceptance of the tablet redesign remain NOT_TESTED.
+
+
+## CI asset validation — 2026-12-11
+- Latest CI hardening also makes remote font downloads fail loudly on HTTP errors, retries transient failures with bounded timeouts, and verifies the downloaded font files are non-empty before Android packaging. Latest cleanup change is awaiting its own CI run.
