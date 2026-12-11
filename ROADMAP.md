@@ -224,3 +224,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Add regression tests for converter labels, graph input labels, focus visibility, reduced motion, and safe-area styling.
 - [x] Verify the fix with successful JavaScript tests and Android debug APK build (workflow 244).
 - [ ] Verify with an actual screen reader (TalkBack) on Android phone and tablet; automated DOM/source checks are not a substitute.
+
+
+## Settings dialog keyboard accessibility — 2026-12-11
+- [x] Move focus into the Settings dialog when opened and restore focus to its opener when closed.
+- [x] Keep background application content inert and hidden from assistive technology while the dialog is open.
+- [x] Support Escape-to-close and contain Tab/Shift+Tab navigation within the dialog.
+- [x] Add regression tests for dialog semantics, focus behavior, background state, and Escape handling.
+- [x] Verify JavaScript tests, Android debug build, and artifact upload in workflow 249.
+- [ ] Manually verify keyboard operation and TalkBack announcements on Android phone and tablet.
