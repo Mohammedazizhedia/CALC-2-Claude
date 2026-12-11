@@ -158,3 +158,11 @@
 ## Choice-control selected-state accessibility — 2026-12-11
 - Added `aria-pressed` state to settings segmented controls, accent choices, converter categories, and Smart Tools categories.
 - Added regression assertions for selected-state synchronization. JavaScript regression tests passed in workflow 256; Android debug build/artifact upload pending at changelog update time.
+
+
+## 2026-12-11 — Accessibility selected states (build 256)
+- Added `aria-pressed` selected/unselected semantics to settings segmented controls and accent palette choices.
+- Added selected-state semantics and live state updates to converter and Smart Tools category controls.
+- Added regression coverage across all five control families.
+- Verified by GitHub Actions workflow 256: JavaScript tests, Android debug build, and artifact uploads all succeeded.
+- Artifact: `CALC-v0.1.256-debug` (6,070,894 bytes; SHA-256 `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`). Physical TalkBack testing remains outstanding.
