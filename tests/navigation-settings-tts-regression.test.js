@@ -10,7 +10,7 @@ const tts=fs.readFileSync('native/android/CalcTextToSpeechPlugin.java','utf8');
 
 test('Settings Studio opens safely and reports its own initialization errors',()=>{
   assert.match(source,/function openSettings\(\)/);
-  assert.match(source,/buildSettings\(\);\s*\$\('sheet'\)\.hidden=false/);
+  assert.match(source,/buildSettings\(\)/);\n  assert.match(source,/\$\('sheet'\)\.hidden=false/);\n  assert.match(source,/appRoot\.inert=true/);\n  assert.match(source,/settingsReturnFocus=document\.activeElement/);
   assert.match(source,/CALC settings failed to open/);
   assert.match(source,/\.sheet\{[^}]*pointer-events:auto/);
   assert.match(source,/window\.calcHandleBack=function\(\)/);
