@@ -446,6 +446,27 @@ function recognize(){
     throw error;
   });
 }
+function browserSpeakResult(text,language){
+  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){
+    toast(t('ttsUnavailable'));return;
+  }
+  var attempts=0;
+  function startWhenVoiceReady(){
+    var voices=speechSynthesis.getVoices()||[];
+    if(!voices.length&&attempts<5){attempts++;setTimeout(startWhenVoiceReady,250);return}
+    var prefix=language.toLowerCase().indexOf('ar')===0?'ar':'en';
+    var match=voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(prefix)===0});
+    if(!match){toast(t('ttsUnavailable')+' ('+language+')');return}
+    try{
+      speechSynthesis.cancel();
+      var utterance=new SpeechSynthesisUtterance(text);
+      utterance.lang=language;utterance.voice=match;utterance.rate=1;utterance.pitch=1;
+      utterance.onerror=function(){toast(t('ttsUnavailable')+' ('+language+')')};
+      speechSynthesis.speak(utterance);
+    }catch(e){toast(t('ttsUnavailable'))}
+  }
+  startWhenVoiceReady();
+}
 function speakResult(){
   if(!S.done||!S.prev||S.prev===t('err')){toast(t('noResult'));return}
   var text=String(S.prev).replace(/,/g,'');
@@ -453,28 +474,12 @@ function speakResult(){
   var plugins=window.Capacitor&&Capacitor.Plugins||{};
   var nativeTts=plugins.CalcTextToSpeech;
   if(nativeTts&&typeof nativeTts.speak==='function'){
-    nativeTts.speak({text:text,language:language}).then(function(){})
-      .catch(function(error){
-        if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){
-          try{
-            speechSynthesis.cancel();
-            var u=new SpeechSynthesisUtterance(text);u.lang=language;
-            var voices=speechSynthesis.getVoices()||[];
-            var match=voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(S.lang==='ar'?'ar':'en')===0});
-            if(match)u.voice=match;
-            speechSynthesis.speak(u);
-          }catch(e){toast(t('ttsUnavailable'))}
-        }else toast(t('ttsUnavailable')+' ('+(error&&error.message?error.message:'TTS')+')');
-      });
+    nativeTts.speak({text:text,language:language}).catch(function(){
+      browserSpeakResult(text,language);
+    });
     return;
   }
-  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){toast(t('ttsUnavailable'));return}
-  speechSynthesis.cancel();
-  var utterance=new SpeechSynthesisUtterance(text);utterance.lang=language;
-  var available=speechSynthesis.getVoices()||[];
-  var selected=available.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(S.lang==='ar'?'ar':'en')===0});
-  if(selected)utterance.voice=selected;
-  speechSynthesis.speak(utterance);
+  browserSpeakResult(text,language);
 }
 $('speak').addEventListener('click',speakResult);
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
