@@ -106,3 +106,12 @@
 - User reports Settings Studio controls stopped responding. Added safer opening with visible error reporting, explicit pointer/touch interaction on the settings sheet, and regression coverage. Physical verification still pending.
 - User reports spoken output sounds musical/repetitive and recording remains imperfect. Reworked native TTS to serialize utterances, stop previous output, use speech audio attributes, prefer a matching installed voice, and resolve only after utterance completion. Recognition still requires user-side symptom details and physical testing.
 - No new APK has been delivered for this batch yet; build and regression status pending.
+
+
+## Brand signature clarification — 2026-12-11 17:28 UTC
+- User explicitly confirmed the exact in-app signature casing as `BFB.Ai`.
+- The app product/display name remains exactly `CALC`; `BFB.Ai` is the signature only.
+- The Settings Studio footer now uses `BFB.Ai` (case-sensitive) with the user-approved tagline `Built For Benefits`.
+- The installer-source label `ChatGPT` shown by Android beneath CALC is not the app signature and is controlled by the host installer package; an APK cannot rewrite it.
+- Run 170 (`c59bba3da545eb4d9c69df4b2ded99fdbfe6551c`) succeeded and produced `CALC-v0.1.170-debug`; this build predates the final `BFB.Ai` casing correction.
+- User clarified microphone recognition is intermittent: speech is captured, but transcription accuracy is inconsistent. Recognition-quality tuning remains open; do not treat this as a microphone permission or total capture failure.
