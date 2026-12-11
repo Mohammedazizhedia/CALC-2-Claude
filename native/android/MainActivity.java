@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BilingualSpeechRecognitionPlugin.class);
+        registerPlugin(CalcTextToSpeechPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
