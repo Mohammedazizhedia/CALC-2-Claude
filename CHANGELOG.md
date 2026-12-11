@@ -112,3 +112,9 @@
 
 ## 2026-12-11 — CI reliability
 - Hardened CI font downloads with HTTP failure checks, bounded retries/timeouts, and asset validation before packaging; workflow run 208 passed regression tests and Android debug packaging.
+
+
+## Application shell modularization — 2026-12-11
+- Moved the app's inline JavaScript into a dedicated `app.js` file without converting it to ES modules or changing the global engine loading model.
+- Reduced `index.html` from approximately 85.6 KB to 43.6 KB; extracted application logic is approximately 42.0 KB.
+- Updated Android asset packaging and regression coverage. JavaScript tests passed in workflow run 232; Android debug build status pending final workflow completion.
