@@ -478,8 +478,13 @@ function speakResult(){
   var plugins=window.Capacitor&&Capacitor.Plugins||{};
   var nativeTts=plugins.CalcTextToSpeech;
   if(nativeTts&&typeof nativeTts.speak==='function'){
-    nativeTts.speak({text:text,language:language}).catch(function(){
-      browserSpeakResult(text,language);
+    nativeTts.speak({text:text,language:language}).catch(function(error){
+      var message=error&&error.message?error.message:String(error||'');
+      if(/voice is not installed|engine is unavailable|still initializing|initialization failed|could not start speech output/i.test(message)){
+        browserSpeakResult(text,language);
+      }else{
+        toast(t('ttsUnavailable')+' — '+message,4000);
+      }
     });
     return;
   }
