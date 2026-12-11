@@ -121,3 +121,13 @@
 - User clarified the microphone captures speech but transcription quality is intermittent, rather than failing every time.
 - Updated the app recognition flow: when Android returns candidates that the calculator's voice-command parser cannot interpret, it now tries the alternate bilingual recognition path and merges unique candidates before giving up. Valid native commands are accepted immediately to avoid unnecessary duplicate listening.
 - This is a targeted reliability improvement, not proof of improved accuracy on every device or language service. Physical-device tests remain NOT_TESTED.
+
+
+## User-requested compact navigation and voice controls — 2026-12-11 19:40 UTC
+- Replaced the full-width Standard / Scientific / Converter / Tools / History tab strip with a compact top bar: mode dropdown, direct Tools shortcut, and Settings button beside the CALC title.
+- Mode selection remains available for Standard, Scientific, Converter, and History; Tools opens directly from its dedicated top-bar button.
+- Added a persistent Settings Studio preference to show or hide the microphone and spoken-result speaker controls together. Existing voice capability remains intact when hidden.
+- Added ambiguity protection for voice alternatives: if recognition returns multiple distinct valid interpretations (for example, competing numbers), CALC does not silently execute one; it asks the user to repeat the command.
+- This guard reduces accidental wrong calculations but does not prove improved speech-to-text accuracy. Device testing in Arabic and English is still NOT_TESTED.
+- Android CI continues to use the fixed debug keystore file debug-signing.keystore.b64 decoded to $HOME/.android/debug.keystore before assembleDebug. This is a stable debug signing identity in the workflow, not a release signing key. A previously installed APK signed with a different certificate may require one final uninstall before migrating to this stable identity; subsequent builds using this same key should update in place.
+- Security follow-up: the debug keystore is currently tracked in a public repository. Do not rotate it casually because that breaks update compatibility. Move it to a protected GitHub Actions Secret in a controlled migration; the available GitHub connection cannot create repository Actions secrets, so this cannot be completed from the current integration.
