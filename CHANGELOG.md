@@ -145,3 +145,11 @@
 - GitHub Actions workflow 249 passed JavaScript regression tests, Android debug build, and artifact uploads.
 - Debug artifact: CALC-v0.1.249-debug (6,070,445 bytes; SHA-256 77e8010ddf77463c0b110873a3bc5d24e65b7048fcccc5a65ab30c07b49a1de7).
 - Manual keyboard and TalkBack testing on Android devices remains outstanding.
+
+
+## Bilingual accessible names — 2026-12-11
+- Added Arabic/English accessible names for the primary mode menu, Settings close control, and graph canvas, synchronized with the selected application language.
+- Added regression coverage for localized names and dynamic aria-label updates.
+- GitHub Actions workflow 254 passed JavaScript tests, Android debug build, and both artifact uploads.
+- Debug artifact: CALC-v0.1.254-debug (6,070,860 bytes; SHA-256 0e627abf5b688e508c5c4516566bf6d53c4b101e46cd9ba056f754bdeca4dc56).
+- Manual TalkBack and device testing remains outstanding.
