@@ -300,21 +300,46 @@ function applyVoiceControls(){
   $('speak').setAttribute('aria-hidden',S.voiceControls?'false':'true');
   $('voiceStatus').setAttribute('aria-hidden',S.voiceControls?'false':'true');
 }
+var settingsReturnFocus=null;
 function openSettings(){
   try{
     buildSettings();
+    settingsReturnFocus=document.activeElement;
     $('sheet').hidden=false;
+    var appRoot=document.querySelector('main.app');
+    appRoot.inert=true;
+    appRoot.setAttribute('aria-hidden','true');
     $('settingsClose').focus({preventScroll:true});
   }catch(error){
     console.error('CALC settings failed to open',error);
     toast((S.lang==='ar'?'تعذر فتح الإعدادات: ':'Settings error: ')+(error&&error.message?error.message:String(error)),4500);
   }
 }
-function closeSettings(){ $('sheet').hidden=true; }
+function closeSettings(){
+  if($('sheet').hidden)return;
+  $('sheet').hidden=true;
+  var appRoot=document.querySelector('main.app');
+  appRoot.inert=false;
+  appRoot.removeAttribute('aria-hidden');
+  var target=settingsReturnFocus&&settingsReturnFocus.isConnected?settingsReturnFocus:$('set');
+  settingsReturnFocus=null;
+  if(target&&typeof target.focus==='function')target.focus({preventScroll:true});
+}
 $('set').addEventListener('click',openSettings);
 $('settingsClose').addEventListener('click',closeSettings);
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSettings()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden){e.preventDefault();closeSettings()}});
+document.addEventListener('keydown',function(e){
+  if($('sheet').hidden)return;
+  if(e.key==='Escape'){e.preventDefault();closeSettings();return}
+  if(e.key!=='Tab')return;
+  var panel=document.querySelector('#sheet .panel');
+  var focusable=Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length>0});
+  if(!focusable.length){e.preventDefault();$('settingsClose').focus();return}
+  var first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;
+  if(!panel.contains(active)){e.preventDefault();(e.shiftKey?last:first).focus();return}
+  if(e.shiftKey&&active===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&active===last){e.preventDefault();first.focus()}
+});
 window.calcHandleBack=function(){
   if(!$('sheet').hidden){closeSettings();return true}
   if($('mic').classList.contains('on')){
