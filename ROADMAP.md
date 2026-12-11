@@ -4,8 +4,8 @@
 - [x] Select CALC-2-Claude as the primary development baseline.
 - [x] Create an isolated development branch.
 - [ ] Record a complete functional inventory of the current app.
-- [ ] Add automated tests for the expression engine and converter.
-- [ ] Fix parser correctness defects without changing the current UI.
+- [x] Add automated regression tests for the first Smart Tools calculation engine (percentage, discount, tax, profit/margin, installments, and date arithmetic).
+- [ ] Fix parser correctness defects without changing the current UI (next engineering priority).
 
 ## Phase 1 — Smart Tools (offline-first)
 - [ ] Percentage, discount, markup, VAT, and margin calculator.
