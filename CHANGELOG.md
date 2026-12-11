@@ -137,3 +137,11 @@
 - Added Arabic/English accessible names for converter input and unit controls, applied dynamically with the selected UI language.
 - Added automated regression tests for converter labels, graph label associations, keyboard focus, reduced motion, and safe-area CSS.
 - Verified by GitHub Actions workflow 244: JavaScript tests, Android debug build, and artifact uploads succeeded. Debug artifact: `CALC-v0.1.244-debug`.
+
+
+## Settings dialog accessibility — 2026-12-11
+- Added keyboard focus containment to the Settings dialog, including Escape-to-close, Tab/Shift+Tab cycling, inert background handling, and focus restoration to the opener.
+- Added regression coverage for dialog semantics, focus entry/trapping/restoration, background accessibility state, and Escape behavior.
+- GitHub Actions workflow 249 passed JavaScript regression tests, Android debug build, and artifact uploads.
+- Debug artifact: CALC-v0.1.249-debug (6,070,445 bytes; SHA-256 77e8010ddf77463c0b110873a3bc5d24e65b7048fcccc5a65ab30c07b49a1de7).
+- Manual keyboard and TalkBack testing on Android devices remains outstanding.
