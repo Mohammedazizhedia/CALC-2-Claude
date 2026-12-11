@@ -71,3 +71,11 @@
 
 ## 2026-12-11 — adaptive recognition fallback
 - When Android speech recognition returns text that does not parse as a valid calculator voice command, CALC now retries the alternate bilingual recognition route and merges unique transcript candidates. Valid native commands bypass the extra retry. Real-device accuracy remains unverified.
+
+
+## 0.1.x — 2026-12-11 (work in progress)
+- Replaced the full-width calculator mode tabs with a compact dropdown and added a dedicated Tools shortcut beside Settings.
+- Added persistent show/hide controls for microphone and speaker buttons.
+- Added voice ambiguity protection to avoid executing a calculation when recognition alternatives contain different valid interpretations.
+- Confirmed the debug workflow decodes a fixed signing keystore for each CI build. A one-time reinstall may still be needed if the currently installed app was signed with a different key.
+- Device-level voice accuracy, UI responsiveness and update-in-place behavior remain pending verification.
