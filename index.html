@@ -387,7 +387,7 @@ function renderToolForm(){
  var h=document.createElement('h2');h.textContent=toolName(activeTool);host.appendChild(h);
  var form=document.createElement('form');form.id='smartToolForm';
  var fields=document.createElement('div');fields.className='toolfields';
- d.fields.forEach(function(f){var wrap=document.createElement('div');wrap.className='toolfield';var label=document.createElement('label');label.htmlFor='st-'+f[0];label.textContent=toolLabel(f[1]);var input=document.createElement('input');input.id='st-'+f[0];input.name=f[0];input.type=f[3]||'number';input.value=f[2];if(input.type==='number'){input.inputMode='decimal';input.step='any'}wrap.appendChild(label);wrap.appendChild(input);fields.appendChild(wrap)});
+ d.fields.forEach(function(f){var wrap=document.createElement('div');wrap.className='toolfield';var label=document.createElement('label');label.htmlFor='st-'+f[0];label.textContent=toolLabel(f[1]);var input=document.createElement('input');input.id='st-'+f[0];input.name=f[0];input.type=f[3]||'text';input.value=f[2];if(input.type==='text'){input.inputMode='decimal';input.autocomplete='off'}wrap.appendChild(label);wrap.appendChild(input);fields.appendChild(wrap)});
  var submit=document.createElement('button');submit.type='submit';submit.className='toolsubmit';submit.textContent=S.lang==='ar'?'احسب النتيجة':'Calculate';
  form.appendChild(fields);form.appendChild(submit);form.onsubmit=function(e){e.preventDefault();runSmartTool()};host.appendChild(form);$('toolresult').innerHTML='';
 }
