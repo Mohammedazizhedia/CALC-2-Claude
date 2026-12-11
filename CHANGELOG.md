@@ -30,7 +30,7 @@
 
 
 ## 2026-12-11 — User feedback corrective batch
-- Restored Android app display name to Arabic `الحاسبة`.
+- Corrected Android app display name to exactly `CALC`.
 - Added BFB.AI footer signature.
 - Added Black and Pure White themes; added Standard, Matte, and Glossy color finishes.
 - Added native Android text-to-speech integration for Arabic/English result reading, with Web Speech fallback.
@@ -39,3 +39,8 @@
 
 - Added native Android haptic feedback for key taps, successful calculations, and errors, with a persistent Settings Studio toggle and browser fallback.
 - Hardware response remains NOT_TESTED until installed and exercised on a physical device.
+
+- Corrected product identity to CALC only; BFB.AI is the exact in-app signature.
+- Moved Black and White to the accent palette, separate from Light/Dark appearance mode; kept Standard/Matte/Glossy as an independent finish control and strengthened monochrome contrast.
+- Improved Android TTS initialization handling and locale voice availability checks; changed haptics to report a failed native feedback request honestly.
+- Full regression/CI and physical-device voice/TTS/haptic verification pending.
