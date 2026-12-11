@@ -18,8 +18,8 @@
 - Automated tests for expression parsing, Smart Tools, converter conversions, date boundaries, and inline JavaScript syntax.
 
 ## Current visual and interaction work
-- Added `icon.svg` as the original vector source for a premium calculator launcher icon: deep navy/blue/violet identity, raised calculator keys, cyan edge lighting, and a distinctive amber equals key. It takes inspiration from modern Samsung-style icon polish without using Samsung branding or copying its mark.
-- Android build now rasterizes the vector icon through pinned Sharp and passes the generated icon to Capacitor Assets for launcher asset generation.
+- Added `icon.svg` as the original vector source for a premium calculator launcher icon: soft-blue background, white calculator body, dark navy display, dimensional blue keycaps, and a warm amber equals key. It takes inspiration from modern Samsung-style icon polish without using Samsung branding or copying its mark.
+- Android build rasterizes `icon.svg` through Sharp into the Easy Mode `assets/icon.png` input, then generates Android launcher assets with Capacitor Assets. The run 114 APK was inspected: its `ic_launcher.png` visibly contains the approved soft-blue/white calculator with the amber equals key.
 - Reorganized the settings panel into Appearance, Depth & 3D, and Personalization & Language sections.
 - Added a persisted 3D depth preference with Flat / Enabled modes and Subtle / Balanced / Strong intensity. It applies to calculator keys, primary controls, result surfaces, and cards; the user can turn it off.
 - The visual changes are isolated to presentation and preferences; calculator, scientific, converter, Smart Tools, history, and voice calculation logic are not intentionally changed.
@@ -69,9 +69,9 @@
 - Android speech plugin now emits partial recognition text to the web UI; partial results are enabled. The UI subscribes to the partial-result event and shows interim text rather than remaining silent until recognition finishes.
 - Corrected spoken trigonometric phrases such as "sin thirty" / "cos sixty" to valid function-call expressions and added tests that evaluate them through the strict calculator expression engine.
 - CI run 112 exposed a malformed regex escape in the new spoken-trigonometry test; run 113 then exposed an overly strict floating-point equality assertion. Both test defects were corrected. CI run 114 (48809076136, commit b14522f) passed all 46 JavaScript tests and is currently running Android assembleDebug; no new APK is considered verified until packaging and artifact upload complete.
-- The icon reference link supplied in chat could not be opened by the web client. The currently committed icon.svg is preserved but is not assumed to be the icon the user intended. Awaiting the exact image uploaded directly to the conversation before replacing launcher artwork.
+- Recovered the prior CALC conversation context: the previously approved icon is the existing `icon.svg` (soft-blue background, white calculator body, dark display, raised blue keys, amber equals key). No separate image attachment ID/path was available because the approved artwork is already versioned in the repository.
 - Physical microphone behavior and visual legibility still require user/device confirmation on the Galaxy S25. CI can verify code/build, not actual microphone capture, speech-service language models, or visual preference.
 
 - Run 112: failed in JavaScript tests (trigonometric argument normalization regex).
 - Run 113: 45/46 tests passed; remaining failure was floating-point precision in the regression assertion, not calculator output. Assertion corrected to use a numeric tolerance.
-- Run 114: 46/46 JavaScript tests passed; Android packaging is in progress at the time of this update.
+- Run 114: 46/46 JavaScript tests passed; Android `assembleDebug` and APK artifact upload completed successfully.
