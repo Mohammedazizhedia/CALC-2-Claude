@@ -74,15 +74,19 @@
     return d;
   }
   function iso(d){return d.toISOString().slice(0,10)}
+  function shiftMonth(d,n){
+    var day=d.getUTCDate(),target=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1));
+    var last=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();
+    target.setUTCDate(Math.min(day,last));return target;
+  }
   function durationBetween(start,end){
     var a=parseDate(start,'Start date'),b=parseDate(end,'End date'),sign=b<a?-1:1;
     if(sign<0){var tmp=a;a=b;b=tmp}
-    var years=b.getUTCFullYear()-a.getUTCFullYear();
-    var cursor=new Date(Date.UTC(a.getUTCFullYear()+years,a.getUTCMonth(),a.getUTCDate()));
-    if(cursor>b){years--;cursor=new Date(Date.UTC(a.getUTCFullYear()+years,a.getUTCMonth(),a.getUTCDate()))}
+    var years=b.getUTCFullYear()-a.getUTCFullYear(),cursor=shiftMonth(a,years*12);
+    if(cursor>b){years--;cursor=shiftMonth(a,years*12)}
     var months=(b.getUTCFullYear()-cursor.getUTCFullYear())*12+b.getUTCMonth()-cursor.getUTCMonth();
-    var monthCursor=new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+months,cursor.getUTCDate()));
-    if(monthCursor>b){months--;monthCursor=new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+months,cursor.getUTCDate()))}
+    var monthCursor=shiftMonth(cursor,months);
+    if(monthCursor>b){months--;monthCursor=shiftMonth(cursor,months)}
     var days=Math.round((b-monthCursor)/86400000),totalDays=Math.round((b-a)/86400000);
     return {start:start,end:end,sign:sign,years:years,months:months,days:days,totalDays:totalDays,weeks:round(totalDays/7,2)};
   }
@@ -94,9 +98,7 @@
   function addMonths(value,months){
     var d=parseDate(value),n=number(months,'Months');
     if(!Number.isInteger(n))throw new RangeError('Months must be an integer');
-    var day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n);
-    var last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
-    d.setUTCDate(Math.min(day,last));return iso(d);
+    return iso(shiftMonth(d,n));
   }
   var api={round:round,percentageOf:percentageOf,adjustByPercent:adjustByPercent,discount:discount,tax:tax,profit:profit,priceFromMargin:priceFromMargin,installment:installment,parseDate:parseDate,durationBetween:durationBetween,addDays:addDays,addMonths:addMonths};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
