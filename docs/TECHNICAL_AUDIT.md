@@ -31,7 +31,8 @@ Source-level review of the baseline and the active `feature/smart-tools-foundati
 ## Findings and remaining work
 1. **Converter correctness:** regression tests now cover every unit pair, affine temperature offsets, invalid values, data/time conversions, and Egyptian feddan. Continue reviewing source factors against authoritative standards before release.
 2. **Dependency security:** the successful build log reported 5 npm vulnerabilities (4 moderate, 1 high). Identify the exact dependency tree and remediate before any release.
-3. **Dependency reproducibility:** direct Capacitor packages are now pinned (core/CLI/Android 8.6.3, speech recognition 8.0.0, assets 4.0.0). A committed package lockfile is still needed.
+3. **Dependency reproducibility:** direct Capacitor packages are pinned (core/CLI/Android 8.6.3, speech recognition 8.0.0, assets 4.0.0). A `package.json` manifest is committed; CI exports the generated lockfile, which still needs to be committed and consumed with `npm ci`.
+4. **Dependency security:** the first audit found one high-severity `tar` issue and four moderate issues through the build-only `@capacitor/assets` HTML parser chain. A `tar@8.1.7` override has been added; confirm the next CI audit and build before treating it as resolved.
 4. **Font reproducibility:** font files are downloaded from moving upstream URLs on each build. Vendor approved font files or pin immutable revisions and verify checksums.
 5. **Native project reproducibility:** the workflow creates a fresh Capacitor Android project on every run. Move toward a committed, reviewed native project after the baseline is stable.
 6. **Voice/TTS parity:** added a speak-result action using the system SpeechSynthesis API and the current interface locale. Android WebView voice availability and Arabic pronunciation still require device testing.
