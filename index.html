@@ -422,6 +422,10 @@ function recognizeFallback(){
   }).then(function(){return i+1<locales.length?attemptBrowser(i+1):all})}
   return attemptBrowser(0).then(function(){if(all.length)return all;throw 'verr'});
 }
+function hasParsedVoiceCommand(matches){
+  if(!window.CalcVoiceCommandEngine||!Array.isArray(matches))return false;
+  return matches.some(function(match){try{return !!CalcVoiceCommandEngine.parse(match)}catch(e){return false}});
+}
 function recognize(){
   var cap=window.Capacitor&&Capacitor.Plugins||{},bilingual=cap.BilingualSpeechRecognition;
   if(!bilingual)return recognizeFallback();
@@ -435,7 +439,15 @@ function recognize(){
   }).then(function(handle){
     listener=handle;
     return bilingual.start();
-  }).then(function(r){return r&&r.matches||[]}).catch(function(error){
+  }).then(function(r){
+    var nativeMatches=r&&r.matches||[];
+    if(hasParsedVoiceCommand(nativeMatches))return nativeMatches;
+    return recognizeFallback().then(function(fallbackMatches){
+      var combined=nativeMatches.slice();
+      (fallbackMatches||[]).forEach(function(match){if(combined.indexOf(match)<0)combined.push(match)});
+      return combined;
+    }).catch(function(){return nativeMatches});
+  }).catch(function(error){
     if(error==='perm')throw error;
     var nativeMessage=error&&error.message?error.message:String(error||'Android recognition failed');
     return recognizeFallback().catch(function(fallbackError){
