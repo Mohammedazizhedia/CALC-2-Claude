@@ -4,4 +4,6 @@
 - Established CALC-2-Claude as the primary baseline for consolidation.
 - Created an isolated feature branch for the smart-tools foundation.
 - Documented the baseline feature inventory and known parser/build risks.
-- Planned offline-first Smart Tools: percentage and finance calculations, date/duration calculations, and reusable favorites.
+- Added a separate offline Smart Tools calculation engine for percentages, discount, tax, profit/margin, installment estimates, and date arithmetic.
+- Added automated regression tests and a CI test step before Android packaging.
+- Integrated a new Smart Tools workspace into the app without replacing the standard, scientific, or converter modes.
