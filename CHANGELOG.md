@@ -53,3 +53,9 @@
 - Improved native TTS startup/voice availability handling and browser fallback voice selection; haptics now report native failure and respect Android system haptic settings.
 - Run 160: 53/53 JavaScript tests passed; Android debug build and artifact upload succeeded. APK extracted and SHA-256 recorded in PROJECT_STATE.md.
 - Device testing for visuals, microphone, TTS voices, and haptics remains NOT_TESTED.
+
+- Added native Android Back handling for Settings, tabs, active voice capture, and app exit.
+- Hardened Settings Studio opening and touch/pointer handling with visible initialization errors.
+- Expanded in-app brand footer to BFB.AI — Built For Benefits.
+- Reworked Android TTS to avoid overlapping/repeated utterances and to use speech audio attributes and matching installed voices.
+- Device verification and new APK build pending.
