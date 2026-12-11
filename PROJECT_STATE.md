@@ -190,3 +190,12 @@
 - Updated Android workflow triggers for `*.css` and packages `styles.css` into `www/` beside `index.html` and `app.js`.
 - Updated six HTML/application regression suites to include the extracted CSS source and strengthened the syntax/asset test to verify the stylesheet link and key CSS declarations.
 - GitHub Actions workflow 241 completed successfully on commit `f86d11d5ad737825f08eedee060be3d8bccd15ab`: JavaScript regression suite, Android debug build, and both artifact uploads passed. Artifact `CALC-v0.1.241-debug` is available (6,069,790 bytes; SHA-256 digest recorded by GitHub as `8998b13d9b1d68523a29dd72f320c35efd43fdff0e8f4c34c543b88701f0b77b`). The run's source commit is an ancestor of the current feature branch; subsequent commits only update continuity documentation. Device/WebView visual parity remains NOT_TESTED.
+
+
+## Resource-loading and frontend performance review — 2026-12-11
+- Static review after CSS extraction: `styles.css` is approximately 35.3 KB; it has no `@import`, uses four local packaged font files with `font-display: swap`, and contains 11 responsive media queries.
+- `index.html` loads the six classic scripts at the end of the body in the existing dependency order; `styles.css` is linked from the head. No inline scripts/styles remain.
+- `app.js` contains no runtime `fetch()` or hard-coded HTTP(S) requests, no `eval`/`new Function`, no recurring interval, and only short-lived toast/TTS initialization timers. Core resources are packaged locally for offline use.
+- No safe, measurable reason was found to minify CSS/JS, rewrite the cascade, or remove selectors in this pass. The stylesheet contains many `!important` declarations; changing them without rendered visual regression evidence would be risky.
+- npm audit in workflow 241 remains 4 moderate / 0 high / 0 critical findings in the build-only `@capacitor/assets` dependency chain; npm reported no automatic fix. This remains a tracked dependency-maintenance item, not a runtime app vulnerability finding.
+- Next validation: inspect actual WebView loading/rendering and test on phone/tablet; CI does not establish visual or interaction parity.
