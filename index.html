@@ -159,6 +159,7 @@ header{display:flex;gap:8px;align-items:center}
 
 <script src="expression-engine.js"></script>
 <script src="smart-tools.js"></script>
+<script src="converter-engine.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -364,16 +365,7 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('shee
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('sheet').hidden=true});
 
 /* ---------- Converter: base = x*a + b ---------- */
-var C=[
- ['الطول|Length',[['متر|Meter',1],['كيلومتر|Kilometer',1000],['سنتيمتر|Centimeter',.01],['ملليمتر|Millimeter',.001],['ميل|Mile',1609.344],['ياردة|Yard',.9144],['قدم|Foot',.3048],['بوصة|Inch',.0254]]],
- ['الوزن|Weight',[['كيلوجرام|Kilogram',1],['جرام|Gram',.001],['ملليجرام|Milligram',1e-6],['طن|Ton',1000],['رطل|Pound',.45359237],['أوقية|Ounce',.028349523125]]],
- ['الحرارة|Temperature',[['مئوية °C|Celsius °C',1,0],['فهرنهايت °F|Fahrenheit °F',5/9,-160/9],['كلفن K|Kelvin K',1,-273.15]]],
- ['السرعة|Speed',[['متر/ثانية|m/s',1],['كم/ساعة|km/h',1/3.6],['ميل/ساعة|mph',.44704],['عقدة|Knot',.514444]]],
- ['المساحة|Area',[['متر²|m²',1],['كيلومتر²|km²',1e6],['هكتار|Hectare',1e4],['فدان مصري|Feddan (Egypt)',4200.833],['إيكر|Acre',4046.8564224],['قدم²|ft²',.09290304]]],
- ['الحجم|Volume',[['لتر|Liter',1],['مللتر|Milliliter',.001],['متر³|m³',1000],['جالون أمريكي|US Gallon',3.785411784],['كوب أمريكي|US Cup',.2365882365]]],
- ['الوقت|Time',[['ثانية|Second',1],['دقيقة|Minute',60],['ساعة|Hour',3600],['يوم|Day',86400],['أسبوع|Week',604800]]],
- ['البيانات|Data',[['بت|Bit',.125],['بايت|Byte',1],['كيلوبايت|KB',1024],['ميجابايت|MB',1048576],['جيجابايت|GB',1073741824],['تيرابايت|TB',1099511627776]]]
-];
+var CC=window.CalcConverter,C=CC.categories;
 var ci=0,last='A';
 function labels(){
   [].forEach.call($('cats').children,function(b,i){b.textContent=nm(C[i][0])});
@@ -384,9 +376,9 @@ function setCat(i){ci=i;fill($('uA'),0);fill($('uB'),1);[].forEach.call($('cats'
 function fo(v){if(!isFinite(v))return'';if(v===0)return'0';var a=Math.abs(v);return(a>=1e12||a<1e-6)?v.toExponential(5):String(parseFloat(v.toPrecision(10)))}
 function conv(){
   var s=last,d=s==='A'?'B':'A',us=C[ci][1][$('u'+s).value],ud=C[ci][1][$('u'+d).value];
-  var x=parseFloat(($('v'+s).value||'').replace(',','.'));
-  if(isNaN(x)){$('v'+d).value='';return}
-  $('v'+d).value=fo((x*us[1]+(us[2]||0)-(ud[2]||0))/ud[1]);
+  var x=$('v'+s).value;
+  if(String(x||'').trim()===''){$('v'+d).value='';return}
+  try{$('v'+d).value=CC.format(CC.convert(x,ci,Number($('u'+s).value),Number($('u'+d).value)))}catch(e){$('v'+d).value=''}
 }
 C.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.onclick=function(){setCat(i)};$('cats').appendChild(b)});
 $('vA').oninput=function(){last='A';conv()};
