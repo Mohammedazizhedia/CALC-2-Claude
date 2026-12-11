@@ -95,7 +95,7 @@ header{display:flex;gap:8px;align-items:center}
 .card input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:inherit;font-size:clamp(1.6rem,6vmin,2.6rem);font-weight:600;outline:none;text-align:left}
 .card select{flex:0 0 42%;max-width:220px;background:var(--fnbg);color:var(--tx);border:1px solid var(--line);border-radius:14px;font:inherit;padding:8px}
 #swap{align-self:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--ac);color:var(--eqtx);cursor:pointer;display:grid;place-items:center}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:flex-end;justify-content:center;pointer-events:auto;touch-action:pan-y}.sheet .panel{pointer-events:auto;touch-action:pan-y}
 .sheet[hidden]{display:none}
 .panel{width:min(560px,100%);max-height:90%;overflow-y:auto;background:var(--sur);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom,0px) + 20px)}
 .panel h2{margin:0 0 6px;font-size:1.25rem}
@@ -554,10 +554,39 @@ function buildSettings(){
   seg('sFontSize',[['small',t('fontSmall')],['normal',t('fontNormal')],['large',t('fontLarge')]],S.fontSize,function(v){S.fontSize=v;ls('calcFontSize',v);applyTheme();buildSettings()});
   seg('sLang',[['ar','العربية'],['en','English']],S.lang,function(v){S.lang=v;ls('calcLang',v);applyLang()});
 }
-$('set').addEventListener('click',function(){buildSettings();$('sheet').hidden=false});
-$('settingsClose').addEventListener('click',function(){$('sheet').hidden=true});
-$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').hidden=true});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')$('sheet').hidden=true});
+function openSettings(){
+  try{
+    buildSettings();
+    $('sheet').hidden=false;
+    $('settingsClose').focus({preventScroll:true});
+  }catch(error){
+    console.error('CALC settings failed to open',error);
+    toast((S.lang==='ar'?'تعذر فتح الإعدادات: ':'Settings error: ')+(error&&error.message?error.message:String(error)),4500);
+  }
+}
+function closeSettings(){ $('sheet').hidden=true; }
+$('set').addEventListener('click',openSettings);
+$('settingsClose').addEventListener('click',closeSettings);
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSettings()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden){e.preventDefault();closeSettings()}});
+window.calcHandleBack=function(){
+  if(!$('sheet').hidden){closeSettings();return true}
+  if($('mic').classList.contains('on')){
+    $('mic').classList.remove('on');
+    $('voiceStatus').textContent='';
+    var plugins=window.Capacitor&&Capacitor.Plugins||{};
+    if(plugins.BilingualSpeechRecognition&&plugins.BilingualSpeechRecognition.stop)plugins.BilingualSpeechRecognition.stop().catch(function(){});
+    if(plugins.SpeechRecognition&&plugins.SpeechRecognition.stop)plugins.SpeechRecognition.stop().catch(function(){});
+    return true;
+  }
+  if(window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.cancel();return true}
+  if(document.body.dataset.mode!=='std'){
+    document.body.dataset.mode='std';
+    [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.m==='std')});
+    return true;
+  }
+  return false;
+};
 
 /* ---------- Converter: base = x*a + b ---------- */
 var CC=window.CalcConverter,C=CC.categories;
