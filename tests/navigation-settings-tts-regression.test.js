@@ -70,3 +70,12 @@ test('graphing UI accepts multiple function expressions and renders a legend',()
   assert.match(html,/id="graphLegend"/);
   assert.match(html,/CalcGraphEngine\.sampleMany/);
 });
+
+const tile=fs.readFileSync('native/android/CalculatorQuickTileService.java','utf8');
+test('Quick Settings tile launches through Android TileService API while keyguard is active',()=>{
+  assert.match(tile,/startActivityAndCollapse\(pending\)/);
+  assert.match(tile,/startActivityAndCollapse\(intent\)/);
+  assert.match(tile,/Build\.VERSION\.SDK_INT\s*>=\s*34/);
+  assert.doesNotMatch(tile,/getApplicationContext\(\)\.startActivity/);
+  assert.doesNotMatch(tile,/if\s*\(isLocked\(\)\)/);
+});
