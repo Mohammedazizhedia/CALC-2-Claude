@@ -260,3 +260,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Both workflow artifacts uploaded successfully.
 - [x] Record artifact SHA-256: `e0886c192b240c9781b667269bc2ed4bc1d9f346c3d6b65e165dd191df71ced5`.
 - [ ] Manually verify announcements and selected-state changes with TalkBack on Android phone and tablet.
+
+
+## Workflow 259 verification — 2026-12-11
+- [x] JavaScript regression suite passed.
+- [x] Android debug APK build passed.
+- [x] Both workflow artifacts uploaded.
+- [x] Keyboard focus and touch-target CSS assertions passed.
+- [ ] Verify keyboard navigation and TalkBack on physical Android phone/tablet.
+- Artifact `CALC-v0.1.259-debug`; 6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`.
