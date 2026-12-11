@@ -114,3 +114,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] User confirms whether ChatGPT appears as installer-source attribution or as a field within the install dialog; APK cannot rewrite Android's installer package attribution.
 - [ ] Ask user to identify the remaining microphone symptom (wrong transcript, delayed result, repeated transcript, or no recognition) before choosing a targeted recognition fix.
 - [ ] Physical test Arabic/English TTS for natural speech without duplicate playback.
+
+
+## 2026-12-11 17:28 — confirmed signature and intermittent recognition
+- [x] Confirm exact in-app signature casing with user: `BFB.Ai`.
+- [x] Keep product name `CALC` independent from the BFB.Ai signature.
+- [x] Record Android installer-source attribution limitation (`ChatGPT` beneath CALC is not APK-controlled).
+- [ ] Rebuild after the final signature-casing update and rerun regression tests.
+- [ ] Improve intermittent speech-to-text accuracy without regressing Arabic/English recognition.
+- [ ] Physical-device verification of Back navigation, all Settings controls, TTS naturalness/duplication, and speech recognition remains required.
