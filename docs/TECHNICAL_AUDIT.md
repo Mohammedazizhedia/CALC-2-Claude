@@ -139,3 +139,12 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - The added CSS provides visible keyboard focus for common interactive controls and 48px touch sizing for selected key controls.
 - Artifact `CALC-v0.1.259-debug` (6,071,132 bytes; SHA-256 `78411b999617695e4eda7a1e899c6d238ff7e0437064487c87888ac134d5bb2b`).
 - CI does not establish physical-device behavior; TalkBack, keyboard navigation, visual fit, and touch comfort remain unverified on hardware.
+
+
+## Localized calculator keypad accessibility — Workflow 261
+- Added `aria-label` values for calculator keypad actions, including the icon-only backspace control.
+- Labels are localized for Arabic and English and refreshed by the existing language-application routine.
+- Added regression coverage for key-name mapping, icon-only backspace, equals, and language refresh.
+- Workflow 261 completed successfully: JavaScript regression suite, Android debug build, and both artifact uploads passed.
+- Artifact `CALC-v0.1.261-debug`: 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
+- Actual TalkBack announcements and device usability remain NOT_TESTED.
