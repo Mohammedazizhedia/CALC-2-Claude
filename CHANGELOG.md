@@ -153,3 +153,8 @@
 - GitHub Actions workflow 254 passed JavaScript tests, Android debug build, and both artifact uploads.
 - Debug artifact: CALC-v0.1.254-debug (6,070,860 bytes; SHA-256 0e627abf5b688e508c5c4516566bf6d53c4b101e46cd9ba056f754bdeca4dc56).
 - Manual TalkBack and device testing remains outstanding.
+
+
+## Choice-control selected-state accessibility — 2026-12-11
+- Added `aria-pressed` state to settings segmented controls, accent choices, converter categories, and Smart Tools categories.
+- Added regression assertions for selected-state synchronization. JavaScript regression tests passed in workflow 256; Android debug build/artifact upload pending at changelog update time.
