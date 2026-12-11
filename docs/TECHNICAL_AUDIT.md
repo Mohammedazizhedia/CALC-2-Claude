@@ -119,3 +119,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Regression coverage verifies the language entries and the dynamic aria-label assignments.
 - Workflow 254 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads passed. Artifact CALC-v0.1.254-debug is 6,070,860 bytes (SHA-256 0e627abf5b688e508c5c4516566bf6d53c4b101e46cd9ba056f754bdeca4dc56).
 - This is source/CI verification only; actual TalkBack announcement quality and device accessibility remain unverified.
+
+
+## Choice-control selected-state accessibility — 2026-12-11
+- Added `aria-pressed=true/false` to each settings segmented option and accent swatch, with state reflecting the current application setting.
+- Converter category and Smart Tools category buttons now expose selected state and update it whenever the active category changes.
+- Regression test covers all five control families. Workflow 256 passed the JavaScript regression suite; Android build and artifact upload had not yet completed at this audit update.
+- Source-level tests do not prove TalkBack announcement quality or device behavior.
