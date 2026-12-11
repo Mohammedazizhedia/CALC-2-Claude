@@ -27,24 +27,25 @@
 - Leap-day and month-end-safe date calculations.
 - Automated tests for calculation, Smart Tools, converter, date boundaries, and voice parsing.
 
+## Visual design authority — binding user decision
+- **The sole approved CALC visual design is the design the assistant created in the very first conversation specifically about this CALC app.**
+- The user has explicitly confirmed that no later design proposal was approved. Later concepts, including 3D/depth styling and subsequent visual alternatives, are not approved and must not be treated as the product baseline.
+- Do not invent, approximate, or silently substitute a new visual identity. Recover the exact first-conversation design/artifact and compare it against the current UI before implementation.
+- Current recovery status: the first design's screenshot/source/specification has not yet been located in the accessible project records. Until recovered, visual redesign is **BLOCKED**, not complete. Preserve the current working UI and functionality rather than making another speculative redesign.
+- Once recovered, implement that design faithfully, then validate actual rendered screens on device; CI success alone is not visual acceptance.
+
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
 - Removed the competing root-level `icon-background.png`, `icon-foreground.png`, and `icon-only.png` variants to prevent ambiguity.
 - Android launcher resources are generated from `icon.svg` at build time: Sharp rasterizes it to `assets/icon.png`, then Capacitor Assets generates the Android mipmap/adaptive icon resources. Do not add alternate hand-maintained launcher icon files.
 - This source-level cleanup does not by itself prove the next APK has the correct icon; inspect the built APK resources before delivery.
 
-## Visual correction status
-- Rejected 3D/depth styling was removed from the UI.
-- Prior delivery did not meet the user's expectation for restoring the earlier overall app design. Do not mark the visual redesign complete or present a build as final until the original UI baseline is recovered and compared.
-- Typography/voice transcript adjustments are present; physical-device validation remains outstanding.
-
 ## Build, identity and security status
-- CI config now initializes the Android app display label as `CALC`, packages the APK as `CALC-v0.1.<run>-debug.apk`, and injects the matching version into the Settings Studio footer. These changes do not alter package identity.
+- CI config initializes the Android app display label as `CALC`, packages the APK as `CALC-v0.1.<run>-debug.apk`, and injects the matching version into the Settings Studio footer. These changes do not alter package identity.
 - Android application ID remains `com.mohammed.calculator`; do not change without explicit approval.
-- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Run 122 completed successfully and produced `CALC-v0.1.122-debug.apk` inside artifact `CALC-v0.1.122-debug`. The next run includes the new in-app version footer; verify its rendered display and metadata before marking complete.
+- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Run 124 was the latest delivered build; CI success is not evidence of visual acceptance or device verification.
 - Stable DEBUG signing identity is currently loaded from a repository-tracked Base64 keystore file. Treat this as debug-only and not as a production signing secret. Moving it to GitHub Actions Secrets and any key rotation require a controlled migration; do not rotate or remove it in a way that breaks updates.
 - Physical-device validation on Android phones/tablets remains open. HarmonyOS compatibility has not been demonstrated.
-- Run 118 previously succeeded with Android `assembleDebug`; its APK was not accepted by the user as a valid visual/icon correction.
 
 ## Repository retirement safety
 - `CALC-2-Claude` is the active canonical repository.
@@ -57,3 +58,4 @@
 3. Keep core calculator operations offline.
 4. Do not claim physical-device verification based only on CI builds.
 5. Do not add framework machinery or optional infrastructure unless a concrete CALC requirement justifies it.
+6. Never implement a later/unapproved visual proposal as a substitute for the first-conversation design.
