@@ -18,18 +18,21 @@
 - [x] Recent calculation history with restore and deletion.
 - [x] Converter engine separated from the app shell.
 
-## Phase 2 — Visual quality and product polish
+## Phase 2 — Restore the approved visual design (priority)
+- [x] Record the user's binding decision: only the design created in the first CALC-specific conversation is approved.
+- [ ] Recover the exact first-conversation design artifact (image, mockup, source, or design description). Do not infer it from later rejected proposals.
+- [ ] Compare the recovered approved design with the current app screen-by-screen and identify exactly what must be retained, changed, or removed.
+- [ ] Implement the recovered design faithfully without changing calculation, history, voice, converter, or Smart Tools behavior.
+- [ ] Validate Arabic/English typography, RTL/LTR, contrast, accessibility, and phone/tablet layouts against the approved design.
+- [ ] Obtain visual confirmation from the user before calling the redesign complete.
 - [x] Keep the assistant-created `icon.svg` as the sole authored app-icon source.
 - [x] Remove competing root-level icon PNG variants.
 - [x] Generate Android launcher/adaptive icons from the SVG during CI.
-- [x] Remove rejected 3D/depth UI treatment.
 - [x] Set Android display label to CALC in the CI project initialization.
 - [x] Give each CI APK a versioned, product-named artifact filename.
 - [x] Add the CI-generated version string to the Settings Studio footer.
-- [ ] Recover and compare the earlier accepted overall app design; current visual work is not approved.
-- [ ] Inspect the next APK's launcher resources and verify the generated icon matches `icon.svg`.
-- [x] Verify Run 122 completed and its APK filename is `CALC-v0.1.122-debug.apk`.
-- [ ] Verify the next APK's rendered app label and in-app version footer on a device.
+- [ ] Inspect the APK's launcher resources and verify the generated icon matches `icon.svg`.
+- [ ] Verify rendered app label and in-app version footer on a device.
 - [ ] Validate typography, contrast, accessibility and responsive layouts on phone/tablet.
 - [ ] Verify voice recognition and TTS on actual Android devices.
 
@@ -45,5 +48,8 @@
 ## Install/update reliability
 - [x] Add a stable DEBUG-only signing identity for future CI builds.
 - [x] Set monotonic Android versionCode/versionName on each CI build.
-- [ ] Verify the next APK's signature fingerprint and version metadata.
+- [ ] Verify APK signature fingerprint and version metadata.
 - [ ] Establish a safe one-time migration path from previous ephemeral debug signatures.
+
+## Current blocker
+The approved first-conversation design artifact is not present in the project records inspected so far. Visual redesign remains blocked until that exact design is recovered. Do not replace it with any later concept.
