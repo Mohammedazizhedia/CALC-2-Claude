@@ -199,3 +199,10 @@
 - No safe, measurable reason was found to minify CSS/JS, rewrite the cascade, or remove selectors in this pass. The stylesheet contains many `!important` declarations; changing them without rendered visual regression evidence would be risky.
 - npm audit in workflow 241 remains 4 moderate / 0 high / 0 critical findings in the build-only `@capacitor/assets` dependency chain; npm reported no automatic fix. This remains a tracked dependency-maintenance item, not a runtime app vulnerability finding.
 - Next validation: inspect actual WebView loading/rendering and test on phone/tablet; CI does not establish visual or interaction parity.
+
+
+## Accessibility regression fix — CI verified (2026-12-11)
+- Added bilingual accessible names to converter value/unit controls (`vA`, `uA`, `vB`, `uB`) through `aria-label` updates whenever the UI language changes.
+- Added regression coverage for converter accessible names, associated graph labels, keyboard focus styles, reduced-motion support, and safe-area styling.
+- Workflow 244 passed all JavaScript tests, Android debug build, and both artifact uploads. Artifact: `CALC-v0.1.244-debug` (6,069,928 bytes; SHA-256 `025597527f0a7484af861d6ccd9fb92a758a8b997e1719f717138787aff68ebe`).
+- Physical screen-reader testing and device verification remain NOT_TESTED.
