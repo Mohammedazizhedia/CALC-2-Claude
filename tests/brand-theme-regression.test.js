@@ -17,9 +17,9 @@ test('black and white are accent palettes, not appearance modes',()=>{
   assert.match(html,/white:\{l:\['#FFFFFF','#080808'/);
   assert.match(html,/black:'أسود\|Black',white:'أبيض\|White'/);
   assert.match(html,/seg\('sMode',\[\['system',t\('system'\)\],\['light',t\('light'\)\],\['dark',t\('dark'\)\]\]/);
-  assert.match(html,/var black=S\.accent==='black',white=S\.accent==='white'/);
+  assert.match(html,/black=S\.accent==='black',white=S\.accent==='white'/);
   assert.match(html,/body\[data-t="black"\],body\[data-t="white"\]\{background:var\(--bg\)!important;color:var\(--tx\)!important\}/);
-  assert.match(html,/body\[data-t="white"\] \.k\{background:var\(--key\)!important\}/);
+  assert.match(html,/body\[data-t="black"\] \.k,body\[data-t="white"\] \.k\{background:var\(--key\)!important\}/);
 });
 
 test('normal, matte and glossy are an independent finish setting',()=>{
