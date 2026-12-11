@@ -78,3 +78,13 @@
 - Added light key-tap feedback, confirmation feedback after successful calculations, and a distinct rejection feedback for calculation errors; browser vibration is a fallback only when the native plugin is unavailable or fails.
 - Added a persistent Arabic/English Haptic Feedback toggle in Settings Studio; enabled by default and independently switchable.
 - Status: implementation committed; Android build and physical-device haptic response still require validation. Actual strength/pattern depends on device hardware and system settings.
+
+
+## Corrective requirements — user clarification (2026-12-11 17:00 UTC)
+- Product name is exactly `CALC` (C-A-L-C); do not use `Calculator`, `Calculator Plus`, or the Arabic generic app name as the product identity. The Android build now initializes the application label as `CALC`.
+- The in-product brand signature is exactly `BFB.AI`. Do not substitute `Benefit.ai`, expand the wording, or use another signature.
+- Black and White are accent-palette selections, not entries in the Light/Dark appearance-mode selector. They force genuinely black/white surfaces and corresponding high-contrast text. The Standard/Matte/Glossy finish selector remains independent.
+- Pure Black: black background and surfaces with readable white text and visible borders/keys. Pure White: white background and surfaces with dark readable text and visible borders/keys.
+- Voice recognition (Arabic and English), spoken-result playback (Arabic and English), and haptic response are reported by the user as not working. Treat all as unresolved defects until instrumented and tested on the physical device. Source presence and CI success are not proof of working behavior.
+- Android's "Installed from ChatGPT" attribution, if that is the label the user is seeing, is supplied by the Android installer/host app and cannot be changed by the APK. The app's own name remains CALC and its in-app signature is BFB.AI.
+- Corrective code batch: CALC app title/label, independent monochrome accent palettes, improved black/white contrast overrides, TTS initialization wait and language-availability checks, and truthful native haptic-result reporting. Regression/CI validation pending.
