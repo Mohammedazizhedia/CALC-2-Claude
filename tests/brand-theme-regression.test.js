@@ -4,8 +4,6 @@ const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8');
 const app=fs.readFileSync('app.js','utf8');
 const source=html+'\n'+app;
-const app=fs.readFileSync('app.js','utf8');
-const source=source+'\\n'+app;
 const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
 
 test('product identity is CALC only and BFB.Ai remains the in-app signature',()=>{
