@@ -54,13 +54,13 @@ jobs:
           manifest = Path('android/app/src/main/AndroidManifest.xml')
           source = manifest.read_text()
           source, count = re.subn(
-              r'(<application\\b[^>]*\\bandroid:label=")[^"]*(")',
-              r'\\1CALC\\2',
+              r'(<application\b[^>]*\bandroid:label=")[^"]*(")',
+              r'\1CALC\2',
               source,
               count=1
           )
           if count == 0:
-              source, count = re.subn(r'<application\\b', '<application android:label="CALC"', source, count=1)
+              source, count = re.subn(r'<application\b', '<application android:label="CALC"', source, count=1)
           if count != 1:
               raise SystemExit('Could not enforce CALC Android application label')
           manifest.write_text(source)
