@@ -101,3 +101,10 @@
 - Reduced keypad button visual size, typography, and corner radius for a cleaner, less bulky appearance while retaining a usable grid.
 - Added a landscape tablet split composition with the large display separated from the keypad; portrait tablet layout is also tuned for a larger display and denser controls.
 - Presentation-layer change only; calculation behavior and feature logic are preserved. Automated verification and physical tablet review pending.
+
+
+## 2026-12-11 — repository hygiene and workflow consolidation
+- Removed the obsolete root-level `build-apk.yml`, leaving the tested GitHub Actions workflow under `.github/workflows/build-apk.yml` as the single Android build definition.
+- Expanded `.gitignore` to exclude local environment/signing material, generated Android packages and build output, local Gradle properties, and IDE state.
+- Reviewed the active branch tree and retained the application engines, native Android integration, tests, dependencies, approved icon source, and project continuity records.
+- No application feature or calculation behavior was intentionally changed. A fresh regression run and Android debug build are required for this cleanup commit.
