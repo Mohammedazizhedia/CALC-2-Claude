@@ -64,3 +64,9 @@ test('graphing mode is reachable and uses the safe graph engine',()=>{
   assert.match(html,/CalcGraphEngine\.sample/);
   assert.match(html,/graph-engine\.js/);
 });
+
+test('graphing UI accepts multiple function expressions and renders a legend',()=>{
+  assert.match(html,/textarea id="graphExpr"/);
+  assert.match(html,/id="graphLegend"/);
+  assert.match(html,/CalcGraphEngine\.sampleMany/);
+});
