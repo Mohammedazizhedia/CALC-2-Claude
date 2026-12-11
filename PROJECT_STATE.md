@@ -10,7 +10,7 @@
 ## Baseline capabilities observed
 - Standard and scientific calculator modes.
 - Expression parser implemented in JavaScript without `eval`.
-- Arabic/English voice-command path and text-to-speech-independent browser speech recognition.
+- Arabic/English voice-command recognition and optional spoken-result output through the device text-to-speech engine.
 - Unit converter: length, weight, temperature, speed, area, volume, time, and data.
 - Theme, accent color, font, and language preferences persisted in localStorage.
 - Capacitor Android build workflow and speech-recognition plugin installation.
@@ -20,6 +20,7 @@
 - Percentage handling is incomplete: the current parser's relative-percent branch does not match the way the percent token is consumed.
 - The strict expression engine now has regression tests for precedence, right-associative powers, unary minus, relative percentages, malformed decimals/parentheses, implicit multiplication, division by zero, and scientific functions.
 - Added persistent calculation history (up to 100 successful results), individual deletion, clear-all, and restore-to-calculator behavior. History uses a dedicated localStorage key and is separate from calculator preferences.
+- Added a speak-result action with Arabic/English locale selection and graceful fallback when device TTS is unavailable.
 - A separate offline Smart Tools engine now exists in `smart-tools.js`, with Node regression tests in `tests/smart-tools.test.js`.
 - GitHub Actions run 37 completed successfully: JavaScript regression tests passed, Android `assembleDebug` succeeded, and the `calculator-apk` artifact was uploaded. This build predates the History workspace; the latest History changes require their own CI run.
 - The workflow no longer unpacks archives or pushes commits during a build, and its GitHub token permission is read-only.
