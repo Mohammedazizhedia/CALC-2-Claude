@@ -138,6 +138,21 @@ body[data-motion="off"] *,body[data-motion="off"] *::before,body[data-motion="of
 
 /* CALC premium night-sky design system — presentation layer only */
 body[data-t="light"]{color-scheme:light}
+body[data-t="black"]{color-scheme:dark} body[data-t="white"]{color-scheme:light}
+body[data-t="light"]{background:linear-gradient(180deg,#FFFFFF,#F7F8FA);color:#111}
+body[data-t="white"]{background:#FFFFFF;color:#080808}
+body[data-t="black"]{background:#000000;color:#FFFFFF}
+body[data-t="black"]::before{opacity:.08} body[data-t="white"]::before{display:none}
+.app-version{display:flex;flex-direction:column;align-items:center;gap:5px}
+.bfb-signature{font-size:.88rem;letter-spacing:.18em;color:var(--gold,#FFC247);font-weight:900}
+body[data-finish="matte"] .k,body[data-finish="matte"] .screen,body[data-finish="matte"] .ib,body[data-finish="matte"] .mic,body[data-finish="matte"] .speak{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-image:none!important}
+body[data-finish="matte"] .k{background:var(--key);border-color:var(--line)}
+body[data-finish="matte"] .k.op,body[data-finish="matte"] .k.fn{background:var(--opbg)}
+body[data-finish="matte"] .k.eq,body[data-finish="matte"] .tabs button.on{background:var(--ac)}
+body[data-finish="normal"] .k,body[data-finish="normal"] .screen{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 9px rgba(0,0,0,.12)}
+body[data-finish="gloss"] .k,body[data-finish="gloss"] .screen,body[data-finish="gloss"] .ib,body[data-finish="gloss"] .mic,body[data-finish="gloss"] .speak{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.25)}
+body[data-finish="gloss"] .k,body[data-finish="gloss"] .screen{background-image:linear-gradient(145deg,rgba(255,255,255,.17),transparent 48%,rgba(0,0,0,.08))}
+
 body[data-t="dark"]{color-scheme:dark}
 :root{color-scheme:dark;--gold:#FFC247;--gold-soft:#FFE5A0;--glass:rgba(9,31,55,.82);--glow:rgba(44,190,229,.22)}
 body{background:radial-gradient(ellipse at 50% 0%,#124568 0%,#09243D 38%,#041326 78%,#020B17 100%);color:var(--tx)}
@@ -188,11 +203,11 @@ header::before{grid-area:brand;content:attr(data-brand);font-size:clamp(1.12rem,
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="settings-head"><div><h2 id="settingsTitle" data-i="settings"></h2><p data-i="settingsIntro"></p></div><button class="settings-close" id="settingsClose" type="button" aria-label="Close">×</button></div>
-  <section class="settings-section"><div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div><div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div><div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div></section>
+  <section class="settings-section"><div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div><div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div><div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div><div class="row"><b data-i="finish"></b><div class="seg" id="sFinish"></div></div></section>
   
   <section class="settings-section"><div class="settings-section-title"><span>◈</span><b data-i="layoutGroup"></b></div><div class="row"><b data-i="shape"></b><div class="seg" id="sShape"></div></div><div class="row"><b data-i="density"></b><div class="seg" id="sDensity"></div></div><div class="row"><b data-i="motion"></b><div class="seg" id="sMotion"></div></div></section>
   <section class="settings-section"><div class="settings-section-title"><span>Aa</span><b data-i="personalGroup"></b></div><div class="row"><b data-i="font"></b><div class="seg" id="sFont"></div></div><div class="row"><b data-i="fontSize"></b><div class="seg" id="sFontSize"></div></div><div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div></section>
-  <div class="app-version">CALC · v<span id="appVersion">__CALC_VERSION__</span></div>
+  <div class="app-version"><strong class="bfb-signature">BFB.AI</strong><span>CALC · v<span id="appVersion">__CALC_VERSION__</span></span></div>
 </div></div>
 <main class="app">
   <header>
@@ -252,10 +267,10 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
- en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
+ ar:{title:'الحاسبة',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',black:'أسود حقيقي',white:'أبيض ناصع',finish:'تشطيب الألوان',finishNormal:'عادي',finishMatte:'مطفي',finishGloss:'لامع',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
+ en:{title:'Calculator',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',black:'Pure Black',white:'Pure White',finish:'Color finish',finishNormal:'Standard',finishMatte:'Matte',finishGloss:'Glossy',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
 };
-var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0,shape:'balanced',density:'comfortable',motion:true,fontSize:'normal'};
+var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',accent:'default',font:0,shape:'balanced',density:'comfortable',motion:true,fontSize:'normal',finish:ls('calcFinish')||'normal'};
 var historyItems=[];
 try{historyItems=JSON.parse(ls('calcHistoryV1')||'[]');if(!Array.isArray(historyItems))historyItems=[]}catch(e){historyItems=[]}
 function saveHistory(){ls('calcHistoryV1',JSON.stringify(historyItems))}
@@ -419,13 +434,13 @@ var PAL={
 var AN={default:'أزرق|Blue',teal:'أخضر مزرق|Teal',indigo:'نيلي|Indigo',amber:'كهرماني|Amber',rose:'وردي|Rose'};
 var NEU={
  l:{bg:'#F8F7F3',sur:'#FDFDFB',sv:'#EFEDE6',tx:'#1B1C1A',mut:'#44463F',line:'#D7D5CB',clbg:'#FCEBEB',cltx:'#A32D2D'},
- d:{bg:'#06172B',sur:'#0B2440',sv:'#102D4D',tx:'#F3F6FC',mut:'#B7C7D9',line:'#285071',clbg:'#4B2029',cltx:'#FFD5D8'}
+ d:{bg:'#06172B',sur:'#0B2440',sv:'#102D4D',tx:'#F3F6FC',mut:'#B7C7D9',line:'#285071',clbg:'#4B2029',cltx:'#FFD5D8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
 };
 var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
 var FONTS=[['"Cairo",'+FS,'Cairo'],['"Tajawal",'+FS,'Tajawal'],['"Amiri",serif','Amiri'],[FS,'النظام|System'],['"IBM Plex Sans Arabic",'+FS,'IBM Plex']].map(function(f){return f.length===2?[f[0],f[0],f[1]]:f});
 function applyTheme(){
-  var dk=S.theme==='system'?mq.matches:S.theme==='dark',k=dk?'d':'l',n=NEU[k],a=PAL[S.accent][k],st=document.body.style;
-  document.body.dataset.t=dk?'dark':'light';document.body.dataset.shape=S.shape;document.body.dataset.density=S.density;document.body.dataset.motion=S.motion?'on':'off';document.documentElement.style.setProperty('--ui-scale',S.fontSize==='small'?.92:S.fontSize==='large'?1.1:1);
+  var dk=S.theme==='system'?mq.matches:(S.theme==='dark'||S.theme==='black'),k=S.theme==='black'?'b':S.theme==='white'?'w':(dk?'d':'l'),n=NEU[k],a=PAL[S.accent][dk?'d':'l'],st=document.body.style;
+  document.body.dataset.t=S.theme==='black'?'black':S.theme==='white'?'white':(dk?'dark':'light');document.body.dataset.finish=S.finish;document.body.dataset.shape=S.shape;document.body.dataset.density=S.density;document.body.dataset.motion=S.motion?'on':'off';document.documentElement.style.setProperty('--ui-scale',S.fontSize==='small'?.92:S.fontSize==='large'?1.1:1);
   var v={'--bg':n.bg,'--sur':n.sur,'--key':n.sv,'--fnbg':n.sv,'--line':n.line,'--tx':n.tx,'--mut':n.mut,'--clbg':n.clbg,'--cltx':n.cltx,'--ac':a[0],'--eqtx':a[1],'--opbg':a[2],'--ac2':a[3]};
   for(var p in v)st.setProperty(p,v[p]);
   st.fontFamily=FONTS[S.font][0];
@@ -434,8 +449,8 @@ function applyTheme(){
 if(mq.addEventListener)mq.addEventListener('change',function(){if(S.theme==='system')applyTheme()});
 function seg(id,items,cur,fn){var h=$(id);h.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[1];b.className=it[0]===cur?'on':'';b.onclick=function(){fn(it[0])};h.appendChild(b)})}
 function buildSettings(){
-  seg('sMode',[['system',t('system')],['light',t('light')],['dark',t('dark')]],S.theme,function(v){S.theme=v;ls('calcTheme',v);applyTheme();buildSettings()});
-  var d=$('sAcc');d.innerHTML='';
+  seg('sMode',[['system',t('system')],['light',t('light')],['dark',t('dark')],['black',t('black')],['white',t('white')]],S.theme,function(v){S.theme=v;ls('calcTheme',v);applyTheme();buildSettings()});
+  seg('sFinish',[['normal',t('finishNormal')],['matte',t('finishMatte')],['gloss',t('finishGloss')]],S.finish,function(v){S.finish=v;ls('calcFinish',v);applyTheme();buildSettings()});\n  var d=$('sAcc');d.innerHTML='';
   Object.keys(PAL).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='dot'+(k===S.accent?' on':'');b.style.background=PAL[k].l[0];b.setAttribute('aria-label',nm(AN[k]));b.onclick=function(){S.accent=k;ls('calcAccent',k);applyTheme();buildSettings()};d.appendChild(b)});
   seg('sShape',[['soft',t('shapeSoft')],['balanced',t('shapeBalanced')],['round',t('shapeRound')]],S.shape,function(v){S.shape=v;ls('calcShape',v);applyTheme();buildSettings()});
   seg('sDensity',[['comfortable',t('densityComfort')],['compact',t('densityCompact')]],S.density,function(v){S.density=v;ls('calcDensity',v);applyTheme();buildSettings()});
