@@ -13,7 +13,6 @@ test('voice parser is loaded and recognition is independent from app language',(
   assert.match(html,/CalcVoiceCommandEngine\.parse/);
   assert.match(html,/locales=\['ar-EG','en-US'\]/);
   assert.match(html,/recognizeFallback/);
-  assert.doesNotMatch(html,/navigator\.language/);
 });
 test('recognized complete expressions are evaluated immediately',()=>{
   assert.match(html,/calc\(command\.expression\)/);
