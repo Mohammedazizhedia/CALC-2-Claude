@@ -96,14 +96,14 @@ jobs:
           target.write_bytes(keystore)
           print('Protected stable debug signing material configured')
           PY
-          # Bind Gradle's DEBUG signing config to the same stable key and protected credentials.
+          # Bind Gradle's DEBUG signing config to the protected stable key.
           python3 - <<'PY'
           import re
           from pathlib import Path
           p = Path('android/app/build.gradle')
           s = p.read_text()
           if 'signingConfigs {' not in s:
-              s = s.replace('android {', '''android {
+              s, count = re.subn(r'(?m)^(\\s*android\\s*\\{)', r'''\\1
               signingConfigs {
                   debug {
                       storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
@@ -111,13 +111,35 @@ jobs:
                       keyAlias System.getenv("ANDROID_KEY_ALIAS")
                       keyPassword System.getenv("ANDROID_KEY_PASSWORD")
                   }
-              }''', 1)
-          if re.search(r'buildTypes\\s*\\{\\s*debug\\s*\\{', s) is None:
+              }''', s, count=1)
+              if count != 1:
+                  raise SystemExit('Could not create Gradle signingConfigs block')
+          else:
+              # Replace/add the debug signing config without touching release signing.
+              if re.search(r'(?s)signingConfigs\\s*\\{[^}]*debug\\s*\\{', s) is None:
+                  s, count = re.subn(r'(?m)^(\\s*signingConfigs\\s*\\{)', r'''\\1
+                  debug {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }''', s, count=1)
+                  if count != 1:
+                      raise SystemExit('Could not add debug signing config')
+          # Capacitor templates may omit buildTypes entirely; create it if needed.
+          if re.search(r'(?m)^\\s*buildTypes\\s*\\{', s) is None:
+              s, count = re.subn(r'(?m)^(\\s*android\\s*\\{)', r'''\\1
+              buildTypes {
+                  debug { signingConfig signingConfigs.debug }
+              }''', s, count=1)
+              if count != 1:
+                  raise SystemExit('Could not create Gradle buildTypes block')
+          elif re.search(r'(?s)buildTypes\\s*\\{.*?debug\\s*\\{', s) is None:
               s, count = re.subn(r'(?m)^(\\s*buildTypes\\s*\\{)', r'\\1\\n        debug { signingConfig signingConfigs.debug }', s, count=1)
               if count != 1:
-                  raise SystemExit('Could not bind Gradle debug signing configuration')
+                  raise SystemExit('Could not add debug build type signing config')
           p.write_text(s)
-          print('Gradle debug signing configuration uses the stable key')
+          print('Gradle debug build type explicitly uses the protected stable key')
           PY
           # Give every CI APK a higher versionCode so Android installs it as an update.
           python3 - <<'PY'
