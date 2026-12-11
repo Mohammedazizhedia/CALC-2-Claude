@@ -41,9 +41,13 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           mkdir -p www/fonts && cp index.html expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js www/
-          curl -L -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
-          curl -L -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
-          curl -L -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
+          for font in www/fonts/cairo.ttf www/fonts/tajawal.ttf www/fonts/amiri.ttf IBMPlexSansArabic-Bold.ttf; do
+            if [ ! -s "$font" ]; then echo "::error::Required font asset is missing or empty: $font"; exit 1; fi
+          done
+          file www/fonts/cairo.ttf www/fonts/tajawal.ttf www/fonts/amiri.ttf IBMPlexSansArabic-Bold.ttf
           cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
           npm ci --legacy-peer-deps --no-audit --no-fund
           mkdir -p assets
