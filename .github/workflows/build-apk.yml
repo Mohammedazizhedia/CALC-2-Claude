@@ -45,7 +45,7 @@ jobs:
           node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
           npm audit --json > npm-audit.json || true
           node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
-          npx cap init CALC com.mohammed.calculator --web-dir=www
+          npx cap init الحاسبة com.mohammed.calculator --web-dir=www
           npx cap add android
           # Stable DEBUG signing key: debug-only, never use for a production release.
           mkdir -p "$HOME/.android"
@@ -68,13 +68,13 @@ jobs:
           if '__CALC_VERSION__' not in page:
               raise SystemExit('Version display placeholder is missing from www/index.html')
           web.write_text(page.replace('__CALC_VERSION__', version))
-          print(f'Android versionCode={run}, versionName={version}; app label=CALC')
+          print(f'Android versionCode={run}, versionName={version}; app label=الحاسبة')
           PY
           mkdir -p android/app/src/main/java/com/mohammed/calculator android/app/src/main/res/drawable
           cp native/android/*.java android/app/src/main/java/com/mohammed/calculator/
           cp native/android/ic_qs_calc.xml android/app/src/main/res/drawable/
           sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:showWhenLocked="true" android:turnScreenOn="true"#' android/app/src/main/AndroidManifest.xml
-          sed -i 's#</application>#<service android:name=".CalculatorQuickTileService" android:label="CALC" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#<service android:name=".CalculatorQuickTileService" android:label="الحاسبة" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android
           npx cap sync
