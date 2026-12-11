@@ -4,6 +4,25 @@ android/
 assets/
 .gradle/
 build/
+local.properties
 npm-audit.json
 .DS_Store
 Thumbs.db
+
+# Local environment and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.keystore.*
+*signing*.b64
+
+# Generated Android packages and local build output
+*.apk
+*.aab
+*.class
+*.log
+
+# Local IDE state
+.idea/
