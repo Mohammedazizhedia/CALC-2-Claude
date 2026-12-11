@@ -85,7 +85,7 @@ test('tablet layout prioritizes a large display and compact keypad',()=>{
   assert.match(html,/Tablet-first professional layout/);
   assert.match(html,/@media \(min-width: 700px\)/);
   assert.match(html,/max-width: 1440px/);
-  assert.match(html,/grid-template-columns: minmax\\(420px, 1\\.18fr\\) minmax\\(0, \.82fr\\)/);
+  assert.match(html,/grid-template-columns: minmax\(420px, 1\.18fr\) minmax\(0, \.82fr\)/);
   assert.match(html,/\.screen \{[\s\S]*?min-height: clamp\(190px, 26vh, 285px\)/);
   assert.match(html,/\.k \{[\s\S]*?font-size: clamp\(1rem, 1\.45vw, 1\.42rem\)/);
 });
