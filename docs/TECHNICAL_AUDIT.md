@@ -58,3 +58,7 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - The active build workflow requires the four protected signing secrets and does not need a signing keystore committed to the source tree. No keystore or APK is present in the inspected branch tree.
 - Run 206 npm audit output: 4 moderate findings, 0 high, 0 critical. The affected chain is the build-only `@capacitor/assets` dev dependency and transitive `node-html-parser`, `css-select`, and `css-what`; npm reported no automatic fix available. These are development/build-time dependencies, not the app's runtime calculation engines. The workflow now fails on high/critical findings or an invalid audit report, while moderate findings remain visible warnings for this debug-only build. Reassess before release or when upstream fixes become available.
 - This was a source/repository hygiene review, not a runtime, visual, accessibility, or physical-device audit.
+
+
+## CI asset validation — 2026-12-11
+- Hardened the three Google Fonts downloads in the active workflow with HTTP failure handling, bounded retries, connection/total timeouts, non-empty file checks, and file-type inspection. This prevents silent HTML error pages or empty downloads from being passed into Android packaging.
