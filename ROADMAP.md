@@ -155,3 +155,11 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Add multi-function overlays, derivative/tangent analysis, roots and intersections, and a coordinate inspection tool.
 - [ ] Run full JavaScript regression suite and Android debug build.
 - [ ] Verify graph readability, responsive behavior, and both skins on phone/tablet in light and dark appearance.
+
+
+## Graphing calculator expansion — 2026-12-11
+- [x] Plot up to five functions simultaneously with distinct colors and a legend.
+- [x] Auto-scale Y using all plotted functions together.
+- [ ] Add numerical root finding, curve intersections, and derivative/tangent analysis with accuracy/conditioning limits.
+- [ ] Add tap-to-inspect coordinates and graph zoom/pan controls.
+- [ ] Validate graph rendering on phone and tablet in light/dark modes and both device skins.
