@@ -1,7 +1,19 @@
 name: Build APK
 on:
   push:
+    paths:
+      - '*.html'
+      - '*.js'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/build-apk.yml'
+      - '*.png'
+      - '*.ttf'
   workflow_dispatch:
+concurrency:
+  group: calc-android-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
