@@ -189,4 +189,4 @@
 - Kept the CSS rule order, responsive media queries, design tokens, font-face declarations, and relative font URLs unchanged.
 - Updated Android workflow triggers for `*.css` and packages `styles.css` into `www/` beside `index.html` and `app.js`.
 - Updated six HTML/application regression suites to include the extracted CSS source and strengthened the syntax/asset test to verify the stylesheet link and key CSS declarations.
-- Awaiting GitHub Actions verification for the CSS extraction; no APK build success is claimed yet.
+- GitHub Actions workflow 241 completed successfully on commit `f86d11d5ad737825f08eedee060be3d8bccd15ab`: JavaScript regression suite, Android debug build, and both artifact uploads passed. Artifact `CALC-v0.1.241-debug` is available (6,069,790 bytes; SHA-256 digest recorded by GitHub as `8998b13d9b1d68523a29dd72f320c35efd43fdff0e8f4c34c543b88701f0b77b`). The run's source commit is an ancestor of the current feature branch; subsequent commits only update continuity documentation. Device/WebView visual parity remains NOT_TESTED.
