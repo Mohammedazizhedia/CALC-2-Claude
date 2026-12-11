@@ -46,7 +46,7 @@
 ## Build, identity and security status
 - CI config initializes the Android app display label as `CALC`, packages the APK as `CALC-v0.1.<run>-debug.apk`, and injects the matching version into the Settings Studio footer. These changes do not alter package identity.
 - Android application ID remains `com.mohammed.calculator`; do not change without explicit approval.
-- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Run 124 was the latest delivered build; CI success is not evidence of visual acceptance or device verification.
+- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Run 160 is the latest CI-built debug APK (artifact `CALC-v0.1.160-debug`); Run 140 was previously delivered. CI success is not evidence of visual acceptance or device verification.
 - Stable DEBUG signing identity is currently loaded from a repository-tracked Base64 keystore file. Treat this as debug-only and not as a production signing secret. Moving it to GitHub Actions Secrets and any key rotation require a controlled migration; do not rotate or remove it in a way that breaks updates.
 - Physical-device validation on Android phones/tablets remains open. HarmonyOS compatibility has not been demonstrated.
 
@@ -65,7 +65,7 @@
 
 
 ## User feedback and corrective batch (2026-12-11 16:34 UTC)
-- User reported the Android display name had been changed; build initialization now restores the Arabic app name `الحاسبة` while retaining the stable application ID `com.mohammed.calculator`.
+- The Android product label is exactly `CALC`; the stable application ID remains `com.mohammed.calculator`.
 - Added a visible `BFB.AI` signature in the in-app version footer. This is a text mark, not a supplied logo asset.
 - Added true black and pure-white theme modes and a global finish selector (standard, matte, glossy) applied to the selected accent palette.
 - Added a native Android TextToSpeech Capacitor plugin and routed result speech through it first, retaining browser speech as fallback.
@@ -88,3 +88,13 @@
 - Voice recognition (Arabic and English), spoken-result playback (Arabic and English), and haptic response are reported by the user as not working. Treat all as unresolved defects until instrumented and tested on the physical device. Source presence and CI success are not proof of working behavior.
 - Android's "Installed from ChatGPT" attribution, if that is the label the user is seeing, is supplied by the Android installer/host app and cannot be changed by the APK. The app's own name remains CALC and its in-app signature is BFB.AI.
 - Corrective code batch: CALC app title/label, independent monochrome accent palettes, improved black/white contrast overrides, TTS initialization wait and language-availability checks, and truthful native haptic-result reporting. Regression/CI validation pending.
+
+
+## Verified corrective build — Run 160 (2026-12-11 17:08 UTC)
+- Branch: `feature/smart-tools-foundation`; commit: `e737bbc6e39d42ee6e05facf7c33b1f0851c52c3`.
+- GitHub Actions: SUCCESS — [Run 160](https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48832664278).
+- JavaScript regression suite: 53 passed, 0 failed.
+- Android debug build and artifact upload: SUCCESS.
+- Artifact: `CALC-v0.1.160-debug`; extracted APK size 6,702,103 bytes; SHA-256 `984afedc49cd09fb55d18cec0af870e37b24a5d91fdbc8649d13b04147da590d`.
+- Workflow verified the generated Android manifest application label as CALC; the APK resource table contains the CALC string.
+- Not verified: full binary manifest decoding, installation/update on the user's device, black/white visual rendering, voice recognition, speech playback, or physical haptic response.
