@@ -95,3 +95,18 @@ test('tablet layout prioritizes a large display and compact keypad',()=>{
   assert.match(source,/\.screen \{[\s\S]*?min-height: clamp\(190px, 26vh, 285px\)/);
   assert.match(source,/\.k \{[\s\S]*?font-size: clamp\(1rem, 1\.45vw, 1\.42rem\)/);
 });
+
+
+test('mode dropdown supports keyboard menu navigation and restores focus on dismissal',()=>{
+  assert.match(source,/aria-controls="modeMenuList"/);
+  assert.match(source,/role="menu" aria-label="Calculator modes"/);
+  assert.match(app,/function closeModeMenu\(restoreFocus\)/);
+  assert.match(app,/function openModeMenu\(focusLast\)/);
+  assert.match(app,/e\.key==='ArrowDown'/);
+  assert.match(app,/e\.key==='ArrowUp'/);
+  assert.match(app,/e\.key==='Home'/);
+  assert.match(app,/e\.key==='End'/);
+  assert.match(app,/e\.key==='Escape'/);
+  assert.match(app,/e\.key==='Tab'/);
+  assert.match(app,/closeModeMenu\(true\)/);
+});
