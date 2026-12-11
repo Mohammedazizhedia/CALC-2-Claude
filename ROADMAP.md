@@ -278,3 +278,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Verify JavaScript regression suite, Android debug build, and artifact uploads in workflow 261.
 - [ ] Verify announcements and keypad navigation with TalkBack on Android phone and tablet.
 - Artifact `CALC-v0.1.261-debug`; 6,071,467 bytes; SHA-256 `9dd1b38fa897a3923360686bcd51db4910cff95752032e216226fa0cb862c34b`.
+
+
+## Angle-mode accessibility — 2026-12-11
+- [x] Localize accessible names for scientific keypad and graph DEG/RAD controls.
+- [x] Expose degree/radian selection with `aria-pressed` and keep both controls synchronized.
+- [x] Refresh accessible state and labels after language/mode changes.
+- [x] Add regression coverage and verify workflow 263 JavaScript tests, Android debug build, and artifact uploads.
+- [ ] Verify announcements and mode changes using TalkBack on Android phone and tablet.
+- Artifact `CALC-v0.1.263-debug`; 6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`.
