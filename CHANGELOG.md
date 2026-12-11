@@ -87,3 +87,10 @@
 - Graph evaluation reuses the strict offline expression parser; arbitrary code execution and eval are not used.
 - Initial scope is one function at a time. Advanced analysis tools and multi-function plots remain on the roadmap.
 - Automated regression and Android debug build verification pending; physical-device rendering remains NOT_TESTED.
+
+
+## 2026-12-11 — multi-function graphing
+- Graphing mode accepts up to five functions on separate lines or separated by semicolons.
+- Multiple curves are plotted together with a distinct color per curve and a matching legend.
+- Automatic Y-axis range now considers all plotted curves together.
+- Regression and Android build verification pending; physical-device visual validation remains NOT_TESTED.
