@@ -7,3 +7,4 @@
 - Added a separate offline Smart Tools calculation engine for percentages, discount, tax, profit/margin, installment estimates, and date arithmetic.
 - Added automated regression tests and a CI test step before Android packaging.
 - Integrated a new Smart Tools workspace into the app without replacing the standard, scientific, or converter modes.
+- Replaced the permissive calculator expression parser with a strict parser that validates parentheses, malformed expressions, percentage semantics, and operator precedence.
