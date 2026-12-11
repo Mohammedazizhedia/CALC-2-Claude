@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '*.html'
+      - '*.css'
       - '*.js'
       - 'tests/**'
       - 'native/android/**'
@@ -40,7 +41,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p www/fonts && cp index.html app.js expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js www/
+          mkdir -p www/fonts && cp index.html styles.css app.js expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js www/
           curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
           curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
           curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
