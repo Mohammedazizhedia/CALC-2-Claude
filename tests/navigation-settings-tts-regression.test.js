@@ -51,3 +51,16 @@ test('ambiguous voice alternatives are not executed as if they were certain',()=
   assert.match(html,/valid\.length>1/);
   assert.match(html,/voiceAmbiguous/);
 });
+
+test('iPhone and Samsung skins are independent persisted interface choices',()=>{
+  assert.match(html,/id="sSkin"/);
+  assert.match(html,/calcSkin/);
+  assert.match(html,/data-skin="iphone"/);
+  assert.match(html,/data-skin="samsung"/);
+});
+test('graphing mode is reachable and uses the safe graph engine',()=>{
+  assert.match(html,/data-mode-choice="graph"/);
+  assert.match(html,/id="graphCanvas"/);
+  assert.match(html,/CalcGraphEngine\.sample/);
+  assert.match(html,/graph-engine\.js/);
+});
