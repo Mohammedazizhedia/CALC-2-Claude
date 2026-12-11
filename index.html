@@ -284,7 +284,7 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
 .graph-help{font-size:.78rem;color:var(--mut);line-height:1.55}
 @media(max-width:520px){.graph-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.graph-canvas-wrap{height:38vh;min-height:240px}}
 /* Optional device-inspired interface skins; independent of calculation mode and accent. */
-body[data-skin="iphone"]{--bg:#F2F2F7;--sur:#FFFFFF;--key:#E5E5EA;--fnbg:#E5E5EA;--line:#D1D1D6;--tx:#1C1C1E;--mut:#636366;--ac:#007AFF;--eqtx:#FFFFFF;--opbg:#DCEBFF;--ac2:#0062CC}
+body[data-skin="iphone"]{--bg:#F2F2F7!important;--sur:#FFFFFF!important;--key:#E5E5EA!important;--fnbg:#E5E5EA!important;--line:#D1D1D6!important;--tx:#1C1C1E!important;--mut:#636366!important;--ac:#007AFF!important;--eqtx:#FFFFFF!important;--opbg:#DCEBFF!important;--ac2:#0062CC!important}
 body[data-skin="iphone"]{background:#F2F2F7!important;color:#1C1C1E!important}
 body[data-skin="iphone"]::before{display:none}
 body[data-skin="iphone"] .screen,body[data-skin="iphone"] .toolbox,body[data-skin="iphone"] .toolresult,body[data-skin="iphone"] .hist-item,body[data-skin="iphone"] .graph-panel{background:rgba(255,255,255,.96)!important;border:1px solid #D1D1D6!important;box-shadow:0 2px 10px rgba(0,0,0,.045)!important;backdrop-filter:blur(18px)}
@@ -296,8 +296,11 @@ body[data-skin="iphone"] .ib,body[data-skin="iphone"] .mic,body[data-skin="iphon
 body[data-skin="iphone"] .panel{background:rgba(249,249,251,.98)!important;border-color:#D1D1D6!important}
 body[data-skin="iphone"] .row{background:#FFFFFF!important;border-color:#E5E5EA!important}
 body[data-skin="iphone"] .graph-submit{background:#007AFF}
-body[data-skin="samsung"]{--bg:#F4F5FA;--sur:#FFFFFF;--key:#E8EAF2;--fnbg:#E8EAF2;--line:#D8DCE8;--tx:#171923;--mut:#5D6374;--ac:#4967D5;--eqtx:#FFFFFF;--opbg:#E0E6FF;--ac2:#354FAE}
-body[data-skin="samsung"]{background:linear-gradient(160deg,#F8F9FF,#EDF0F8)!important;color:#171923!important}
+body[data-skin="iphone"][data-t="dark"]{--bg:#000000!important;--sur:#1C1C1E!important;--key:#2C2C2E!important;--fnbg:#2C2C2E!important;--line:#38383A!important;--tx:#F5F5F7!important;--mut:#AEAEB2!important;--ac:#0A84FF!important;--eqtx:#FFFFFF!important;--opbg:#303A4A!important;--ac2:#64A8FF!important;background:#000!important;color:#F5F5F7!important}
+body[data-skin="iphone"][data-t="dark"] .screen,body[data-skin="iphone"][data-t="dark"] .toolbox,body[data-skin="iphone"][data-t="dark"] .toolresult,body[data-skin="iphone"][data-t="dark"] .hist-item,body[data-skin="iphone"][data-t="dark"] .graph-panel,body[data-skin="iphone"][data-t="dark"] .panel,body[data-skin="iphone"][data-t="dark"] .row{background:#1C1C1E!important;border-color:#38383A!important;color:#F5F5F7!important}
+body[data-skin="iphone"][data-t="dark"] .k{background:#2C2C2E!important;color:#F5F5F7!important}
+body[data-skin="iphone"][data-t="dark"] .k.op,body[data-skin="iphone"][data-t="dark"] .k.fn{background:#303A4A!important;color:#64A8FF!important}
+body[data-skin="samsung"]{--bg:#F4F5FA!important;--sur:#FFFFFF!important;--key:#E8EAF2!important;--fnbg:#E8EAF2!important;--line:#D8DCE8!important;--tx:#171923!important;--mut:#5D6374!important;--ac:#4967D5!important;--eqtx:#FFFFFF!important;--opbg:#E0E6FF!important;--ac2:#354FAE!important;background:linear-gradient(160deg,#F8F9FF,#EDF0F8)!important;color:#171923!important}
 body[data-skin="samsung"]::before{display:none}
 body[data-skin="samsung"] .screen,body[data-skin="samsung"] .toolbox,body[data-skin="samsung"] .toolresult,body[data-skin="samsung"] .hist-item,body[data-skin="samsung"] .graph-panel{background:#FFFFFF!important;border:1px solid #DDE1ED!important;border-radius:28px!important;box-shadow:0 5px 18px rgba(42,55,105,.07)!important}
 body[data-skin="samsung"] .k{background:#E8EAF2!important;color:#171923!important;border:1px solid transparent!important;border-radius:18px!important;box-shadow:none!important}
@@ -305,20 +308,12 @@ body[data-skin="samsung"] .k.op,body[data-skin="samsung"] .k.fn{background:#E0E6
 body[data-skin="samsung"] .k.eq,body[data-skin="samsung"] .tabs button.on,body[data-skin="samsung"] .toolcats button.on{background:#4967D5!important;color:#FFF!important}
 body[data-skin="samsung"] .k.cl{background:#FCE8EC!important;color:#B4233D!important}
 body[data-skin="samsung"] .ib,body[data-skin="samsung"] .mic,body[data-skin="samsung"] .speak{background:#FFFFFF!important;color:#354FAE!important;border:1px solid #DDE1ED!important;box-shadow:0 3px 10px rgba(42,55,105,.06)!important}
-body[data-skin="samsung"] .panel{background:#F8F9FD!important;border-color:#DDE1ED!important}
-body[data-skin="samsung"] .row{background:#FFFFFF!important;border-color:#E0E4EF!important}
+body[data-skin="samsung"] .panel,body[data-skin="samsung"] .row{background:#F8F9FD!important;border-color:#DDE1ED!important}
 body[data-skin="samsung"] .graph-submit{background:#4967D5}
-@media(prefers-color-scheme:dark){
- body[data-skin="iphone"][data-t="dark"]{background:#000!important;color:#F5F5F7!important}
- body[data-skin="iphone"][data-t="dark"] .screen,body[data-skin="iphone"][data-t="dark"] .toolbox,body[data-skin="iphone"][data-t="dark"] .toolresult,body[data-skin="iphone"][data-t="dark"] .hist-item,body[data-skin="iphone"][data-t="dark"] .graph-panel,body[data-skin="iphone"][data-t="dark"] .panel{background:#1C1C1E!important;border-color:#38383A!important;color:#F5F5F7!important}
- body[data-skin="iphone"][data-t="dark"] .k{background:#2C2C2E!important;color:#F5F5F7!important}
- body[data-skin="iphone"][data-t="dark"] .k.op,body[data-skin="iphone"][data-t="dark"] .k.fn{background:#303A4A!important;color:#64A8FF!important}
- body[data-skin="samsung"][data-t="dark"]{background:linear-gradient(160deg,#151A2B,#0D1020)!important;color:#F3F4FA!important}
- body[data-skin="samsung"][data-t="dark"] .screen,body[data-skin="samsung"][data-t="dark"] .toolbox,body[data-skin="samsung"][data-t="dark"] .toolresult,body[data-skin="samsung"][data-t="dark"] .hist-item,body[data-skin="samsung"][data-t="dark"] .graph-panel,body[data-skin="samsung"][data-t="dark"] .panel{background:#1A2033!important;border-color:#303A58!important;color:#F3F4FA!important}
- body[data-skin="samsung"][data-t="dark"] .k{background:#252D46!important;color:#F3F4FA!important}
- body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t="dark"] .k.fn{background:#303B60!important;color:#C4D0FF!important}
-}
-</style>
+body[data-skin="samsung"][data-t="dark"]{--bg:#111626!important;--sur:#1A2033!important;--key:#252D46!important;--fnbg:#252D46!important;--line:#303A58!important;--tx:#F3F4FA!important;--mut:#B7BED2!important;--ac:#8DA2FF!important;--eqtx:#111626!important;--opbg:#303B60!important;--ac2:#C4D0FF!important;background:linear-gradient(160deg,#151A2B,#0D1020)!important;color:#F3F4FA!important}
+body[data-skin="samsung"][data-t="dark"] .screen,body[data-skin="samsung"][data-t="dark"] .toolbox,body[data-skin="samsung"][data-t="dark"] .toolresult,body[data-skin="samsung"][data-t="dark"] .hist-item,body[data-skin="samsung"][data-t="dark"] .graph-panel,body[data-skin="samsung"][data-t="dark"] .panel,body[data-skin="samsung"][data-t="dark"] .row{background:#1A2033!important;border-color:#303A58!important;color:#F3F4FA!important}
+body[data-skin="samsung"][data-t="dark"] .k{background:#252D46!important;color:#F3F4FA!important}
+body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t="dark"] .k.fn{background:#303B60!important;color:#C4D0FF!important}</style>
 </head>
 <body data-t="dark" data-mode="std">
 <div class="toast" id="toast" role="status"></div>
