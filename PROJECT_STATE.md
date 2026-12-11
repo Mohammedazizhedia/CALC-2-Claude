@@ -11,7 +11,7 @@
 - Standard and scientific calculator modes.
 - Expression parser implemented in JavaScript without `eval`.
 - Arabic/English voice-command recognition and optional spoken-result output through the device text-to-speech engine.
-- Unit converter: length, weight, temperature, speed, area, volume, time, and data.
+- Unit converter: length, weight, temperature, speed, area, volume, time, and data. Conversion factors and affine temperature offsets are now isolated in `converter-engine.js` and covered by pairwise round-trip regression tests.
 - Theme, accent color, font, and language preferences persisted in localStorage.
 - Capacitor Android build workflow and speech-recognition plugin installation.
 
@@ -25,7 +25,7 @@
 - GitHub Actions run 37 completed successfully: JavaScript regression tests passed, Android `assembleDebug` succeeded, and the `calculator-apk` artifact was uploaded. This build predates the History workspace; the latest History changes require their own CI run.
 - The workflow no longer unpacks archives or pushes commits during a build, and its GitHub token permission is read-only.
 - The successful build reported 5 npm dependency vulnerabilities (4 moderate, 1 high); package pinning and dependency remediation remain open before release.
-- The workflow still downloads font assets from moving upstream URLs and installs unpinned npm dependency versions; a committed lockfile and pinned font revisions are still required for reproducible builds.
+- Direct Capacitor packages are pinned to the 8.6.3 toolchain and speech recognition plugin 8.0.0; Capacitor Assets is pinned to 4.0.0. A committed lockfile and pinned font revisions are still required for full reproducibility.
 - Converter values and labels need test coverage, especially temperature offsets and Egyptian feddan conversion.
 
 ## Working rules
