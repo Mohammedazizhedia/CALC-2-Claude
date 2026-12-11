@@ -87,3 +87,13 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Android workflow now watches `*.css` changes and copies `styles.css` to `www/` before Capacitor packaging.
 - Six source-based regression tests now include `styles.css` when checking application UI and behavior; syntax test checks the external link and stylesheet invariants.
 - GitHub Actions run 241 completed successfully: JavaScript regression suite, Android debug build, and artifact uploads passed. Artifact `CALC-v0.1.241-debug` was uploaded (6,069,790 bytes). The workflow's Android packaging step includes `styles.css` in the generated `www/` assets. Browser/WebView visual parity and physical-device installation remain NOT_TESTED.
+
+
+## Frontend resource-loading review — 2026-12-11
+- `styles.css` is 36,188 characters (~35.3 KiB), contains no CSS `@import`, and defines four local fonts (`Cairo`, `Tajawal`, `IBM Plex Sans Arabic`, `Amiri`) with `font-display: swap`. The Android workflow downloads/validates the three remote source fonts and copies all four font files into `www/fonts/` before Capacitor packaging.
+- The HTML links the stylesheet in the head and loads the six classic scripts at the end of the body in dependency order. There are no remaining inline script or style blocks.
+- Static scan of `app.js` found no runtime `fetch()` or hard-coded HTTP(S) requests, no `eval`/`new Function`, and no recurring interval timer. Only transient toast and TTS initialization timeouts were found.
+- Core resources are local in the packaged WebView bundle, supporting offline operation after installation. Font acquisition is a CI-time network step, not an app runtime request.
+- No minification or cascade rewrite was applied: the CSS is modest in size, and the existing stylesheet contains 150 `!important` declarations whose safe consolidation requires rendered visual regression coverage. No selectors or feature code were removed based on static suspicion.
+- Workflow 241 npm audit: 4 moderate, 0 high, 0 critical findings, all in the build-only `@capacitor/assets` dependency chain (`node-html-parser`, `css-select`, `css-what`); no automatic fix was offered. Keep this visible and reassess when upstream fixes become available.
+- This review is static source inspection only. It does not establish WebView paint performance, font flash behavior, memory use, visual equivalence, or device interaction quality.
