@@ -32,7 +32,7 @@
 - Complete spoken expressions are evaluated immediately; parser is independent of the selected app UI language.
 - Added native Android speech recognition plugin using API 34+ automatic language detection and language switching, constrained to ar-EG and en-US. Legacy plugin/browser fallback retained.
 - Added Quick Settings tile, lock-screen-visible MainActivity declaration, and native icon asset. Phone remains keyguard-protected; no credential bypass is implemented.
-- Physical-device validation is still pending.
+- Build run 105 passed the JavaScript regression suite and Android assembleDebug. The downloaded APK was inspected and contains the bilingual parser, native recognition plugin, Quick Settings tile service, and tile icon. Physical-device validation is still pending.
 
 
 ## 2026-12-11 — Android speech compile correction
