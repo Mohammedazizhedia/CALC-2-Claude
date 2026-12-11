@@ -24,7 +24,8 @@ public class CalcHapticsPlugin extends Plugin {
             return;
         }
         // Android applies the user's system-level haptic preference automatically.
-        webView.performHapticFeedback(feedback);
-        call.resolve();
+        boolean performed = webView.performHapticFeedback(feedback);
+        if (performed) call.resolve();
+        else call.reject("Android did not perform haptic feedback; check device haptic settings and hardware");
     }
 }
