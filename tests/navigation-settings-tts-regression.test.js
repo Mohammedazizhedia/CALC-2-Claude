@@ -134,3 +134,12 @@ test('calculator keypad actions expose localized accessible names, including the
   assert.match(app,/b\.setAttribute\('aria-label',keyName\(r\[1\]\)\)/);
   assert.match(app,/querySelectorAll\('\.pads button'\),function\(b\)\{b\.setAttribute\('aria-label',keyName\(b\.dataset\.v\)\)\}/);
 });
+
+
+test('angle mode controls expose localized names and selected degree/radian state',()=>{
+  assert.match(app,/function updateAngleAccessibility\(\)/);
+  assert.match(app,/وضع الزوايا: درجات/);
+  assert.match(app,/Angle mode: degrees/);
+  assert.match(app,/b\.setAttribute\('aria-pressed',S\.deg\?'true':'false'\)/);
+  assert.match(app,/updateAngleAccessibility\(\);drawGraph\(\)/);
+});
