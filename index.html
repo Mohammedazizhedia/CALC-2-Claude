@@ -275,6 +275,11 @@ body[data-t="black"] .toast,body[data-t="white"] .toast{background:var(--ac)!imp
 .graph-field input{width:100%;min-width:0;min-height:44px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--key);color:var(--tx);font:inherit;direction:ltr;text-align:left}
 .graph-field.expression{grid-column:1/-1}
 .graph-field.expression input{font-size:1.08rem;font-weight:700}
+.graph-field.expression textarea{width:100%;min-height:88px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--key);color:var(--tx);font:inherit;font-size:1rem;font-weight:700;direction:ltr;text-align:left;line-height:1.55}
+.graph-legend{display:flex;flex-wrap:wrap;gap:8px 14px;direction:ltr;justify-content:flex-start}
+.graph-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--mut);max-width:100%;overflow-wrap:anywhere}
+.graph-legend-swatch{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%}
+
 .graph-actions{display:flex;gap:8px;align-items:center}
 .graph-submit,.graph-angle{min-height:46px;border:0;border-radius:13px;padding:9px 16px;background:var(--ac);color:var(--eqtx);font:inherit;font-weight:800}
 .graph-angle{background:var(--opbg);color:var(--ac2);border:1px solid var(--line);min-width:78px}
@@ -366,7 +371,7 @@ body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t=
       <h2 id="graphHeading" data-i="graphTitle"></h2>
       <form id="graphForm">
         <div class="graph-fields">
-          <div class="graph-field expression"><label for="graphExpr" data-i="graphExpression"></label><input id="graphExpr" name="expression" type="text" value="x^2" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="graphHelp"></div>
+          <div class="graph-field expression"><label for="graphExpr" data-i="graphExpression"></label><textarea id="graphExpr" name="expression" rows="3" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="graphHelp">x^2&#10;sin(x)&#10;2x+1</textarea></div>
           <div class="graph-field"><label for="graphXMin" data-i="graphXMin"></label><input id="graphXMin" type="number" value="-10" step="any"></div>
           <div class="graph-field"><label for="graphXMax" data-i="graphXMax"></label><input id="graphXMax" type="number" value="10" step="any"></div>
           <div class="graph-field"><label for="graphYMin" data-i="graphYMin"></label><input id="graphYMin" type="number" placeholder="Auto" step="any"></div>
@@ -375,6 +380,7 @@ body[data-skin="samsung"][data-t="dark"] .k.op,body[data-skin="samsung"][data-t=
         <div class="graph-actions"><button class="graph-submit" type="submit" data-i="graphDraw"></button><button class="graph-angle" id="graphAngle" type="button">DEG</button></div>
       </form>
       <div class="graph-canvas-wrap"><canvas id="graphCanvas" role="img" aria-label="Function graph"></canvas></div>
+      <div class="graph-legend" id="graphLegend" aria-live="polite"></div>
       <div class="graph-status" id="graphStatus" aria-live="polite"></div>
       <div class="graph-help" id="graphHelp" data-i="graphHelp"></div>
     </div>
@@ -416,8 +422,8 @@ var IC={
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
 var I={
- ar:{title:'CALC',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',graph:'الرسم البياني',graphTitle:'رسم الدوال وتحليلها',graphExpression:'الدالة بدلالة x',graphXMin:'أقل قيمة لـ X',graphXMax:'أكبر قيمة لـ X',graphYMin:'أقل قيمة لـ Y (اختياري)',graphYMax:'أكبر قيمة لـ Y (اختياري)',graphDraw:'ارسم الدالة',graphHelp:'اكتب دالة مثل x^2 أو sin(x) أو 2x+1. استخدم زر DEG/RAD لتغيير وحدة الزوايا. اترك حدود Y فارغة للضبط التلقائي.',skin:'نمط الواجهة',skinCalc:'CALC الأصلي',skinIphone:'نمط iPhone',skinSamsung:'نمط Samsung',graphInvalid:'تعذر رسم الدالة. راجع الصيغة والحدود.',graphDone:'تم رسم الدالة',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',voiceAmbiguous:'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',black:'أسود حقيقي',white:'أبيض ناصع',finish:'تشطيب الألوان',finishNormal:'عادي',finishMatte:'مطفي',finishGloss:'لامع',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',haptics:'الاهتزاز اللمسي',hapticsOn:'مفعل',hapticsOff:'متوقف',voiceControls:'إظهار أزرار الصوت والميكروفون',voiceOn:'إظهار',voiceOff:'إخفاء',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
- en:{title:'CALC',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',graph:'Graphing',graphTitle:'Function graphing',graphExpression:'Function of x',graphXMin:'X minimum',graphXMax:'X maximum',graphYMin:'Y minimum (optional)',graphYMax:'Y maximum (optional)',graphDraw:'Plot function',graphHelp:'Enter a function such as x^2, sin(x), or 2x+1. Use DEG/RAD to change angle units. Leave Y limits blank for automatic scaling.',skin:'Interface style',skinCalc:'CALC original',skinIphone:'iPhone style',skinSamsung:'Samsung style',graphInvalid:'Could not plot the function. Check the expression and ranges.',graphDone:'Function plotted',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",voiceAmbiguous:'I heard more than one possible number or command. Please repeat it clearly.',heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',black:'Pure Black',white:'Pure White',finish:'Color finish',finishNormal:'Standard',finishMatte:'Matte',finishGloss:'Glossy',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',haptics:'Haptic feedback',hapticsOn:'On',hapticsOff:'Off',voiceControls:'Show microphone and speaker controls',voiceOn:'Show',voiceOff:'Hide',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
+ ar:{title:'CALC',std:'عادية',sci:'علمية',conv:'محوّل',tools:'أدوات',history:'السجل',graph:'الرسم البياني',graphTitle:'رسم الدوال وتحليلها',graphExpression:'الدوال بدلالة x (كل دالة في سطر)',graphXMin:'أقل قيمة لـ X',graphXMax:'أكبر قيمة لـ X',graphYMin:'أقل قيمة لـ Y (اختياري)',graphYMax:'أكبر قيمة لـ Y (اختياري)',graphDraw:'ارسم الدالة',graphHelp:'اكتب حتى 5 دوال، كل دالة في سطر مستقل، مثل x^2 ثم sin(x) ثم 2x+1. استخدم DEG/RAD لتغيير وحدة الزوايا. اترك حدود Y فارغة للضبط التلقائي.',skin:'نمط الواجهة',skinCalc:'CALC الأصلي',skinIphone:'نمط iPhone',skinSamsung:'نمط Samsung',graphInvalid:'تعذر رسم الدالة. راجع الصيغة والحدود.',graphDone:'تم رسم الدوال',historyTitle:'سجل العمليات',clearHistory:'مسح السجل',historyEmpty:'لا توجد عمليات محفوظة بعد',ttsUnavailable:'ميزة القراءة الصوتية غير متاحة على هذا الجهاز',noResult:'احسب نتيجة أولاً لقراءتها',err:'خطأ',listen:'تحدث الآن…',nov:'الأوامر الصوتية غير متاحة على هذا الجهاز',verr:'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.',voiceAmbiguous:'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',heard:'سمعت',perm:'اسمح للتطبيق باستخدام الميكروفون',mic:'أمر صوتي',system:'تلقائي',light:'فاتح',dark:'داكن',black:'أسود حقيقي',white:'أبيض ناصع',finish:'تشطيب الألوان',finishNormal:'عادي',finishMatte:'مطفي',finishGloss:'لامع',swap:'تبديل',settings:'مركز الإعدادات',settingsIntro:'خصص مظهر الحاسبة وطريقة تفاعلك معها.',appearanceGroup:'المظهر والألوان',layoutGroup:'تجربة الاستخدام والتفاصيل',shape:'استدارة الأزرار والبطاقات',density:'كثافة وترتيب الواجهة',motion:'الحركة والمؤثرات',shapeSoft:'ناعمة',shapeBalanced:'متوازنة',shapeRound:'دائرية',densityComfort:'مريحة',densityCompact:'مضغوطة',motionOn:'حركة ناعمة',motionOff:'تقليل الحركة',haptics:'الاهتزاز اللمسي',hapticsOn:'مفعل',hapticsOff:'متوقف',voiceControls:'إظهار أزرار الصوت والميكروفون',voiceOn:'إظهار',voiceOff:'إخفاء',fontSize:'حجم الخط',fontSmall:'صغير',fontNormal:'متوسط',fontLarge:'كبير',personalGroup:'الخط واللغة',themeMode:'المظهر',accent:'اللون الرئيسي',font:'نوع الخط',language:'اللغة'},
+ en:{title:'CALC',std:'Standard',sci:'Scientific',conv:'Converter',tools:'Tools',history:'History',graph:'Graphing',graphTitle:'Function graphing',graphExpression:'Functions of x (one per line)',graphXMin:'X minimum',graphXMax:'X maximum',graphYMin:'Y minimum (optional)',graphYMax:'Y maximum (optional)',graphDraw:'Plot function',graphHelp:'Enter up to 5 functions, one per line, such as x^2, sin(x), and 2x+1. Use DEG/RAD to change angle units. Leave Y limits blank for automatic scaling.',skin:'Interface style',skinCalc:'CALC original',skinIphone:'iPhone style',skinSamsung:'Samsung style',graphInvalid:'Could not plot the function. Check the expression and ranges.',graphDone:'Functions plotted',historyTitle:'Calculation History',clearHistory:'Clear history',historyEmpty:'No calculations saved yet',ttsUnavailable:'Text-to-speech is unavailable on this device',noResult:'Calculate a result before speaking it',err:'Error',listen:'Listening…',nov:'Voice commands are not available on this device',verr:"I couldn't understand that command. Try speaking slowly and clearly.",voiceAmbiguous:'I heard more than one possible number or command. Please repeat it clearly.',heard:'Heard',perm:'Allow microphone access',mic:'Voice command',system:'Auto',light:'Light',dark:'Dark',black:'Pure Black',white:'Pure White',finish:'Color finish',finishNormal:'Standard',finishMatte:'Matte',finishGloss:'Glossy',swap:'Swap',settings:'Settings Studio',settingsIntro:'Personalize the calculator appearance and interaction.',appearanceGroup:'Appearance & color',layoutGroup:'Layout & interaction',shape:'Button and card shape',density:'Layout density',motion:'Motion effects',shapeSoft:'Soft',shapeBalanced:'Balanced',shapeRound:'Rounded',densityComfort:'Comfortable',densityCompact:'Compact',motionOn:'Smooth motion',motionOff:'Reduce motion',haptics:'Haptic feedback',hapticsOn:'On',hapticsOff:'Off',voiceControls:'Show microphone and speaker controls',voiceOn:'Show',voiceOff:'Hide',fontSize:'Font size',fontSmall:'Small',fontNormal:'Normal',fontLarge:'Large',personalGroup:'Typography & language',themeMode:'Appearance',accent:'Accent color',font:'Font family',language:'Language'}
 };
 var S={expr:'',prev:'',raw:'',done:false,deg:true,lang:'ar',theme:'system',skin:'calc',accent:'default',font:0,shape:'balanced',density:'comfortable',motion:true,fontSize:'normal',finish:ls('calcFinish')||'normal',haptics:ls('calcHaptics')!=='off',voiceControls:ls('calcVoiceControls')!=='off'};
 var historyItems=[];
@@ -750,12 +756,13 @@ function drawGraph(){
   var ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
   var width=rect.width,height=rect.height,cs=getComputedStyle(document.body);
   var surface=cs.getPropertyValue('--sur').trim()||'#fff',line=cs.getPropertyValue('--line').trim()||'#888',mut=cs.getPropertyValue('--mut').trim()||'#555',accent=cs.getPropertyValue('--ac').trim()||'#2878d0';
+  var colors=[accent,'#D97706','#0F9D75','#8B5CF6','#D64F69'];
   ctx.clearRect(0,0,width,height);ctx.fillStyle=surface;ctx.fillRect(0,0,width,height);
   var xmin=Number($('graphXMin').value),xmax=Number($('graphXMax').value),yminText=$('graphYMin').value.trim(),ymaxText=$('graphYMax').value.trim();
   try{
-    var result=window.CalcGraphEngine.sample($('graphExpr').value,{xMin:xmin,xMax:xmax,degrees:S.deg,points:720});
-    var ys=result.points.filter(function(p){return p&&Number.isFinite(p.y)}).map(function(p){return p.y}).sort(function(a,b){return a-b});
-    if(!ys.length)throw new Error('No finite values');
+    var results=window.CalcGraphEngine.sampleMany($('graphExpr').value,{xMin:xmin,xMax:xmax,degrees:S.deg,points:720});
+    var ys=[];results.forEach(function(series){series.points.forEach(function(p){if(p&&Number.isFinite(p.y))ys.push(p.y)})});
+    ys.sort(function(a,b){return a-b});if(!ys.length)throw new Error('No finite values');
     var ymin=yminText===''?ys[Math.floor((ys.length-1)*.04)]:Number(yminText);
     var ymax=ymaxText===''?ys[Math.floor((ys.length-1)*.96)]:Number(ymaxText);
     if(!Number.isFinite(ymin)||!Number.isFinite(ymax)||ymin>=ymax)throw new Error('Invalid Y range');
@@ -776,18 +783,29 @@ function drawGraph(){
     ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,pw,ph);ctx.clip();
     if(xmin<=0&&xmax>=0){ctx.strokeStyle=mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px(0),pad.t);ctx.lineTo(px(0),pad.t+ph);ctx.stroke()}
     if(ymin<=0&&ymax>=0){ctx.strokeStyle=mut;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad.l,py(0));ctx.lineTo(pad.l+pw,py(0));ctx.stroke()}
-    ctx.strokeStyle=accent;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
-    var started=false,prev=null;
-    result.points.forEach(function(p){
-      if(!p||p.y<ymin-(ymax-ymin)*2||p.y>ymax+(ymax-ymin)*2){started=false;prev=null;return}
-      if(prev&&Math.abs(p.y-prev.y)>(ymax-ymin)*1.15){started=false}
-      if(!started){ctx.moveTo(px(p.x),py(p.y));started=true}else ctx.lineTo(px(p.x),py(p.y));
-      prev=p;
+    results.forEach(function(series,index){
+      ctx.strokeStyle=colors[index%colors.length];ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+      var started=false,prev=null;
+      series.points.forEach(function(p){
+        if(!p||p.y<ymin-(ymax-ymin)*2||p.y>ymax+(ymax-ymin)*2){started=false;prev=null;return}
+        if(prev&&Math.abs(p.y-prev.y)>(ymax-ymin)*1.15){started=false}
+        if(!started){ctx.moveTo(px(p.x),py(p.y));started=true}else ctx.lineTo(px(p.x),py(p.y));
+        prev=p;
+      });
+      ctx.stroke();
     });
-    ctx.stroke();ctx.restore();
-    graphMessage(t('graphDone')+' · '+result.validCount+' / '+result.points.length+' '+(S.lang==='ar'?'نقطة':'samples'));
-    canvas.setAttribute('aria-label',$('graphExpr').value+' '+(S.lang==='ar'?'مرسوم على المحاور':'plotted on axes'));
-  }catch(error){graphMessage(t('graphInvalid')+(error&&error.message?' — '+error.message:''));ctx.fillStyle=mut;ctx.font='14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t('graphInvalid'),width/2,height/2)}
+    ctx.restore();
+    $('graphLegend').innerHTML='';
+    results.forEach(function(series,index){
+      var item=document.createElement('span');item.className='graph-legend-item';
+      var swatch=document.createElement('i');swatch.className='graph-legend-swatch';swatch.style.background=colors[index%colors.length];
+      var label=document.createElement('span');label.textContent=series.expression;
+      item.appendChild(swatch);item.appendChild(label);$('graphLegend').appendChild(item);
+    });
+    var total=results.reduce(function(n,r){return n+r.validCount},0);
+    graphMessage(t('graphDone')+' · '+results.length+' '+(S.lang==='ar'?'دالة':'functions')+' · '+total+' '+(S.lang==='ar'?'نقطة':'samples'));
+    canvas.setAttribute('aria-label',results.map(function(r){return r.expression}).join(', ')+' '+(S.lang==='ar'?'مرسومة على المحاور':'plotted on axes'));
+  }catch(error){$('graphLegend').innerHTML='';graphMessage(t('graphInvalid')+(error&&error.message?' — '+error.message:''));ctx.fillStyle=mut;ctx.font='14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t('graphInvalid'),width/2,height/2)}
 }
 $('graphForm').addEventListener('submit',function(e){e.preventDefault();drawGraph()});
 $('graphAngle').addEventListener('click',function(){S.deg=!S.deg;$('graphAngle').textContent=S.deg?'DEG':'RAD';document.querySelector('.tog').textContent=S.deg?'DEG':'RAD';drawGraph()});
