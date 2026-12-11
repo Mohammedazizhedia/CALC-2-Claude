@@ -398,10 +398,12 @@ function applyLang(){
 var ST=window.CalcSmartTools,activeTool='percent';
 var TOOL_DEFS={
  percent:{ar:'النسبة المئوية',en:'Percentage',fields:[['value','القيمة|Value','100'],['percent','النسبة %|Percentage %','10']],run:function(v){return ST.percentageOf(v.value,v.percent)}},
- increase:{ar:'زيادة / خصم نسبة',en:'Increase / Decrease',fields:[['value','القيمة|Value','100'],['percent','النسبة %|Percentage %','10']],run:function(v){return ST.adjustByPercent(v.value,v.percent,'increase')}},
+ increase:{ar:'زيادة نسبة',en:'Percentage Increase',fields:[['value','القيمة|Value','100'],['percent','النسبة %|Percentage %','10']],run:function(v){return ST.adjustByPercent(v.value,v.percent,'increase')}},
+ decrease:{ar:'خفض نسبة',en:'Percentage Decrease',fields:[['value','القيمة|Value','100'],['percent','النسبة %|Percentage %','10']],run:function(v){return ST.adjustByPercent(v.value,v.percent,'decrease')}},
  discount:{ar:'حساب الخصم',en:'Discount',fields:[['price','السعر الأصلي|Original price','1000'],['percent','نسبة الخصم %|Discount %','15']],run:function(v){return ST.discount(v.price,v.percent)}},
  tax:{ar:'الضريبة المضافة',en:'VAT / Tax',fields:[['net','السعر قبل الضريبة|Net amount','1000'],['rate','نسبة الضريبة %|Tax rate %','14']],run:function(v){return ST.tax(v.net,v.rate)}},
  profit:{ar:'الربح والهامش',en:'Profit & Margin',fields:[['cost','التكلفة|Cost','80'],['sellingPrice','سعر البيع|Selling price','100']],run:function(v){return ST.profit(v.cost,v.sellingPrice)}},
+ marginPrice:{ar:'سعر البيع حسب هامش الربح',en:'Price from Target Margin',fields:[['cost','التكلفة|Cost','80'],['targetMargin','هامش الربح المستهدف %|Target margin %','20']],run:function(v){return ST.priceFromMargin(v.cost,v.targetMargin)}},
  installment:{ar:'حاسبة الأقساط',en:'Installment Estimator',fields:[['principal','إجمالي السعر|Purchase price','12000'],['downPayment','المقدم|Down payment','2000'],['annualRate','الفائدة السنوية %|Annual rate %','12'],['months','عدد الشهور|Number of months','12']],run:function(v){return ST.installment({principal:v.principal,downPayment:v.downPayment,annualRate:v.annualRate,months:v.months})}},
  date:{ar:'حساب المدة بين تاريخين',en:'Date Duration',fields:[['start','من تاريخ|Start date','2026-01-01','date'],['end','إلى تاريخ|End date','2026-12-11','date']],run:function(v){return ST.durationBetween(v.start,v.end)}}
 };
@@ -431,7 +433,7 @@ function runSmartTool(){
    })[k]||k;
    var value=document.createElement('strong');value.textContent=typeof result[k]==='number'?toolNumber(result[k]):String(result[k]);row.appendChild(label);row.appendChild(value);host.appendChild(row)
   });
-  if(result.formula||result.method){var note=document.createElement('div');note.className='toolnote';note.textContent=(result.formula?'Formula: '+result.formula:'')+(result.method?' — '+result.method:'');host.appendChild(note)}
+  if(result.formula||result.method){var note=document.createElement('div');note.className='toolnote';note.textContent=(result.formula?(S.lang==='ar'?'المعادلة: ':'Formula: ')+result.formula:'')+(result.method?' — '+result.method:'');host.appendChild(note)}
   if(activeTool==='installment'){var note2=document.createElement('div');note2.className='toolnote';note2.textContent=S.lang==='ar'?'تقدير حسابي على أساس فائدة شهرية متناقصة ثابتة، ولا يشمل الرسوم أو التأمين.':'Estimate using a fixed monthly reducing-balance rate; fees and insurance are excluded.';host.appendChild(note2)}
  }catch(e){var host=$('toolresult');host.textContent=(S.lang==='ar'?'راجع المدخلات: ':'Check inputs: ')+(e&&e.message?e.message:'Invalid input')}
 }
