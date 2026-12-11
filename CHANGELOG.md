@@ -27,3 +27,12 @@
 - Offline Smart Tools for percentage, discount, VAT/tax, profit/margin, installments, and date arithmetic.
 - Eight-category unit converter and persistent recent calculation history.
 - Regression tests and Android debug build workflow.
+
+
+## 2026-12-11 — User feedback corrective batch
+- Restored Android app display name to Arabic `الحاسبة`.
+- Added BFB.AI footer signature.
+- Added Black and Pure White themes; added Standard, Matte, and Glossy color finishes.
+- Added native Android text-to-speech integration for Arabic/English result reading, with Web Speech fallback.
+- Improved Arabic/English recognition fallback on Android.
+- Build and device validation pending.
