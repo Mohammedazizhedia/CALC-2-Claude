@@ -49,7 +49,25 @@ jobs:
           mkdir -p assets
           node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
           npm audit --json > npm-audit.json || true
-          node -e "const a=require('./npm-audit.json');console.log('NPM AUDIT SUMMARY',JSON.stringify(a.metadata&&a.metadata.vulnerabilities||{}));for(const [n,v] of Object.entries(a.vulnerabilities||{}))console.log('AUDIT',n,JSON.stringify({severity:v.severity,direct:v.isDirect,range:v.range,via:v.via,fixAvailable:v.fixAvailable}))"
+                    node <<'NODE'
+          const report = require('./npm-audit.json');
+          const counts = report.metadata && report.metadata.vulnerabilities;
+          if (!counts) {
+            console.error('NPM audit did not return a valid vulnerability summary');
+            process.exit(1);
+          }
+          console.log('NPM AUDIT SUMMARY', JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            console.log('AUDIT', name, JSON.stringify({ severity: item.severity, direct: item.isDirect, range: item.range, via: item.via, fixAvailable: item.fixAvailable }));
+          }
+          if ((counts.high || 0) > 0 || (counts.critical || 0) > 0) {
+            console.error('Blocking: high or critical npm vulnerabilities detected');
+            process.exit(1);
+          }
+          if ((counts.moderate || 0) > 0) {
+            console.warn('Review moderate npm advisories; they do not block this debug-only build.');
+          }
+          NODE
           npx cap init CALC com.mohammed.calculator --web-dir=www
           npx cap add android
           # Enforce the exact product label in the generated Android manifest.
