@@ -45,3 +45,11 @@
 4. Keep core calculator operations offline.
 5. Display installment calculations as estimates with their assumptions, never as bank quotes.
 6. Do not claim physical-device verification based only on CI builds.
+
+
+## Premium UI redesign batch — 2026-12-11
+- Replaced the previous highly saturated calculator artwork with a custom soft-blue, layered calculator identity: floating display, tactile keycaps, warm equals accent, and restrained dimensional lighting. The Android build rasterizes the SVG source and regenerates platform icons from it.
+- Expanded Settings Studio with persistent controls for button/card geometry, comfortable/compact density, motion reduction, and small/normal/large typography, alongside the existing theme, accent, font family, language, and 3D depth controls.
+- Added responsive settings-panel behavior: bottom sheet on phones and centered dialog on larger screens. Added reduced-motion support and retained the flat-depth fallback.
+- Added UI regression checks for the new settings controls and vector icon. Device-level visual verification is still required; do not claim 3D hardware acceleration or physical-device validation until tested.
+- GitHub Actions run 77 succeeded with npm ci, 29/29 tests, and Android assembleDebug; audit reports 0 high/critical and 4 moderate build-time dependency findings in the Capacitor Assets parsing chain.
