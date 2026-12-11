@@ -138,3 +138,10 @@
 - Added a dedicated Graphing mode with safe offline sampling through the existing strict expression parser (no eval), support for x-based functions and implicit multiplication, configurable X/Y ranges, automatic Y scaling, and DEG/RAD angle selection.
 - Graphing supports expressions such as x^2, sin(x), and 2x+1. This first graphing foundation plots a single function; derivatives, roots, intersections, inequalities, parametric/polar plots, and multi-function overlays are not included in this batch.
 - Regression tests and Android debug build are triggered by the source commit. Physical-device visual verification remains NOT_TESTED until exercised on Android hardware.
+
+
+## Graphing expansion — multi-function plotting (2026-12-11)
+- Graphing mode now accepts up to five independent x-based functions, one per line (or separated by semicolons), and plots them together with distinct line colors and a legend.
+- Automatic Y scaling considers all plotted series together; manual X/Y bounds and DEG/RAD remain supported.
+- Safe sampling continues to use the strict offline expression parser and does not execute arbitrary code.
+- Automated verification and Android debug CI are pending. Multi-function plotting is source-implemented but has not yet been visually verified on a physical device.
