@@ -98,3 +98,11 @@
 - Artifact: `CALC-v0.1.160-debug`; extracted APK size 6,702,103 bytes; SHA-256 `984afedc49cd09fb55d18cec0af870e37b24a5d91fdbc8649d13b04147da590d`.
 - Workflow verified the generated Android manifest application label as CALC; the APK resource table contains the CALC string.
 - Not verified: full binary manifest decoding, installation/update on the user's device, black/white visual rendering, voice recognition, speech playback, or physical haptic response.
+
+
+## User-reported defects and corrective batch — 2026-12-11 17:19 UTC
+- User reports Android install UI still shows `ChatGPT` beneath/alongside the app name. The APK controls the application label (`CALC`); Android's "installed from" / installer-source attribution is supplied by the installing host package and cannot be renamed from inside an APK. The in-app Settings Studio now displays the full brand signature `BFB.AI` / `Built For Benefits`. Need a screenshot of the exact install screen if the word ChatGPT is not the installer-source attribution.
+- User reports Android Back exits CALC instead of navigating back. Added native OnBackPressedDispatcher interception and a JS navigation handler: close Settings first, stop active microphone/speech, return from non-standard tabs to the calculator, and only then allow app exit.
+- User reports Settings Studio controls stopped responding. Added safer opening with visible error reporting, explicit pointer/touch interaction on the settings sheet, and regression coverage. Physical verification still pending.
+- User reports spoken output sounds musical/repetitive and recording remains imperfect. Reworked native TTS to serialize utterances, stop previous output, use speech audio attributes, prefer a matching installed voice, and resolve only after utterance completion. Recognition still requires user-side symptom details and physical testing.
+- No new APK has been delivered for this batch yet; build and regression status pending.
