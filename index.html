@@ -134,6 +134,7 @@ header{display:flex;gap:8px;align-items:center}
   </section>
 </main>
 
+<script src="expression-engine.js"></script>
 <script src="smart-tools.js"></script>
 <script>
 (function(){
@@ -158,40 +159,7 @@ function nm(s){var q=s.split('|');return q.length<2?s:q[S.lang==='ar'?0:1]}
 var tt;function toast(m,ms){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},ms||2200)}
 
 /* ---------- Expression engine (no eval) ---------- */
-function rad(x){return S.deg?x*Math.PI/180:x}
-function deg(x){return S.deg?x*180/Math.PI:x}
-function fact(n){if(n<0||n>170||n%1!==0)throw 0;var r=1;for(var i=2;i<=n;i++)r*=i;return r}
-var FN={
- sin:function(x){return Math.sin(rad(x))},cos:function(x){return Math.cos(rad(x))},
- tan:function(x){if(Math.abs(Math.cos(rad(x)))<1e-12)throw 0;return Math.tan(rad(x))},
- asin:function(x){return deg(Math.asin(x))},acos:function(x){return deg(Math.acos(x))},atan:function(x){return deg(Math.atan(x))},
- ln:function(x){if(x<=0)throw 0;return Math.log(x)},log:function(x){if(x<=0)throw 0;return Math.log10(x)},
- '√':function(x){if(x<0)throw 0;return Math.sqrt(x)}
-};
-var TOK=/\d+\.\d*|\.\d+|\d+|asin|acos|atan|sin|cos|tan|ln|log|√|π|e|[+\-−×÷^()!%]/g;
-function calc(str){
-  var tk=str.match(TOK)||[];
-  if(tk.join('').length!==str.length)throw 0;
-  var p=0;
-  function pk(){return tk[p]}
-  function expr(){var v=term();while(pk()==='+'||pk()==='−'||pk()==='-'){var o=tk[p++],s=p,b=term();if(p-s===2&&tk[p-1]==='%')b=v*b;v=o==='+'?v+b:v-b}return v}
-  function term(){var v=unary();for(;;){var k=pk();
-    if(k==='×'){p++;v*=unary()}
-    else if(k==='÷'){p++;var d=unary();if(d===0)throw 0;v/=d}
-    else if(k!==undefined&&(/^[\d.]/.test(k)||k==='('||k==='π'||k==='e'||FN[k])){v*=unary()}
-    else break}return v}
-  function unary(){var k=pk();if(k==='−'||k==='-'){p++;return -unary()}if(k==='+'){p++;return unary()}return pw()}
-  function pw(){var b=post();if(pk()==='^'){p++;return Math.pow(b,unary())}return b}
-  function post(){var v=prim();for(;;){if(pk()==='!'){p++;v=fact(v)}else if(pk()==='%'){p++;v/=100}else break}return v}
-  function prim(){var k=tk[p++];if(k===undefined)throw 0;
-    if(/^[\d.]/.test(k))return parseFloat(k);
-    if(k==='π')return Math.PI;if(k==='e')return Math.E;
-    if(k==='('){var v=expr();if(pk()===')')p++;return v}
-    if(FN[k]){if(pk()!=='(')throw 0;p++;var a=expr();if(pk()===')')p++;return FN[k](a)}
-    throw 0}
-  var r=expr();if(p<tk.length||!isFinite(r))throw 0;
-  if(Math.abs(r)<1e-12)r=0;return r;
-}
+function calc(str){return window.CalcExpressionEngine.evaluate(str,{degrees:S.deg})}
 function raw(n){return String(parseFloat(n.toPrecision(12)))}
 function show(n){var s=raw(n);if(/e/.test(s))return s;var q=s.split('.'),neg=q[0][0]==='-';if(neg)q[0]=q[0].slice(1);q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+q.join('.')}
 function toExpr(s){return s.replace(/e\+?(-?\d+)/,function(m,x){return'×10^('+x.replace('-','−')+')'}).replace('-','−')}
