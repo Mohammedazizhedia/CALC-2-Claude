@@ -77,10 +77,13 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                     }
                 }
                 @Override public void onError(int error) {
-                    if (Build.VERSION.SDK_INT < 34 && localeAttempt < fallbackLocales.length - 1
+                    int maxAttempts = Build.VERSION.SDK_INT >= 34 ? fallbackLocales.length + 1 : fallbackLocales.length;
+                    if (localeAttempt + 1 < maxAttempts
                         && (error == SpeechRecognizer.ERROR_NO_MATCH
                             || error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED
-                            || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)) {
+                            || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+                            || error == SpeechRecognizer.ERROR_NETWORK
+                            || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT)) {
                         localeAttempt++;
                         launchRecognitionAttempt();
                         return;
@@ -91,9 +94,14 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                     ArrayList<String> matches = results == null ? null :
                         results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     if (matches != null) for (String match : matches) {
-                        if (match != null && !collectedMatches.contains(match)) collectedMatches.add(match);
+                        if (match != null && !match.trim().isEmpty() && !collectedMatches.contains(match)) collectedMatches.add(match);
                     }
-                    if (Build.VERSION.SDK_INT < 34 && localeAttempt < fallbackLocales.length - 1) {
+                    if (!collectedMatches.isEmpty()) {
+                        finishRecognition(0);
+                        return;
+                    }
+                    int maxAttempts = Build.VERSION.SDK_INT >= 34 ? fallbackLocales.length + 1 : fallbackLocales.length;
+                    if (localeAttempt + 1 < maxAttempts) {
                         localeAttempt++;
                         launchRecognitionAttempt();
                         return;
@@ -106,7 +114,7 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
             intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-            if (Build.VERSION.SDK_INT >= 34) {
+            if (Build.VERSION.SDK_INT >= 34 && localeAttempt == 0) {
                 intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
                 intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, RecognizerIntent.LANGUAGE_SWITCH_BALANCED);
                 intent.putStringArrayListExtra(
@@ -114,7 +122,8 @@ public class BilingualSpeechRecognitionPlugin extends Plugin {
                     new ArrayList<>(Arrays.asList("ar-EG", "en-US"))
                 );
             } else {
-                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, fallbackLocales[localeAttempt]);
+                int localeIndex = Build.VERSION.SDK_INT >= 34 ? localeAttempt - 1 : localeAttempt;
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, fallbackLocales[Math.max(0, localeIndex)]);
             }
             recognizer.startListening(intent);
         } catch (Exception error) {
