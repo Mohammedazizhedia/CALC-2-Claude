@@ -46,3 +46,10 @@
 - Fixed spoken trigonometric phrases so the generated expressions are accepted by the calculator engine; added direct evaluation tests.
 - Recovered and retained the previously approved launcher icon from `icon.svg`; the run 114 APK was inspected and confirmed to contain this design.
 - Build runs 112 and 113 caught two regression-test defects, both corrected. Run 114 passed all 46 JavaScript tests and Android `assembleDebug`; the APK artifact was downloaded and its launcher icon verified.
+
+
+## 2026-12-11 — Stable debug updates
+- Added a persistent DEBUG-only Android signing keystore for GitHub Actions, replacing ephemeral per-run debug certificates.
+- Android CI builds now receive monotonically increasing `versionCode` values based on the GitHub Actions run number and a matching `0.1.<run>` version name.
+- First transition from earlier ephemeral-signed APKs may require one uninstall/reinstall; app-local data may be cleared. This migration risk is documented and must be addressed before asking the user to replace an installation containing valuable data.
+- Run 118 is validating the new workflow.
