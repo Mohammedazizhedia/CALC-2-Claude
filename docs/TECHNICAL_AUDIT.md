@@ -156,3 +156,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Regression coverage was added. Workflow 263 completed successfully: JS tests, Android debug build, and both artifact uploads passed.
 - Artifact `CALC-v0.1.263-debug`: 6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`.
 - Actual TalkBack announcements and physical device behavior remain NOT_TESTED.
+
+## Scientific keypad accessibility — Workflow 265 (2026-12-11)
+- Extended the localized `keyName(v)` mapping with Arabic and English accessible labels for trigonometric/inverse-trigonometric functions, parentheses, π, Euler's constant, natural/common logarithms, square root, square/power, factorial, reciprocal, and exponential keys.
+- Unmapped keys continue to use the original key value as fallback.
+- Added regression assertions for representative localized labels and fallback behavior.
+- Workflow 265 (`48899471063`) passed the JavaScript regression suite, Android debug build, and both artifact upload steps.
+- Uploaded debug artifact `CALC-v0.1.265-debug`, 6,071,785 bytes; archive digest `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552`.
+- This is CI/source verification only. TalkBack pronunciation, focus traversal, and real-device behavior remain NOT_TESTED.
