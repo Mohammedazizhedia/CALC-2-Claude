@@ -131,3 +131,10 @@
 - This guard reduces accidental wrong calculations but does not prove improved speech-to-text accuracy. Device testing in Arabic and English is still NOT_TESTED.
 - Android CI continues to use the fixed debug keystore file debug-signing.keystore.b64 decoded to $HOME/.android/debug.keystore before assembleDebug. This is a stable debug signing identity in the workflow, not a release signing key. A previously installed APK signed with a different certificate may require one final uninstall before migrating to this stable identity; subsequent builds using this same key should update in place.
 - Security follow-up: the debug keystore is currently tracked in a public repository. Do not rotate it casually because that breaks update compatibility. Move it to a protected GitHub Actions Secret in a controlled migration; the available GitHub connection cannot create repository Actions secrets, so this cannot be completed from the current integration.
+
+
+## Graphing and device-inspired skins — 2026-12-11
+- Added persistent CALC / iPhone-inspired / Samsung One UI-inspired interface skin selection. Skins affect presentation only and remain independent of the user's appearance mode, accent, finish, font, and calculator behavior.
+- Added a dedicated Graphing mode with safe offline sampling through the existing strict expression parser (no eval), support for x-based functions and implicit multiplication, configurable X/Y ranges, automatic Y scaling, and DEG/RAD angle selection.
+- Graphing supports expressions such as x^2, sin(x), and 2x+1. This first graphing foundation plots a single function; derivatives, roots, intersections, inequalities, parametric/polar plots, and multi-function overlays are not included in this batch.
+- Regression tests and Android debug build are triggered by the source commit. Physical-device visual verification remains NOT_TESTED until exercised on Android hardware.
