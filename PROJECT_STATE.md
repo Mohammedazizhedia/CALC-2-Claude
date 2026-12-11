@@ -115,3 +115,9 @@
 - The installer-source label `ChatGPT` shown by Android beneath CALC is not the app signature and is controlled by the host installer package; an APK cannot rewrite it.
 - Run 170 (`c59bba3da545eb4d9c69df4b2ded99fdbfe6551c`) succeeded and produced `CALC-v0.1.170-debug`; this build predates the final `BFB.Ai` casing correction.
 - User clarified microphone recognition is intermittent: speech is captured, but transcription accuracy is inconsistent. Recognition-quality tuning remains open; do not treat this as a microphone permission or total capture failure.
+
+
+## Recognition accuracy refinement — 2026-12-11 17:30 UTC
+- User clarified the microphone captures speech but transcription quality is intermittent, rather than failing every time.
+- Updated the app recognition flow: when Android returns candidates that the calculator's voice-command parser cannot interpret, it now tries the alternate bilingual recognition path and merges unique candidates before giving up. Valid native commands are accepted immediately to avoid unnecessary duplicate listening.
+- This is a targeted reliability improvement, not proof of improved accuracy on every device or language service. Physical-device tests remain NOT_TESTED.
