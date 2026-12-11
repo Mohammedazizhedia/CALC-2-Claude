@@ -19,7 +19,8 @@
 - [ ] Improve tablet and phone responsive layouts.
 - [ ] Improve accessibility, keyboard support, and screen-reader labels.
 - [ ] Add robust input validation and localized number formatting.
-- [ ] Commit a package lockfile, pin font revisions, and make the Android build fully reproducible. Converter-wide regression tests are now in place.
+- [x] Commit a package lockfile and use `npm ci` with pinned direct Capacitor dependencies. Converter-wide regression tests are in place.
+- [ ] Pin font revisions and verify checksums to complete Android build reproducibility.
 - [ ] Verify voice recognition and spoken-result TTS on actual Android devices.
 
 ## Phase 3 — Consolidation
