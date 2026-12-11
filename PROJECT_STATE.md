@@ -39,9 +39,9 @@
 - Typography/voice transcript adjustments are present; physical-device validation remains outstanding.
 
 ## Build, identity and security status
-- CI config now initializes the Android app display label as `CALC` and packages the APK under a versioned filename `CALC-v0.1.<run>-debug.apk`; this changes naming only, not package identity.
+- CI config now initializes the Android app display label as `CALC`, packages the APK as `CALC-v0.1.<run>-debug.apk`, and injects the matching version into the Settings Studio footer. These changes do not alter package identity.
 - Android application ID remains `com.mohammed.calculator`; do not change without explicit approval.
-- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Verify the built APK metadata and artifact name after the next run.
+- Workflow generates monotonically increasing versionCode/versionName values from the GitHub Actions run number. Run 122 completed successfully and produced `CALC-v0.1.122-debug.apk` inside artifact `CALC-v0.1.122-debug`. The next run includes the new in-app version footer; verify its rendered display and metadata before marking complete.
 - Stable DEBUG signing identity is currently loaded from a repository-tracked Base64 keystore file. Treat this as debug-only and not as a production signing secret. Moving it to GitHub Actions Secrets and any key rotation require a controlled migration; do not rotate or remove it in a way that breaks updates.
 - Physical-device validation on Android phones/tablets remains open. HarmonyOS compatibility has not been demonstrated.
 - Run 118 previously succeeded with Android `assembleDebug`; its APK was not accepted by the user as a valid visual/icon correction.
