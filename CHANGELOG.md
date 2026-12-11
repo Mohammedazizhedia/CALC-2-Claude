@@ -190,3 +190,9 @@
 - Added regression coverage for localized labels and selected state.
 - Workflow 263 passed JavaScript tests, Android debug build, and both artifact uploads.
 - Artifact: `CALC-v0.1.263-debug` (6,071,596 bytes; SHA-256 `db4a7f4688e1f283d07d493cbdc15925741fb64fc82a54933b3d5b5cc0f2aa62`). TalkBack/device verification remains outstanding.
+
+## 2026-12-11 — Scientific keypad accessibility (Workflow 265)
+- Added Arabic and English accessible names for scientific keypad functions, including trig/inverse trig, constants, grouping symbols, logarithms, square root, powers, factorial, reciprocal and exponential functions.
+- Preserved raw-key fallback for unmapped keys and added regression coverage.
+- Workflow 265 passed JavaScript tests, Android debug build, and artifact uploads. Artifact: `CALC-v0.1.265-debug` (6,071,785 bytes); archive digest `sha256:cceebf08851ead48455fa908082253cddc0d69734d5b930a4d8448e3bc644552`.
+- Physical TalkBack and device-level validation remain outstanding.
