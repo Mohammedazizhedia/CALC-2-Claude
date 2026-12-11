@@ -182,3 +182,11 @@
 - Updated regression tests to inspect the combined shell/application source and added a syntax/load-order check for the external application script.
 - GitHub Actions run 232: JavaScript regression suite passed; Android debug build was still running at the time of this state update. Do not call the APK build successful until the run completes.
 - `main` remains source-identical for the six affected test files; all feature work is on `feature/smart-tools-foundation`.
+
+
+## CSS extraction — 2026-12-11
+- Extracted the complete 36,188-character embedded style block verbatim into `styles.css`; `index.html` now links it as an external stylesheet and contains no inline style block.
+- Kept the CSS rule order, responsive media queries, design tokens, font-face declarations, and relative font URLs unchanged.
+- Updated Android workflow triggers for `*.css` and packages `styles.css` into `www/` beside `index.html` and `app.js`.
+- Updated six HTML/application regression suites to include the extracted CSS source and strengthened the syntax/asset test to verify the stylesheet link and key CSS declarations.
+- Awaiting GitHub Actions verification for the CSS extraction; no APK build success is claimed yet.
