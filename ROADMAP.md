@@ -190,3 +190,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Run the full regression suite and Android debug build after cleanup (workflow run 208 succeeded).
 - [ ] Review current npm audit advisories and resolve material findings without unreviewed major-version upgrades.
 - [ ] Perform a follow-up unused-code/dependency review using test and runtime evidence; do not delete feature modules based only on static suspicion.
+
+
+## Application maintainability — 2026-12-11
+- [x] Extract the large inline application IIFE into a dedicated `app.js` file while preserving classic-script execution and engine load order.
+- [x] Update Android packaging to include the extracted application script.
+- [x] Update regression tests to validate the external script, application syntax, and existing behavior references.
+- [x] JavaScript regression suite passed in GitHub Actions run 232.
+- [ ] Confirm Android debug build and artifact upload for run 232.
+- [ ] Consider CSS extraction as a separate, independently tested follow-up; preserve cascade order and responsive overrides.
