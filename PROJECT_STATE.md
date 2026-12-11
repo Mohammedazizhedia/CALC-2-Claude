@@ -159,3 +159,13 @@
 - Updated the responsive presentation layer only: wider tablet canvas, larger display and typography, compact keypad styling, and a dedicated landscape split layout that gives the display its own large column while keeping the keypad organized beside it.
 - Portrait tablets retain a larger result panel above a denser keypad. Calculation/parser behavior, voice flows, graph engine, navigation actions, and persisted settings are not intentionally changed.
 - Automated tests/build and physical tablet verification are pending; do not claim the new appearance is validated until the new APK is installed and checked in portrait and landscape.
+
+
+## Repository cleanup and latest verified build — 2026-12-11 20:00 UTC
+- Active branch remains `feature/smart-tools-foundation`; `main` remains untouched.
+- Removed the obsolete root `build-apk.yml`; `.github/workflows/build-apk.yml` is now the only Android APK build workflow.
+- Hardened `.gitignore` for local environment files, signing material, generated APK/AAB/class/log files, local Gradle properties, and IDE state. CI-generated `www/`, `android/`, and `assets/` remain excluded from source control.
+- Recursive branch-tree inspection found no committed APK or signing-keystore file; the active workflow obtains signing material from protected Actions secrets.
+- Latest verified build before this cleanup: workflow run 206, commit `5aad67412108a2e0ef14a8f13765b28934de25a7`, successful JavaScript regression suite and Android debug build; artifact `CALC-v0.1.206-debug`. The APK was downloaded and delivered separately. The cleanup changes have not yet been built.
+- Dependency audit is not yet certified clean: the workflow logs npm audit findings but intentionally does not fail on them. Review current advisory details before applying potentially breaking dependency updates.
+- Physical-device verification and user acceptance of the tablet redesign remain NOT_TESTED.
