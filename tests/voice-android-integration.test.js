@@ -14,6 +14,12 @@ test('voice parser is loaded and recognition is independent from app language',(
   assert.match(html,/locales=\['ar-EG','en-US'\]/);
   assert.match(html,/recognizeFallback/);
 });
+test('unusable native transcripts trigger alternate-language recognition and merge candidates',()=>{
+  assert.match(html,/function hasParsedVoiceCommand\(matches\)/);
+  assert.match(html,/if\(hasParsedVoiceCommand\(nativeMatches\)\)return nativeMatches/);
+  assert.match(html,/return recognizeFallback\(\)\.then\(function\(fallbackMatches\)/);
+  assert.match(html,/combined\.indexOf\(match\)<0\)combined\.push\(match\)/);
+});
 test('recognized complete expressions are evaluated immediately',()=>{
   assert.match(html,/calc\(command\.expression\)/);
   assert.match(html,/S\.expr=command\.expression;S\.done=false;preview\(\);act\('eq'\)/);
