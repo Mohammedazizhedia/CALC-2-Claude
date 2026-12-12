@@ -366,3 +366,4 @@
 - Extracted APK: `CALC-v0.1.314-debug.apk`, 5,592,198 bytes. Workflow sets application ID `com.mohammed.calculator`, versionCode `314`, versionName `0.1.314`, and requires protected debug signing secrets. Device installation/runtime and independent APK signature verification remain NOT_TESTED.
 - Build log reports Gradle deprecation warnings for future Gradle 9 compatibility; no build failure.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
+- Exact JavaScript regression totals from the workflow log: **99 tests, 99 passed, 0 failed**.
