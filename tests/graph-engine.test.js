@@ -33,7 +33,6 @@ test('graph engine rejects unsafe, malformed and unbounded requests',()=>{
   assert.throws(()=>Graph.sample('x^2',{xMin:-1e12,xMax:1e12}));
 });
 
-
 test('graph engine finds polynomial and trigonometric roots within the selected range',()=>{
   const polynomial=Graph.findRoots('x^2-4',{xMin:-3,xMax:3,points:600});
   assert.equal(polynomial.roots.length,2);
