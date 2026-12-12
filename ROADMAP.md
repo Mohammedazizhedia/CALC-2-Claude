@@ -43,7 +43,10 @@
 - [x] Apply a scoped navy/teal visual correction to the default CALC dark skin without changing calculator/domain logic.
 - [x] Add targeted regression assertions for palette, raised key surfaces, active navigation and settings selection.
 - [x] Obtain GitHub Actions run #310; JavaScript regression suite passed.
-- [ ] Complete Android debug build and inspect the resulting APK.
+- [x] Complete Android debug build in Actions run #310.
+- [x] Inspect Debug APK archive and verify embedded navy/teal CSS assets.
+- [ ] Compare rendered app against approved Figma frame on emulator/physical device.
+- [ ] Obtain physical-device confirmation for lock-screen Quick Settings tile behavior.
 - [ ] Inspect the resulting debug APK and compare the rendered screen against the approved Figma frame.
 - [ ] Obtain physical-device confirmation before marking the visual work complete.
  
