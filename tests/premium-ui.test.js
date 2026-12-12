@@ -113,7 +113,8 @@ test('lock-screen Quick Settings launch is declared and uses the system tile lau
   assert.match(tile, /extends TileService/);
   assert.match(workflow, /QS_TILE/);
   assert.match(workflow, /BIND_QUICK_SETTINGS_TILE/);
-  assert.match(tile, /if \(isLocked\(\)\)\s*\{\s*startActivity\(intent\);\s*return;/);\n  assert.match(tile, /startActivityAndCollapse\(pending\)/);
+  assert.match(tile, /if \(isLocked\(\)\)\s*\{\s*startActivity\(intent\);\s*return;/);
+  assert.match(tile, /startActivityAndCollapse\(pending\)/);
   assert.match(tile, /startActivityAndCollapse\(intent\)/);
   assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
   assert.match(workflow, /android:name="\.CalculatorQuickTileService"[\s\S]*?BIND_QUICK_SETTINGS_TILE[\s\S]*?QS_TILE/);
