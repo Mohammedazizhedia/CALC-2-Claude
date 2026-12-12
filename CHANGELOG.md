@@ -264,3 +264,11 @@
 - Fixed voice-control visibility so the setting actually hides/shows the related controls.
 - Changed locked Quick Settings tile behavior to launch the safe Activity directly over keyguard; unlocked launches still collapse Quick Settings.
 - Added regression tests. Device verification and a successful Debug APK build remain pending.
+
+## 2026-12-12 — CALC Debug build 314 verified
+- Corrected the footer branding regression in `index.html` to match the approved `BFB.Ai` and `Built For Benefits` text assertions.
+- Workflow 314 passed the JavaScript regression step, Gradle `assembleDebug`, and artifact uploads. Gradle `:app:validateSigningDebug` also passed using the protected debug signing configuration.
+- Published artifact `CALC-v0.1.314-debug` (ID `16641417921`; ZIP 4,955,266 bytes; SHA-256 `9bc7aa6534c0b5075dbb2de21b936aaf9600d804dc2496313df787e85155e8ba`). Extracted APK size: 5,592,198 bytes.
+- CI build metadata is configured as package `com.mohammed.calculator`, versionCode `314`, versionName `0.1.314`.
+- Physical-device installation/runtime and independent APK signature verification are still pending; CI success is not device validation. Gradle emitted deprecation warnings for Gradle 9 compatibility.
+- Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
