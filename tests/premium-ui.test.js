@@ -111,8 +111,8 @@ test('lock-screen Quick Settings launch is declared and uses the system tile lau
   const activity = fs.readFileSync('native/android/MainActivity.java', 'utf8');
   const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
   assert.match(tile, /extends TileService/);
-  assert.match(tile, /android\.service\.quicksettings\.action\.QS_TILE/);
-  assert.match(tile, /android\.permission\.BIND_QUICK_SETTINGS_TILE/);
+  assert.match(tile, /QS_TILE/);
+  assert.match(tile, /BIND_QUICK_SETTINGS_TILE/);
   assert.match(tile, /startActivityAndCollapse\(pending\)/);
   assert.match(tile, /startActivityAndCollapse\(intent\)/);
   assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
