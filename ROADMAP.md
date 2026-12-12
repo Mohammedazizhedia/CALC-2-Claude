@@ -396,3 +396,4 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Resolve Gradle deprecation warnings before Gradle 9 migration.
 - Artifact ID `16641417921`; archive SHA-256 `9bc7aa6534c0b5075dbb2de21b936aaf9600d804dc2496313df787e85155e8ba`.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
+- Regression result: **99/99 passed** (0 failures), confirmed from the workflow log.
