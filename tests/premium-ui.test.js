@@ -104,3 +104,20 @@ test('approved violet prism icon is the only packaged CALC brand source', () => 
   assert.match(icon, /#C4FF38/);
   assert.doesNotMatch(icon, /#091426|#39E6CF|#EBCB91/);
 });
+
+
+test('lock-screen Quick Settings launch is declared and uses the system tile launch contract', () => {
+  const tile = fs.readFileSync('native/android/CalculatorQuickTileService.java', 'utf8');
+  const activity = fs.readFileSync('native/android/MainActivity.java', 'utf8');
+  const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
+  assert.match(tile, /extends TileService/);
+  assert.match(tile, /android\.service\.quicksettings\.action\.QS_TILE/);
+  assert.match(tile, /android\.permission\.BIND_QUICK_SETTINGS_TILE/);
+  assert.match(tile, /startActivityAndCollapse\(pending\)/);
+  assert.match(tile, /startActivityAndCollapse\(intent\)/);
+  assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
+  assert.match(workflow, /android:name="\.CalculatorQuickTileService"[\s\S]*?BIND_QUICK_SETTINGS_TILE[\s\S]*?QS_TILE/);
+  assert.match(activity, /setShowWhenLocked\(true\)/);
+  assert.match(activity, /setTurnScreenOn\(true\)/);
+  assert.doesNotMatch(activity, /requestDismissKeyguard|KeyguardManager/);
+});
