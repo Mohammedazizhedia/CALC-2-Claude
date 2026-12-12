@@ -188,3 +188,9 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - `tests/premium-ui.test.js` now asserts the new icon geometry/colors and navigation contract. Workflow 278 JavaScript tests: PASS. Android build/artifact: PENDING at audit time.
 - Known limitation: seven mobile Figma marks were updated and screenshot-checked; the tablet Figma concept mark still shows the prior monogram pending Figma MCP quota availability.
 - Accessibility: existing automated keyboard-focus and touch-target checks remain; TalkBack and physical-device accessibility are NOT_TESTED.
+
+### Workflow 278 build result
+- Workflow 278 completed successfully: test suite 87/87 PASS; Android Build PASS; APK artifact upload PASS.
+- Artifact `CALC-v0.1.278-debug`, ID `16619783585`, archive SHA-256 `aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`.
+- APK was extracted and inspected. Android mipmap launcher resources are present; the xxxhdpi foreground image matches the new navy/teal/amber CALC mark.
+- This validates CI packaging and icon resource generation, not actual installation, app runtime, visual fidelity, TalkBack, or tablet behavior on physical hardware.
