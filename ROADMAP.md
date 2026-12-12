@@ -312,3 +312,13 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Upload debug artifact `CALC-v0.1.270-debug` (6,072,228 bytes; archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`).
 - [ ] Integrate root-finding results into the graph UI after reviewing the existing graph interaction model.
 - [ ] Verify graph UI behavior and accessibility on physical Android phone/tablet.
+
+## Visual identity integration — 2026-12-12
+- [x] Generate distinctive editable CALC vector icon in Figma.
+- [x] Apply new icon to repository launcher source and seven mobile Figma concepts.
+- [x] Integrate branded header, history shortcut, standard/scientific switch, and bottom navigation into app shell.
+- [x] Align default dark/light palette with Figma visual direction.
+- [x] Add regression assertions; JavaScript suite passed in workflow 278.
+- [ ] Verify Android build and downloadable debug APK artifact for workflow 278.
+- [ ] Update tablet concept's brand mark when Figma MCP call quota is available.
+- [ ] Validate rendered layout and interactions on an Android phone and tablet; CI is not device verification.
