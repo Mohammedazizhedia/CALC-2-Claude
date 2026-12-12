@@ -331,7 +331,7 @@ var PAL={
 };
 var AN={default:'أزرق|Blue',teal:'أخضر مزرق|Teal',indigo:'نيلي|Indigo',amber:'كهرماني|Amber',rose:'وردي|Rose',black:'أسود|Black',white:'أبيض|White'};
 var NEU={
- l:{bg:'#F4F7F8',sur:'#FFFFFF',sv:'#EAF0F3',tx:'#142033',mut:'#5D6B7C',line:'#D9E2E8',clbg:'#FCE9EA',cltx:'#A32D3D'},
+ l:{bg:'#F2F5F8',sur:'#FFFFFF',sv:'#E7EDF2',tx:'#101B2A',mut:'#34465B',line:'#C5D0DA',clbg:'#FCE8E8',cltx:'#8F1725'},
  d:{bg:'#09101C',sur:'#121C2E',sv:'#21334D',tx:'#F0F5FC',mut:'#9CADC7',line:'#26364D',clbg:'#432B36',cltx:'#FFC2C8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
 };
 var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
