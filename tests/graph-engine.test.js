@@ -1,47 +1,37 @@
-(function(root){
-  'use strict';
-  function fail(message){throw new Error(message||'Invalid graph request')}
-  function numberLiteral(value){
-    if(!Number.isFinite(value))fail('Invalid X coordinate');
-    if(Math.abs(value)<1e-12)return '0';
-    return value.toFixed(12).replace(/\.?0+$/,'');
-  }
-  function sample(expression,options){
-    options=options||{};
-    var source=String(expression||'').trim();
-    if(!source)fail('Expression is empty');
-    if(source.length>180)fail('Expression is too long');
-    if(!/(^|[^A-Za-z])x([^A-Za-z]|$)/i.test(source))fail('Function must contain x');
-    var xMin=Number(options.xMin===undefined?-10:options.xMin),xMax=Number(options.xMax===undefined?10:options.xMax);
-    if(!Number.isFinite(xMin)||!Number.isFinite(xMax)||xMin>=xMax)fail('Invalid X range');
-    if(xMax-xMin>1e9)fail('X range is too wide');
-    var count=Math.max(100,Math.min(1000,Math.floor(Number(options.points)||600)));
-    var evaluator=root.CalcExpressionEngine;
-    if(!evaluator||typeof evaluator.evaluate!=='function')fail('Expression engine unavailable');
-    var points=[],validCount=0;
-    for(var i=0;i<=count;i++){
-      var x=xMin+(xMax-xMin)*i/count,y=null;
-      try{
-        var literal=numberLiteral(x);
-        var expressionAtX=source.replace(/(^|[^A-Za-z])x([^A-Za-z]|$)/gi,function(_,before,after){return before+'('+literal+')'+after});
-        var value=evaluator.evaluate(expressionAtX,{degrees:options.degrees!==false});
-        if(Number.isFinite(value)&&Math.abs(value)<1e100){y=value;validCount++}
-      }catch(error){}
-      points.push(y===null?null:{x:x,y:y});
-    }
-    if(!validCount)fail('No valid samples in the selected range');
-    return {expression:source,xMin:xMin,xMax:xMax,points:points,validCount:validCount};
-  }
-  function sampleMany(expressions,options){
-    var source=String(expressions||'').split(/[\n;]+/).map(function(x){return x.trim()}).filter(Boolean);
-    if(!source.length)fail('Enter at least one function');
-    if(source.length>5)fail('A maximum of five functions can be plotted together');
-    return source.map(function(expression){return sample(expression,options)});
-  }
-  var api={sample:sample,sampleMany:sampleMany};
-  if(typeof module!=='undefined'&&module.exports)module.exports=api;
-  root.CalcGraphEngine=api;
-})(typeof window!=='undefined'?window:globalThis);
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const Expression=require('../expression-engine');
+global.CalcExpressionEngine=Expression;
+const Graph=require('../graph-engine');
+
+test('graph engine safely samples polynomial and implicit multiplication functions',()=>{
+  const square=Graph.sample('x^2',{xMin:-2,xMax:2,points:100});
+  assert.equal(square.points.length,101);
+  assert.ok(square.points.some(p=>p&&Math.abs(p.x)<1e-10&&Math.abs(p.y)<1e-10));
+  const linear=Graph.sample('2x+1',{xMin:-1,xMax:1,points:100});
+  assert.ok(linear.points.some(p=>p&&Math.abs(p.x)<1e-10&&Math.abs(p.y-1)<1e-10));
+});
+test('graph engine respects angle mode and isolates undefined samples',()=>{
+  const degrees=Graph.sample('sin(x)',{xMin:0,xMax:180,points:180,degrees:true});
+  const radians=Graph.sample('sin(x)',{xMin:0,xMax:Math.PI,points:180,degrees:false});
+  assert.ok(Math.abs(degrees.points[90].y-1)<1e-9);
+  assert.ok(Math.abs(radians.points[90].y-1)<1e-9);
+  const tangent=Graph.sample('tan(x)',{xMin:80,xMax:100,points:200,degrees:true});
+  assert.ok(tangent.points.some(p=>p===null));
+});
+test('graph engine plots multiple functions together and limits plot count',()=>{
+  const plots=Graph.sampleMany('x^2\nsin(x)\n2x+1',{xMin:-2,xMax:2,points:100});
+  assert.equal(plots.length,3);
+  assert.deepEqual(plots.map(p=>p.expression),['x^2','sin(x)','2x+1']);
+  assert.throws(()=>Graph.sampleMany('x\nx^2\nsin(x)\ncos(x)\ntan(x)\n2x'));
+  assert.throws(()=>Graph.sampleMany('x^2; sin(1)'));
+});
+test('graph engine rejects unsafe, malformed and unbounded requests',()=>{
+  assert.throws(()=>Graph.sample('x;alert(1)'));
+  assert.throws(()=>Graph.sample('sin(1)'));
+  assert.throws(()=>Graph.sample('x^2',{xMin:5,xMax:5}));
+  assert.throws(()=>Graph.sample('x^2',{xMin:-1e12,xMax:1e12}));
+});
 
 
 test('graph engine finds polynomial and trigonometric roots within the selected range',()=>{
