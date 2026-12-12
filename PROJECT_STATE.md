@@ -310,3 +310,13 @@
 - Debug APK artifact: `CALC-v0.1.278-debug`, artifact ID `16619783585`, 4,707,549 bytes ZIP; archive digest `sha256:aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`.
 - Downloaded and extracted APK: `/mnt/data/calc278/CALC-v0.1.278-debug.apk` (5,325,414 bytes). APK archive contains Android launcher mipmap resources; extracted xxxhdpi foreground icon visually matches the new CALC vector mark.
 - Installation and runtime validation on user devices remain NOT_TESTED.
+
+### Responsive UI repair — workflow 281 (2026-12-12)
+- Commit: `9add0eab1979a1c86be695ff3d4c1a80007cd7d7`.
+- Corrected viewport sizing so the calculator screen, standard/scientific key grids, and bottom navigation share the available height; navigation is in normal flex flow rather than fixed over the keypad.
+- Removed the redundant pseudo-header; compacted header and display on short viewports; added landscape tablet layout.
+- Settings sheet now has bounded viewport height, internal scrolling, sticky settings header, and compact row spacing.
+- Added `icon.svg` to the Capacitor web asset copy step so the app header's brand image resolves.
+- Workflow 281: JavaScript regression suite PASS; Android Build PASS; APK and package-lock artifact uploads PASS.
+- Debug APK artifact `CALC-v0.1.281-debug`, ID `16619819789`, ZIP 4,710,191 bytes; extracted APK `/mnt/data/calc281/CALC-v0.1.281-debug.apk`, 5,327,346 bytes.
+- APK archive inspection confirms `assets/public/icon.svg` and Android launcher mipmap resources are packaged. Device installation, settings persistence interaction, and actual viewport rendering remain NOT_TESTED.
