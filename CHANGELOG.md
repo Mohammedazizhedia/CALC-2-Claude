@@ -238,3 +238,8 @@
 - Strengthened light-mode neutral text/surface tokens and explicit result/help/history text colors across screens.
 - Added Activity-level show-over-keyguard and turn-screen-on behavior without programmatically dismissing the secure keyguard; build verifies manifest attributes.
 - Workflow 291 JavaScript regression suite passed; Android build pending, so no new APK is declared yet. Physical device test remains outstanding.
+
+## 2026-12-12 — Approved prism icon packaging fix
+- User approved the new violet prism CALC identity as the official icon.
+- Fixed PNG signature validation in the Android asset-generation workflow and added regression coverage for the approved palette.
+- A new debug APK for this icon is not yet confirmed; previous v0.1.291 artifact predates this final icon approval.
