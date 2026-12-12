@@ -43,7 +43,7 @@
 - Kept the correction scoped to `data-skin="calc"` + dark appearance so the optional iPhone/Samsung skins and Light/Black/White palettes remain independent.
 - Files changed: `styles.css` and `tests/premium-ui.test.js`. No calculation, history, converter, voice, Smart Tools, package ID, Android signing, or native behavior files changed.
 - Source commits: visual CSS `82193f759a667348a44a80dacabace36985c65b5`; visual regression assertions `956ff16f396266e5d810b4acee0f8c43a8e16deb`.
-- Verification: source writes confirmed on `feature/smart-tools-foundation`; GitHub Actions run not yet observed for the latest commit. Automated test execution, Android debug build, APK inspection, and physical-device rendering remain NOT_VERIFIED. Do not deliver an APK until those checks pass.
+- Verification: GitHub Actions run #310 is attached to source/test commit `956ff16f396266e5d810b4acee0f8c43a8e16deb`; the JavaScript regression-suite step completed successfully. Android debug build is still IN_PROGRESS at the latest check. APK inspection and physical-device rendering remain NOT_VERIFIED. Do not deliver an APK until build completion and artifact inspection.
  
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
