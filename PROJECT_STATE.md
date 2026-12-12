@@ -328,3 +328,10 @@
 - `native/android/MainActivity.java`: enables `setShowWhenLocked(true)` and `setTurnScreenOn(true)` on API 27+, with legacy window flags on older devices. It deliberately does not call `requestDismissKeyguard`; the phone remains locked. Workflow validates matching activity manifest attributes. Quick Settings tile remains the system-authorized launch route.
 - Regression suite on workflow 291: PASS. Android build is still running; no APK artifact is confirmed yet. Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48986819528
 - Physical-device validation is still required, especially secure lock-screen interaction and OEM Quick Settings policy. Android may require enabling Quick Settings access from lock screen in device settings.
+
+### Approved CALC prism icon and final packaging correction — 2026-12-12
+- User explicitly approved the new violet prism launcher identity. `icon.svg` is the canonical source and Capacitor Assets generates Android launcher resources from it.
+- The initial PNG verification failed because the workflow compared a literal escaped string instead of the PNG signature bytes. Fixed to compare `bytes.fromhex('89504e470d0a1a0a')`; the generated image itself was produced by Sharp as a 1024x1024 PNG.
+- Regression tests now assert the approved violet/graphite/lime palette and reject the previous icon palette.
+- Commit with corrected workflow: `b2a3f930111b5df17c1bc1635d3015389a4be489`; regression test commit: `e204c8e101e022c7b55c97481fc82e3af87fd765`.
+- No APK for the approved icon is confirmed yet. The latest workflow run lookup has not returned a run for the corrected commit. Do not distribute the older v0.1.291 artifact as the approved-icon build.
