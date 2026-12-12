@@ -243,3 +243,8 @@
 - User approved the new violet prism CALC identity as the official icon.
 - Fixed PNG signature validation in the Android asset-generation workflow and added regression coverage for the approved palette.
 - A new debug APK for this icon is not yet confirmed; previous v0.1.291 artifact predates this final icon approval.
+
+
+## 2026-12-12 — Lock-screen launch regression coverage
+- Added automated coverage for the existing secure Quick Settings tile launch wiring and lock-screen Activity flags.
+- No keyguard dismissal is requested; lock-screen use still requires device/OEM verification.
