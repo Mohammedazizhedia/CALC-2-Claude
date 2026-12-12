@@ -866,3 +866,9 @@ body[data-skin="calc"][data-t="light"] :is(button,input,select,textarea):focus-v
 @media(prefers-reduced-motion:reduce){
   body[data-skin="calc"][data-t="light"] .k{transition:none}
 }
+
+/* Settings signature hierarchy: product/version first, brand second, tagline third. */
+.app-version{width:100%;text-align:center;align-items:center;justify-content:center;gap:5px}
+.app-product{order:0;font-size:.82rem;font-weight:750;letter-spacing:.025em;color:var(--tx);direction:ltr}
+.bfb-signature{order:1;font-size:1.08rem;font-weight:850;letter-spacing:.055em}
+.bfb-tagline{order:2;font-size:.72rem;font-weight:600;letter-spacing:.025em;text-align:center;direction:ltr}
