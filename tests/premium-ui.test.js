@@ -27,10 +27,12 @@ test('the calculator uses a flat, readable visual baseline without 3D depth cont
 
 test('the Figma-generated CALC vector launcher icon uses the approved new brand geometry', () => {
   assert.match(icon, /<svg width="1024" height="1024"/);
-  assert.match(icon, /#091426/);
-  assert.match(icon, /#39E6CF/);
-  assert.match(icon, /#EBCB91/);
-  assert.match(icon, /stroke-linecap="round"/);
+  assert.match(icon, /#191A23/);
+  assert.match(icon, /#090B12/);
+  assert.match(icon, /#8C69DD/);
+  assert.match(icon, /#C4FF38/);
+  assert.match(icon, /<linearGradient/);
+  assert.match(icon, /clipPath/);
 });
 
 test('the Figma calculator layout exposes brand, mode switch and section navigation', () => {
