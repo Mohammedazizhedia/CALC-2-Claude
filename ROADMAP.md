@@ -329,3 +329,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Extracted APK and visually checked generated Android launcher foreground resource against the Figma icon.
 - [ ] User device installation and runtime validation.
 - [ ] Update tablet Figma concept brand mark when Figma MCP quota is available.
+
+## Responsive UI repair — 2026-12-12
+- [x] Reflow bottom navigation into normal layout so it no longer overlays keypad rows.
+- [x] Fit standard/scientific key grids into remaining viewport height.
+- [x] Compact header and display for short screens; remove redundant pseudo-header.
+- [x] Make settings sheet viewport-bounded and internally scrollable.
+- [x] Package `icon.svg` in the Capacitor web assets.
+- [x] Workflow 281 tests, Android build, and artifact uploads succeeded; APK extracted and inspected.
+- [ ] Install Build 281 on phone/tablet and validate portrait/landscape, settings interactions, and visual layout.
