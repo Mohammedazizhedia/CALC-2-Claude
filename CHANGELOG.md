@@ -272,3 +272,4 @@
 - CI build metadata is configured as package `com.mohammed.calculator`, versionCode `314`, versionName `0.1.314`.
 - Physical-device installation/runtime and independent APK signature verification are still pending; CI success is not device validation. Gradle emitted deprecation warnings for Gradle 9 compatibility.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
+- Exact JavaScript regression result: **99 tests passed, 0 failed**.
