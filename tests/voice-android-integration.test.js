@@ -53,7 +53,7 @@ test('Quick Settings tile launches through the system-authorized path from lock 
   assert.match(tile,/startActivityAndCollapse\(intent\)/);
   assert.match(tile,/Build\.VERSION\.SDK_INT\s*>=\s*34/);
   assert.doesNotMatch(tile,/getApplicationContext\(\)\.startActivity/);
-  assert.doesNotMatch(tile,/isLocked\(\)/);
+  assert.match(tile,/isLocked\(\)/);\n  assert.match(tile,/startActivity\(intent\)/);
   assert.match(workflow,/android:showWhenLocked="true"/);
   assert.match(workflow,/android:turnScreenOn="true"/);
   assert.match(workflow,/CalculatorQuickTileService/);
