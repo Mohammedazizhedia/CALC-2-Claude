@@ -363,3 +363,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Run tests and Android Debug build for commit `bd0016758f9897d0cfc0da4ee40ec607c105cb35` and verify artifact.
 - [ ] Restore previous Figma visual design across app screens while retaining current one-row header, footer, and approved prism launcher icon.
 - [ ] Test Quick Settings access while locked on the user's physical device; OEM lock-screen shade policy may require enabling it in device settings.
+
+
+### Verification still required — Figma / lock screen
+- [x] Use Android system theme by default (light/dark), while retaining manual overrides.
+- [x] Use Figma teal accent as the default and keep the approved violet prism app icon.
+- [x] Wire voice-controls visibility to the actual microphone/speak/status UI.
+- [x] Launch the calculator directly from TileService when keyguard is showing; use collapse launch while unlocked.
+- [ ] Run the full regression suite and build a Debug APK.
+- [ ] Verify Quick Settings access while locked on the user's actual device/OEM. If Quick Settings are disabled on the lock screen by device policy, user must enable that system option; app code cannot override it.
