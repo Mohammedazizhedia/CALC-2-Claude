@@ -384,3 +384,15 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Launch the calculator directly from TileService when keyguard is showing; use collapse launch while unlocked.
 - [ ] Run the full regression suite and build a Debug APK.
 - [ ] Verify Quick Settings access while locked on the user's actual device/OEM. If Quick Settings are disabled on the lock screen by device policy, user must enable that system option; app code cannot override it.
+
+## Build 314 — verified CI Debug package (2026-12-12)
+- [x] Fix footer brand text regression (`BFB.Ai` and `Built For Benefits`) in `index.html`.
+- [x] JavaScript regression step passed in workflow 314.
+- [x] Android `assembleDebug` and Gradle debug signing validation passed.
+- [x] Upload and extract `CALC-v0.1.314-debug.apk` (5,592,198 bytes; artifact ZIP 4,955,266 bytes).
+- [x] Confirm workflow metadata configures package `com.mohammed.calculator`, versionCode `314`, and versionName `0.1.314`.
+- [ ] Install on target Android device and exercise core calculator, scientific, tools, history, settings, voice, and lock-screen flows.
+- [ ] Independently verify APK signature and inspect runtime behavior on phone/tablet.
+- [ ] Resolve Gradle deprecation warnings before Gradle 9 migration.
+- Artifact ID `16641417921`; archive SHA-256 `9bc7aa6534c0b5075dbb2de21b936aaf9600d804dc2496313df787e85155e8ba`.
+- Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
