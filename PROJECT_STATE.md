@@ -342,3 +342,11 @@
 - Added regression assertions for TileService registration, permission/action, API-specific launch paths, and non-dismissal of keyguard. Test commit: `bd0016758f9897d0cfc0da4ee40ec607c105cb35`.
 - Device verification remains required. The OEM/device must permit Quick Settings while locked; CALC cannot override a device policy that hides or disables the shade on the lock screen.
 - The requested restoration of the previous Figma visual design has not yet been ported to the app. Preserve the current one-row header, footer, and approved violet prism launcher icon during that work.
+
+
+## 2026-12-12 — Figma defaults, settings persistence, and lock-screen launch correction
+- Figma calculator frame `3:23` remains the visual reference; retain the current brand/header/footer structure and approved violet prism launcher icon.
+- Default appearance is now `system`, following Android's light/dark preference; the default accent is the Figma teal palette rather than amber. Explicit light/dark choices remain available.
+- The voice-controls preference now hides the microphone, speak action, and voice-status row together.
+- Quick Settings tile now checks `TileService.isLocked()`; while keyguard is showing it launches the safe calculator Activity directly from the TileService, as Android guidance specifies. On an unlocked device it retains the API-appropriate collapse launch.
+- Automated regression coverage added for these behaviors. Physical-device lock-screen verification and the resulting Debug APK are still pending; do not claim lock-screen success until tested on the target device.
