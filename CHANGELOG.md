@@ -210,3 +210,10 @@
 - Workflow 270 passed JavaScript regression tests, Android debug build, and both artifact uploads. Initial Android dependency resolution was temporarily rate-limited by Maven Central (HTTP 429); the failed job retry passed.
 - Artifact: `CALC-v0.1.270-debug` (6,072,228 bytes); archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
 - Engine API only: visible graph-UI integration and physical-device validation remain pending.
+
+## 2026-12-12 — CALC Figma identity and UI integration
+- Created a new editable vector app icon in Figma and replaced `icon.svg` with the Figma-exported geometry.
+- Updated the seven mobile screen brand marks in the Figma concept file; tablet brand mark follow-up remains open due to the Figma MCP Starter-plan call limit.
+- Integrated a branded app header, history shortcut, standard/scientific switch, bottom navigation, and Figma-aligned dark/light palette in the app shell.
+- Added regression tests for the icon source and navigation structure. Workflow 278 test suite passed; Android APK build/artifact status is pending verification.
+- No calculation, converter, voice, graph, or Smart Tools engine logic changed.
