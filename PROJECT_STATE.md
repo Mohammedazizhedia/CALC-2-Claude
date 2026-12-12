@@ -301,3 +301,12 @@
 - Integrated the design direction into the app shell: branded header, history shortcut, standard/scientific segmented switch, four-item bottom navigation, updated dark/light CALC palette, and refined keypad/display surfaces. Calculation engines and domain behavior were not changed.
 - Added regression coverage for the Figma icon contract and navigation hierarchy. Workflow 278 JavaScript regression suite passed; Android build is still pending at the time of this update. No APK is claimed until artifact upload is verified.
 - Device screenshot/installation and tablet runtime validation remain NOT_TESTED.
+
+### Visual integration build verification — workflow 278
+- Workflow run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48982763456
+- Run number: 278; head commit `d222b7768cd558b423237ae8b5882a79897d5d99`.
+- JavaScript regression suite: PASS (87 tests, 87 passed).
+- Android Build: PASS; both artifact upload steps: PASS.
+- Debug APK artifact: `CALC-v0.1.278-debug`, artifact ID `16619783585`, 4,707,549 bytes ZIP; archive digest `sha256:aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`.
+- Downloaded and extracted APK: `/mnt/data/calc278/CALC-v0.1.278-debug.apk` (5,325,414 bytes). APK archive contains Android launcher mipmap resources; extracted xxxhdpi foreground icon visually matches the new CALC vector mark.
+- Installation and runtime validation on user devices remain NOT_TESTED.
