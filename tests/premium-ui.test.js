@@ -139,3 +139,13 @@ test('voice-controls preference hides both voice actions and their status row', 
   assert.match(app, /document\.body\.dataset\.voiceControls=S\.voiceControls\?'on':'off'/);
   assert.match(css, /body\[data-voice-controls="off"\] \.mic,[\s\S]*?\.voice-status\{display:none!important\}/);
 });
+
+test('approved CALC dark visual system uses the Figma navy and teal palette, not legacy gold styling', () => {
+  assert.match(css, /body\[data-skin="calc"\]\[data-t="dark"\]\{[\s\S]*?background:/);
+  assert.match(css, /#09101C/);
+  assert.match(css, /#8CE8D4/);
+  assert.match(css, /linear-gradient\(155deg,#263A53/);
+  assert.match(css, /0 5px 0 #0A1422/);
+  assert.match(css, /\.bottom-nav button\.on\{[\s\S]*?rgba\(71,209,196/);
+  assert.match(css, /\.panel \.seg button\.on\{[\s\S]*?background:var\(--ac\)/);
+});
