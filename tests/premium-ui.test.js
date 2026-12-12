@@ -43,3 +43,26 @@ test('the Figma calculator layout exposes brand, mode switch and section navigat
   assert.ok(app.includes("selectMode('history')"));
   assert.ok(app.includes("selectMode('sci')"));
 });
+
+
+test('mobile calculator keeps all scientific and standard key rows above the navigation bar', () => {
+  assert.match(css, /grid-template-rows:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-rows:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.k\{min-height:0;height:100%/);
+  assert.match(css, /bottom-nav\{position:relative;inset:auto/);
+  assert.match(css, /header::before\{content:none!important/);
+});
+
+test('settings sheet remains scrollable within short mobile viewports', () => {
+  assert.match(css, /max-height:calc\(100dvh - env\(safe-area-inset-top,0px\) - 8px\)/);
+  assert.match(css, /overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain/);
+  assert.match(html, /id="settingsClose"/);
+  assert.ok(app.includes("$('set').addEventListener('click',openSettings)"));
+  assert.ok(app.includes("$('settingsClose').addEventListener('click',closeSettings)"));
+});
+
+test('Capacitor web bundle includes the CALC brand icon referenced by the header', () => {
+  const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
+  assert.match(html, /src="icon\.svg"/);
+  assert.match(workflow, /graph-engine\.js icon\.svg www\//);
+});
