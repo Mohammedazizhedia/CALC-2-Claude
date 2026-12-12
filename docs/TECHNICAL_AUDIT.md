@@ -179,3 +179,12 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Workflow 270 passed JavaScript regression tests, Android debug build, and artifact uploads. Initial dependency downloads encountered Maven Central HTTP 429; retrying the failed job completed successfully.
 - Artifact `CALC-v0.1.270-debug`: 6,072,228 bytes; archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
 - Limitation: this confirms engine-level behavior only. It does not prove the feature is exposed in the graph UI or validated on a physical device.
+
+## 2026-12-12 visual integration audit
+- Scope: presentation shell, theme token defaults, icon source, and UI regression assertions only.
+- `icon.svg` now contains the new Figma-generated 1024px vector mark; the existing workflow rasterizes this SVG for Android launcher resources. APK icon resources have not yet been inspected in the current build.
+- `index.html` uses the new brand header, history shortcut, standard/scientific mode controls, and bottom section navigation. `app.js` only wires those controls and updates default palette tokens; calculation engines were not edited.
+- `styles.css` adds responsive Figma-aligned navigation and visual treatments. Need device-level verification for small screens, tablet landscape/portrait, RTL/LTR, and light/dark modes.
+- `tests/premium-ui.test.js` now asserts the new icon geometry/colors and navigation contract. Workflow 278 JavaScript tests: PASS. Android build/artifact: PENDING at audit time.
+- Known limitation: seven mobile Figma marks were updated and screenshot-checked; the tablet Figma concept mark still shows the prior monogram pending Figma MCP quota availability.
+- Accessibility: existing automated keyboard-focus and touch-target checks remain; TalkBack and physical-device accessibility are NOT_TESTED.
