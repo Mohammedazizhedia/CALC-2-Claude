@@ -322,3 +322,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Verify Android build and downloadable debug APK artifact for workflow 278.
 - [ ] Update tablet concept's brand mark when Figma MCP call quota is available.
 - [ ] Validate rendered layout and interactions on an Android phone and tablet; CI is not device verification.
+
+### Build verification — workflow 278
+- [x] JavaScript regression suite passed (87/87).
+- [x] Android debug APK built and artifact uploaded (`CALC-v0.1.278-debug`, artifact ID `16619783585`).
+- [x] Extracted APK and visually checked generated Android launcher foreground resource against the Figma icon.
+- [ ] User device installation and runtime validation.
+- [ ] Update tablet Figma concept brand mark when Figma MCP quota is available.
