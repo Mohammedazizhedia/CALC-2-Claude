@@ -203,3 +203,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Workflow 281 passed JavaScript regression suite, Android build, and both artifact uploads.
 - Artifact `CALC-v0.1.281-debug`, ID `16619819789`; extracted APK inspected and contains `assets/public/icon.svg` and Android mipmap launcher assets.
 - CI packaging is verified. Physical device rendering, interaction, settings persistence, TalkBack, and tablet orientation remain NOT_TESTED.
+
+## 2026-12-12 — High contrast, compact navigation, icon and keyguard audit
+- Light palette neutral tokens updated to `bg #F2F5F8`, `surface #FFFFFF`, `key #E7EDF2`, `text #101B2A`, `muted #34465B`, `line #C5D0DA`; selected secondary/result/help text receives explicit darker colors. Accent colors retained; no engine logic changed.
+- Header now uses one horizontal row; Standard and Scientific are direct footer tabs. Active calculator mode hides wordmark/tagline and footer text labels while retaining the icon-only navigation and top actions.
+- Figma icon node `9:73` exported to `icon.svg`; seven mobile mark slots and tablet mark slot updated. Mobile concept screenshot confirms the single-row icon header and five-item footer.
+- Native Activity enables showWhenLocked/turnScreenOn for API 27+ and legacy window flags otherwise; does not request keyguard dismissal. Quick Settings launch still depends on Android/OEM lock-screen tile policy and must be verified on-device.
+- Workflow 291 JavaScript suite PASS; Android build remains in progress, artifact not yet confirmed. Physical-device visual/accessibility/lock-screen checks NOT_TESTED.
