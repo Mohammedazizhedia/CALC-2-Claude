@@ -335,3 +335,10 @@
 - Regression tests now assert the approved violet/graphite/lime palette and reject the previous icon palette.
 - Commit with corrected workflow: `b2a3f930111b5df17c1bc1635d3015389a4be489`; regression test commit: `e204c8e101e022c7b55c97481fc82e3af87fd765`.
 - No APK for the approved icon is confirmed yet. The latest workflow run lookup has not returned a run for the corrected commit. Do not distribute the older v0.1.291 artifact as the approved-icon build.
+
+
+### Lock-screen Quick Settings verification hardening — 2026-12-12
+- Reviewed the existing Android implementation: `CalculatorQuickTileService` is declared in the generated manifest by the build workflow; Android 14+ uses immutable `PendingIntent` with `startActivityAndCollapse(PendingIntent)`, older versions use the Intent overload; `MainActivity` uses `setShowWhenLocked(true)` and `setTurnScreenOn(true)` without dismissing the keyguard.
+- Added regression assertions for TileService registration, permission/action, API-specific launch paths, and non-dismissal of keyguard. Test commit: `bd0016758f9897d0cfc0da4ee40ec607c105cb35`.
+- Device verification remains required. The OEM/device must permit Quick Settings while locked; CALC cannot override a device policy that hides or disables the shade on the lock screen.
+- The requested restoration of the previous Figma visual design has not yet been ported to the app. Preserve the current one-row header, footer, and approved violet prism launcher icon during that work.
