@@ -37,6 +37,14 @@
 - Required execution: inspect current source and tests; map each visible reference element to the current implementation; change only necessary presentation files/components; centralize design tokens; implement responsive Arabic RTL and English LTR; run regression tests and Android debug CI; validate screenshots/device rendering before claiming visual completion.
 - Status update (2026-12-11): the user explicitly authorized a fresh assistant-designed visual direction (“على ذوقك”). The implementation now uses a premium night-sky palette (deep navy, teal-blue glass surfaces, warm gold actions), responsive calculator surfaces and refined settings/tools/history styling. This is a new user-authorized design direction, not a claim that the inaccessible Dropbox reference was visually inspected or reproduced. Current source change is presentation-layer CSS plus theme-token defaults; domain engines remain untouched. Build and runtime/device checks are pending.
 
+## Visual correction — 2026-12-12 (Figma-aligned navy / teal pass)
+- Corrected the CALC skin's dark appearance to use the approved deep-navy and teal palette already defined by the application theme tokens; removed the conflicting legacy gold emphasis from the active calculator surface.
+- Reworked the display, keypad, operator/equal keys, bottom navigation, settings sheet, and supporting tools/history surfaces with layered raised treatments and teal active states.
+- Kept the correction scoped to `data-skin="calc"` + dark appearance so the optional iPhone/Samsung skins and Light/Black/White palettes remain independent.
+- Files changed: `styles.css` and `tests/premium-ui.test.js`. No calculation, history, converter, voice, Smart Tools, package ID, Android signing, or native behavior files changed.
+- Source commits: visual CSS `82193f759a667348a44a80dacabace36985c65b5`; visual regression assertions `956ff16f396266e5d810b4acee0f8c43a8e16deb`.
+- Verification: source writes confirmed on `feature/smart-tools-foundation`; GitHub Actions run not yet observed for the latest commit. Automated test execution, Android debug build, APK inspection, and physical-device rendering remain NOT_VERIFIED. Do not deliver an APK until those checks pass.
+ 
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
 - Removed the competing root-level `icon-background.png`, `icon-foreground.png`, and `icon-only.png` variants to prevent ambiguity.
