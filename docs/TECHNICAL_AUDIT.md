@@ -194,3 +194,12 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Artifact `CALC-v0.1.278-debug`, ID `16619783585`, archive SHA-256 `aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`.
 - APK was extracted and inspected. Android mipmap launcher resources are present; the xxxhdpi foreground image matches the new navy/teal/amber CALC mark.
 - This validates CI packaging and icon resource generation, not actual installation, app runtime, visual fidelity, TalkBack, or tablet behavior on physical hardware.
+
+## 2026-12-12 — Build 281 responsive layout audit
+- Changed CSS layout only plus build asset copy and regression assertions; no calculation/domain engines modified.
+- Bottom navigation now participates in normal flex layout (no fixed overlay). Key grids use bounded rows and `min-height:0` so scientific/standard keys fit available height.
+- Settings panel is viewport-constrained with internal vertical scrolling and sticky header.
+- Build workflow now copies `icon.svg` to `www/`, matching the header image source.
+- Workflow 281 passed JavaScript regression suite, Android build, and both artifact uploads.
+- Artifact `CALC-v0.1.281-debug`, ID `16619819789`; extracted APK inspected and contains `assets/public/icon.svg` and Android mipmap launcher assets.
+- CI packaging is verified. Physical device rendering, interaction, settings persistence, TalkBack, and tablet orientation remain NOT_TESTED.
