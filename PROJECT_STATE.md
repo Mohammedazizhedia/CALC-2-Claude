@@ -43,7 +43,7 @@
 - Kept the correction scoped to `data-skin="calc"` + dark appearance so the optional iPhone/Samsung skins and Light/Black/White palettes remain independent.
 - Files changed: `styles.css` and `tests/premium-ui.test.js`. No calculation, history, converter, voice, Smart Tools, package ID, Android signing, or native behavior files changed.
 - Source commits: visual CSS `82193f759a667348a44a80dacabace36985c65b5`; visual regression assertions `956ff16f396266e5d810b4acee0f8c43a8e16deb`.
-- Verification: GitHub Actions run #310 is attached to source/test commit `956ff16f396266e5d810b4acee0f8c43a8e16deb`; the JavaScript regression-suite step completed successfully. Android debug build is still IN_PROGRESS at the latest check. APK inspection and physical-device rendering remain NOT_VERIFIED. Do not deliver an APK until build completion and artifact inspection.
+- Verification: GitHub Actions run #310 completed SUCCESS on source/test commit `956ff16f396266e5d810b4acee0f8c43a8e16deb`; both JavaScript regression tests and Android Build steps passed. Debug artifact `CALC-v0.1.310-debug` (artifact ID `16628218607`, 4,954,022-byte ZIP) was downloaded and inspected. ZIP contains exactly `CALC-v0.1.310-debug.apk` (5,590,654 bytes). APK assets contain the newly committed navy/teal CSS selectors and tokens (`#09101C`, `#8CE8D4`) in `assets/public/styles.css`. Artifact is Debug only; no Release APK was produced. Static artifact inspection is complete; visual rendering on an emulator/physical device and lock-screen behavior remain NOT_VERIFIED.
  
 ## Icon source of truth
 - The only retained authored app-icon source is `icon.svg`, the assistant-created blue calculator artwork with a dark navy display and amber equals key.
