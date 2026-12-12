@@ -96,3 +96,11 @@ test('Android calculator activity can appear above keyguard without requesting k
   assert.match(workflow, /android:showWhenLocked="true"/);
   assert.match(workflow, /android:turnScreenOn="true"/);
 });
+
+
+test('approved violet prism icon is the only packaged CALC brand source', () => {
+  assert.match(icon, /#191A23/);
+  assert.match(icon, /#8C69DD/);
+  assert.match(icon, /#C4FF38/);
+  assert.doesNotMatch(icon, /#091426|#39E6CF|#EBCB91/);
+});
