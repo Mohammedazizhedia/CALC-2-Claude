@@ -83,7 +83,7 @@ test('Quick Settings tile launches through Android TileService API while keyguar
   assert.match(tile,/startActivityAndCollapse\(intent\)/);
   assert.match(tile,/Build\.VERSION\.SDK_INT\s*>=\s*34/);
   assert.doesNotMatch(tile,/getApplicationContext\(\)\.startActivity/);
-  assert.doesNotMatch(tile,/if\s*\(isLocked\(\)\)/);
+  assert.match(tile,/if\s*\(isLocked\(\)\)\s*\{\s*startActivity\(intent\);\s*return;/);
 });
 
 
