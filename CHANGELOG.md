@@ -9,7 +9,9 @@
 - Added layered raised surfaces and tactile depth to the display, keypad, operator/equal keys, navigation, settings, and supporting feature surfaces.
 - Scoped the correction to the default CALC dark skin; alternate iPhone/Samsung skins and other appearance modes remain separate.
 - Added regression assertions for the actual palette and raised keypad treatment.
-- Source updates are committed on `feature/smart-tools-foundation`; GitHub Actions run #310 passed the JavaScript regression-suite step. Android debug build is still running; APK verification and device rendering remain pending.
+- GitHub Actions run #310 completed successfully: JavaScript regression suite and Android Build both passed.
+- Inspected artifact `CALC-v0.1.310-debug` (artifact ID `16628218607`): the ZIP contains the Debug APK only; embedded `assets/public/styles.css` includes the new navy/teal design selectors and tokens.
+- Device/emulator visual rendering and lock-screen behavior have not yet been verified.
  
 # Changelog
 
