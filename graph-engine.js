@@ -48,7 +48,7 @@
     var xMin=Number(options.xMin===undefined?-10:options.xMin),xMax=Number(options.xMax===undefined?10:options.xMax);
     if(!Number.isFinite(xMin)||!Number.isFinite(xMax)||xMin>=xMax||xMax-xMin>1e9)fail('Invalid X range');
     var count=Math.max(100,Math.min(10000,Math.floor(Number(options.points)||1200)));
-    var tolerance=Number(options.tolerance||1e-8);
+    var tolerance=Number(options.tolerance===undefined?1e-8:options.tolerance);
     if(!Number.isFinite(tolerance)||tolerance<=0||tolerance>1e-2)fail('Invalid root tolerance');
     var at=evaluatorFor(source,options),roots=[],step=(xMax-xMin)/count;
     function add(x,y){
