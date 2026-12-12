@@ -292,3 +292,12 @@
 - Debug APK artifact: `CALC-v0.1.270-debug`, 6,072,228 bytes; GitHub artifact archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
 - Root finding is currently an engine API; integration into the visible graph UI is not yet verified. Physical-device, TalkBack, and graph interaction tests remain NOT_TESTED.
 - Active branch remains `feature/smart-tools-foundation`; `main` remains at `974289718e0cccd0271743f6be2f2ee45f1f1aa4` and was not modified. Current comparison: 431 commits ahead, 12 behind (diverged).
+
+## Figma visual integration — 2026-12-12
+- Figma design file: https://www.figma.com/design/utXWymQzN0RW1gcWVI2J0t
+- Generated a new editable vector CALC app mark in Figma (node `6:73`): midnight navy tile, teal mathematical arc/key grid, warm amber equals bars.
+- Replaced repository `icon.svg` with the exported Figma vector geometry. Existing Android build workflow already rasterizes this SVG into the launcher asset; package ID and debug signing identity are unchanged.
+- Updated seven existing mobile brand marks across calculator, graph, smart tools, settings, light-theme calculator, converter, and history concepts to use the new icon. The tablet concept remains to be updated in Figma because the Figma MCP Starter-plan call limit was reached; the mobile concepts were screenshot-checked after the proportional-scale correction.
+- Integrated the design direction into the app shell: branded header, history shortcut, standard/scientific segmented switch, four-item bottom navigation, updated dark/light CALC palette, and refined keypad/display surfaces. Calculation engines and domain behavior were not changed.
+- Added regression coverage for the Figma icon contract and navigation hierarchy. Workflow 278 JavaScript regression suite passed; Android build is still pending at the time of this update. No APK is claimed until artifact upload is verified.
+- Device screenshot/installation and tablet runtime validation remain NOT_TESTED.
