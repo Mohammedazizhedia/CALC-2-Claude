@@ -217,3 +217,9 @@
 - Integrated a branded app header, history shortcut, standard/scientific switch, bottom navigation, and Figma-aligned dark/light palette in the app shell.
 - Added regression tests for the icon source and navigation structure. Workflow 278 test suite passed; Android APK build/artifact status is pending verification.
 - No calculation, converter, voice, graph, or Smart Tools engine logic changed.
+
+### Workflow 278 verification
+- JavaScript regression suite passed: 87/87.
+- Android debug build and both artifact uploads succeeded.
+- Delivered artifact: `CALC-v0.1.278-debug` (artifact ID `16619783585`; archive digest `sha256:aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`).
+- Extracted APK contains launcher icon resources; the xxxhdpi foreground icon was inspected and matches the new CALC mark. Device installation/runtime remain unverified.
