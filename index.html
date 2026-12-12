@@ -25,29 +25,26 @@
         <div class="brand-copy"><strong>CALC</strong><span>SMART CALCULATION</span></div>
       </div>
       <div class="top-actions">
-        <div class="mode-menu">
-          <button class="ib mode-trigger" id="modeMenuToggle" type="button" aria-haspopup="true" aria-controls="modeMenuList" aria-expanded="false"><span id="modeLabel">عادية</span><span class="chevron" aria-hidden="true">⌄</span></button>
-          <div class="mode-menu-list" id="modeMenuList" role="menu" aria-label="Calculator modes" hidden>
-            <button type="button" data-mode-choice="std" data-i="std" role="menuitem"></button>
-            <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
-            <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
-            <button type="button" data-mode-choice="history" data-i="history" role="menuitem"></button>
-            <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
-          </div>
-        </div>
         <button class="ib history-shortcut" id="historyShortcut" type="button" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
-        <button class="ib" id="toolsShortcut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></svg><span data-i="tools"></span></button>
         <button class="ib" id="set" type="button"></button>
       </div>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Calculator sections">
-      <button data-m="std" class="on" data-i="std"></button>
-      <button data-m="sci" data-i="sci"></button>
-      <button data-m="conv" data-i="conv"></button>
-      <button data-m="tools" data-i="tools"></button>
-      <button data-m="history" data-i="history"></button>
-      <button data-m="graph" data-i="graph"></button>
-    </nav>
+    <div class="mode-switch" role="group" aria-label="Calculator mode">
+      <button type="button" id="standardModeButton" class="on" data-mode-select="std" data-i="std"></button>
+      <button type="button" id="scientificModeButton" data-mode-select="sci" data-i="sci"></button>
+    </div>
+    <div class="legacy-mode-menu" hidden>
+      <button class="ib mode-trigger" id="modeMenuToggle" type="button" aria-haspopup="true" aria-controls="modeMenuList" aria-expanded="false"><span id="modeLabel">عادية</span><span class="chevron" aria-hidden="true">⌄</span></button>
+      <div class="mode-menu-list" id="modeMenuList" role="menu" aria-label="Calculator modes" hidden>
+        <button type="button" data-mode-choice="std" data-i="std" role="menuitem"></button>
+        <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
+        <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
+        <button type="button" data-mode-choice="tools" data-i="tools" role="menuitem"></button>
+        <button type="button" data-mode-choice="history" data-i="history" role="menuitem"></button>
+        <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
+      </div>
+      <button class="ib" id="toolsShortcut" type="button"></button>
+    </div>
   </header>
 
   <section id="calc">
@@ -96,6 +93,14 @@
     <button id="swap" type="button"></button>
     <div class="card"><input id="vB" inputmode="decimal"><select id="uB"></select></div>
   </section>
+<nav class="bottom-nav" id="tabs" aria-label="Calculator sections">
+  <button data-m="std" class="on" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span data-i="std"></span></button>
+  <button data-m="graph" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 17l5-6 4 3 7-9"/></svg><span data-i="graph"></span></button>
+  <button data-m="conv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><span data-i="conv"></span></button>
+  <button data-m="tools" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i="tools"></span></button>
+  <button data-m="sci" type="button" hidden></button>
+  <button data-m="history" type="button" hidden></button>
+</nav>
 </main>
 
 <script src="expression-engine.js"></script>
