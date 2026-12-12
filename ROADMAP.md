@@ -302,3 +302,13 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Pass JavaScript regression suite.
 - [x] Pass Android debug APK build and upload versioned artifact `CALC-v0.1.266-debug` (6,071,794 bytes).
 - [ ] Verify spoken labels and focus traversal using TalkBack on a physical Android phone/tablet.
+
+
+## Root-finding engine — Workflow 270 (2026-12-12)
+- [x] Implement sampled root detection with bisection refinement in the graph engine.
+- [x] Cover polynomial roots, degree-mode trigonometric roots, tangent discontinuities, and invalid options with regression tests.
+- [x] Preserve the pre-existing graph-engine tests alongside the new cases.
+- [x] Pass JavaScript regression suite and Android debug build in Workflow 270.
+- [x] Upload debug artifact `CALC-v0.1.270-debug` (6,072,228 bytes; archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`).
+- [ ] Integrate root-finding results into the graph UI after reviewing the existing graph interaction model.
+- [ ] Verify graph UI behavior and accessibility on physical Android phone/tablet.
