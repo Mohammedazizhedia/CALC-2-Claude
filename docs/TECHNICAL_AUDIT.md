@@ -216,3 +216,10 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Corrected the workflow to compare the PNG signature against `bytes.fromhex('89504e470d0a1a0a')`, then verify dimensions.
 - Regression tests assert graphite/violet/lime identity and disallow the prior teal/gold palette.
 - Corrected workflow commit `b2a3f930111b5df17c1bc1635d3015389a4be489`; test commit `e204c8e101e022c7b55c97481fc82e3af87fd765`. New APK remains unverified pending a workflow run on the corrected commit.
+
+
+## 2026-12-12 — Lock-screen launch path review
+- Existing implementation uses a system-bound `TileService` with `BIND_QUICK_SETTINGS_TILE` and `QS_TILE` intent action injected into the generated manifest.
+- API 34+ launches via immutable `PendingIntent` passed to `startActivityAndCollapse`; pre-34 uses the Intent overload. MainActivity opts into `setShowWhenLocked(true)` and `setTurnScreenOn(true)`; it intentionally does not request keyguard dismissal.
+- Added regression tests for these contracts in commit `bd0016758f9897d0cfc0da4ee40ec607c105cb35`.
+- Automated source checks cannot prove the system shade is accessible while locked or that OEM policy permits it; physical-device validation remains NOT_TESTED.
