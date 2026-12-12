@@ -198,6 +198,14 @@ jobs:
           cp native/android/*.java android/app/src/main/java/com/mohammed/calculator/
           cp native/android/ic_qs_calc.xml android/app/src/main/res/drawable/
           sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:showWhenLocked="true" android:turnScreenOn="true"#' android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml').read_text()
+          activity = next((line for line in manifest.splitlines() if 'android:name=".MainActivity"' in line), '')
+          if 'android:showWhenLocked="true"' not in activity or 'android:turnScreenOn="true"' not in activity:
+              raise SystemExit('CALC MainActivity is not configured to appear over the lock screen')
+          print('Verified CALC lock-screen activity attributes; keyguard dismissal is not requested')
+          PY
           sed -i 's#</application>#<service android:name=".CalculatorQuickTileService" android:label="CALC" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android
