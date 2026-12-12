@@ -356,3 +356,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Add regression test for approved icon palette and prevention of old palette regression.
 - [ ] Confirm a new successful Android debug build and APK artifact for the approved icon.
 - [ ] Install and verify launcher icon, all screens/settings, and secure lock-screen tile behavior on the user's device.
+
+
+## Lock-screen access and previous Figma design restoration
+- [x] Verify TileService registration, binding permission, QS_TILE action, API 34 PendingIntent path, legacy Intent path, and Activity showWhenLocked/turnScreenOn flags in regression tests.
+- [ ] Run tests and Android Debug build for commit `bd0016758f9897d0cfc0da4ee40ec607c105cb35` and verify artifact.
+- [ ] Restore previous Figma visual design across app screens while retaining current one-row header, footer, and approved prism launcher icon.
+- [ ] Test Quick Settings access while locked on the user's physical device; OEM lock-screen shade policy may require enabling it in device settings.
