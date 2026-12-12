@@ -66,3 +66,31 @@ test('Capacitor web bundle includes the CALC brand icon referenced by the header
   assert.match(html, /src="icon\.svg"/);
   assert.match(workflow, /graph-engine\.js icon\.svg www\//);
 });
+
+
+test('light theme semantic text and result colors maintain strong contrast', () => {
+  assert.match(app, /l:\{bg:'#F2F5F8',sur:'#FFFFFF',sv:'#E7EDF2',tx:'#101B2A',mut:'#34465B',line:'#C5D0DA'/);
+  assert.match(css, /body\[data-t="light"\] \.out,[\s\S]*?color:#26384D/);
+  assert.match(css, /body\[data-t="light"\] \.hist-expression,[\s\S]*?color:#34465B/);
+});
+
+test('calculator modes are available side by side in the footer, with compact active calculator chrome', () => {
+  assert.match(html, /data-m="std"[\s\S]*?data-i="std"[\s\S]*?data-m="sci"[\s\S]*?data-i="sci"/);
+  assert.doesNotMatch(html, /id="standardModeButton"|id="scientificModeButton"/);
+  assert.match(app, /var navMode=mode;/);
+  assert.match(css, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /body\[data-mode="std"\] \.brand-copy,[\s\S]*?body\[data-mode="sci"\] \.brand-copy\{display:none\}/);
+  assert.match(css, /body\[data-mode="std"\] \.bottom-nav button span,[\s\S]*?display:none/);
+});
+
+test('Android calculator activity can appear above keyguard without requesting keyguard dismissal', () => {
+  const activity = fs.readFileSync('native/android/MainActivity.java', 'utf8');
+  const tile = fs.readFileSync('native/android/CalculatorQuickTileService.java', 'utf8');
+  const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
+  assert.match(activity, /setShowWhenLocked\(true\)/);
+  assert.match(activity, /setTurnScreenOn\(true\)/);
+  assert.doesNotMatch(activity, /requestDismissKeyguard|KeyguardManager/);
+  assert.match(tile, /startActivityAndCollapse/);
+  assert.match(workflow, /android:showWhenLocked="true"/);
+  assert.match(workflow, /android:turnScreenOn="true"/);
+});
