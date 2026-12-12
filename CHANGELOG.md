@@ -201,3 +201,12 @@
 - Added regression assertions for localized accessible names on Settings, Tools, microphone, converter swap, and converter value/unit controls.
 - Workflow 266 passed JavaScript tests, Android debug build, and both artifact uploads.
 - Artifact `CALC-v0.1.266-debug`, 6,071,794 bytes; archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
+
+
+## 2026-12-12 — Root-finding engine and debug build 270
+- Added `findRoots(expression, options)` to the graph engine using sampled sign-change detection and bisection refinement.
+- Added regression cases for `x^2-4`, degree-mode `sin(x)`, tangent discontinuities, and invalid range/tolerance inputs.
+- Restored the original graph-engine test suite and appended the new tests; the corrected test file was validated in Workflow 270.
+- Workflow 270 passed JavaScript regression tests, Android debug build, and both artifact uploads. Initial Android dependency resolution was temporarily rate-limited by Maven Central (HTTP 429); the failed job retry passed.
+- Artifact: `CALC-v0.1.270-debug` (6,072,228 bytes); archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
+- Engine API only: visible graph-UI integration and physical-device validation remain pending.
