@@ -4,6 +4,13 @@
 - Presentation-layer change only; calculation, voice, converter, Smart Tools and history engines were not intentionally modified.
 - Regression and Android build verification are pending; device rendering and visual acceptance are NOT_TESTED.
 
+## 2026-12-12 — Figma-aligned navy / teal visual correction
+- Replaced the active CALC dark-skin legacy gold emphasis with the navy and teal palette from the app's existing theme tokens.
+- Added layered raised surfaces and tactile depth to the display, keypad, operator/equal keys, navigation, settings, and supporting feature surfaces.
+- Scoped the correction to the default CALC dark skin; alternate iPhone/Samsung skins and other appearance modes remain separate.
+- Added regression assertions for the actual palette and raised keypad treatment.
+- Source updates are committed on `feature/smart-tools-foundation`; automated test execution, Android debug build, APK verification, and device rendering are still pending.
+ 
 # Changelog
 
 ## Unreleased
