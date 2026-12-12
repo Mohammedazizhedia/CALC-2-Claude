@@ -41,7 +41,7 @@ test('the Figma calculator layout exposes brand, mode switch and section navigat
     assert.match(html, new RegExp('data-m="' + mode + '"'));
   }
   assert.ok(app.includes("selectMode('history')"));
-  assert.ok(app.includes("selectMode('sci')"));
+  assert.ok(app.includes("selectMode(b.dataset.m)"));
 });
 
 
