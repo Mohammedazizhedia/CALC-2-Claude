@@ -552,3 +552,70 @@ header::before{content:none!important;display:none!important}
  .bottom-nav{max-width:760px;align-self:center;width:100%}
 }
 @media(min-width:700px) and (orientation:portrait){.screen{flex-basis:clamp(150px,19dvh,220px);max-height:220px}.k{font-size:clamp(1.05rem,2.3vmin,1.55rem)}}
+
+
+/* CALC v0.1.282 — compact single-row header, dual calculator modes in footer */
+main.app{gap:6px}
+.app-header{display:flex;flex-direction:row;align-items:center;gap:0;flex:0 0 auto;min-height:42px}
+.brand-row{width:100%;min-height:40px}
+.brand-copy{display:flex}
+.brand-icon{width:38px;height:38px;flex-basis:38px}
+.brand-row .ib{width:40px;height:40px}
+.app-header .mode-switch{display:none!important}
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;gap:3px}
+.bottom-nav button{min-height:46px;height:46px}
+.bottom-nav button svg{width:21px;height:21px}
+.bottom-nav button[hidden]{display:none!important}
+body[data-mode="std"] .brand-copy,
+body[data-mode="sci"] .brand-copy{display:none}
+body[data-mode="std"] .bottom-nav button span,
+body[data-mode="sci"] .bottom-nav button span{display:none}
+body[data-mode="std"] .bottom-nav button,
+body[data-mode="sci"] .bottom-nav button{min-height:40px;height:40px}
+body[data-mode="std"] .bottom-nav,
+body[data-mode="sci"] .bottom-nav{padding:3px;border-radius:18px}
+body[data-mode="std"] .app-header,
+body[data-mode="sci"] .app-header{min-height:40px}
+body[data-mode="std"] .brand-row,
+body[data-mode="sci"] .brand-row{min-height:38px}
+body[data-mode="std"] .brand-icon,
+body[data-mode="sci"] .brand-icon{width:34px;height:34px;flex-basis:34px}
+body[data-mode="std"] .brand-row .ib,
+body[data-mode="sci"] .brand-row .ib{width:36px;height:36px}
+@media(max-height:740px){
+ main.app{gap:4px}
+ .app-header,.brand-row{min-height:36px}
+ .brand-icon{width:34px;height:34px;flex-basis:34px}
+ .brand-row .ib{width:36px;height:36px}
+ .bottom-nav button{min-height:40px;height:40px}
+}
+@media(min-width:700px){
+ .app-header{min-height:48px}
+ .brand-row{min-height:46px}
+ .brand-icon{width:44px;height:44px;flex-basis:44px}
+ .brand-row .ib{width:44px;height:44px}
+ .bottom-nav{max-width:820px}
+ .bottom-nav button{min-height:52px;height:52px}
+}
+/* High-contrast semantic tokens for every screen in light appearance */
+body[data-t="light"]{
+ --bg:#F2F5F8;--sur:#FFFFFF;--key:#E7EDF2;--fnbg:#E7EDF2;
+ --line:#C5D0DA;--tx:#101B2A;--mut:#34465B;
+ --clbg:#FCE8E8;--cltx:#8F1725
+}
+body[data-t="light"] .out,
+body[data-t="light"] .resultrow span:first-child,
+body[data-t="light"] .graph-help,
+body[data-t="light"] .toolnote,
+body[data-t="light"] .voice-status{color:#26384D}
+body[data-t="light"] .hist-expression,
+body[data-t="light"] .hist-date,
+body[data-t="light"] .settings-hint{color:#34465B}
+body[data-t="light"] .k.fn,
+body[data-t="light"] .k.op{color:var(--ac2)}
+body[data-t="light"] .screen{background:#FFFFFF;border-color:#BCC9D5}
+body[data-t="light"] .bottom-nav,
+body[data-t="light"] .panel,
+body[data-t="light"] .toolbox,
+body[data-t="light"] .toolresult{border-color:#C5D0DA}
+body[data-t="light"] :is(button,input,select,textarea):focus-visible{outline-color:#124E9A}
