@@ -338,3 +338,14 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Package `icon.svg` in the Capacitor web assets.
 - [x] Workflow 281 tests, Android build, and artifact uploads succeeded; APK extracted and inspected.
 - [ ] Install Build 281 on phone/tablet and validate portrait/landscape, settings interactions, and visual layout.
+
+## Visual and lock-screen fixes — 2026-12-12
+- [x] Generate and export a second distinct Figma CALC launcher icon; apply it to phone and tablet design marks.
+- [x] Compact header to one row and move Scientific beside Standard in footer.
+- [x] Hide brand wordmark and footer labels during calculator use while preserving icon controls.
+- [x] Strengthen light-theme contrast tokens and secondary/result text across all app sections.
+- [x] Add Activity showWhenLocked/turnScreenOn behavior without dismissing keyguard; validate manifest in build.
+- [x] Workflow 291 JavaScript regression suite passed.
+- [ ] Verify Android build and downloadable debug APK artifact.
+- [ ] Test launch and keypad interaction from secure lock screen on the user's device; verify OEM lock-screen Quick Settings policy.
+- [ ] Visually validate light theme on every screen and phone/tablet orientations.
