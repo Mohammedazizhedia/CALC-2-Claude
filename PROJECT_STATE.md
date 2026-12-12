@@ -282,3 +282,13 @@
 - Debug artifact: `CALC-v0.1.266-debug`, 6,071,794 bytes; GitHub artifact archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
 - This test-only batch confirms the existing bilingual control-label implementation remains covered; no user-facing control behavior was changed in this batch.
 - Physical TalkBack and device-level verification remain NOT_TESTED.
+
+
+## Root-finding engine and verified debug build — Workflow 270 (2026-12-12)
+- Added and regression-tested `findRoots(expression, options)` in `graph-engine.js`: sampled sign-change detection with bisection refinement.
+- Coverage includes polynomial roots (`x^2-4`), degree-mode `sin(x)` roots, rejection of a tangent discontinuity, and invalid range/tolerance inputs.
+- Preserved the original `tests/graph-engine.test.js` suite and appended root-finding tests after review caught an earlier test-file replacement mistake. The corrected commit is `d1620a4c0bc0c0c154d14b6194c52265e46d2dc9`.
+- Workflow 270 (`48962696702`) ultimately completed successfully: JavaScript regression suite, Android debug build, and both artifact uploads passed. The first build attempt was rate-limited by Maven Central (HTTP 429); retrying the failed job succeeded without source changes.
+- Debug APK artifact: `CALC-v0.1.270-debug`, 6,072,228 bytes; GitHub artifact archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
+- Root finding is currently an engine API; integration into the visible graph UI is not yet verified. Physical-device, TalkBack, and graph interaction tests remain NOT_TESTED.
+- Active branch remains `feature/smart-tools-foundation`; `main` remains at `974289718e0cccd0271743f6be2f2ee45f1f1aa4` and was not modified. Current comparison: 431 commits ahead, 12 behind (diverged).
