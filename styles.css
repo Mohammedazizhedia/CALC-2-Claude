@@ -504,3 +504,51 @@ main.app{gap:10px}
  .bottom-nav{max-width:680px;align-self:center;width:100%;padding:8px}
  .bottom-nav button{min-height:62px;font-size:.82rem}
 }
+
+
+/* Responsive viewport repair — keep the calculator and every key inside the usable viewport */
+html,body{min-height:0;height:100%;height:100dvh}body{overflow:hidden}
+main.app{height:100%;height:100dvh;min-height:0;padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);gap:8px}
+.app-header{flex:0 0 auto;gap:7px;min-height:0}
+header::before{content:none!important;display:none!important}
+.brand-row{min-height:42px}.brand-icon{width:40px;height:40px;flex-basis:40px}
+.mode-switch{max-width:300px;align-self:center;width:100%;gap:5px;padding:3px}.mode-switch button{min-height:36px;padding:4px 8px}
+#calc{flex:1 1 0;min-height:0;gap:7px;overflow:hidden}
+.screen{flex:0 1 clamp(112px,17dvh,154px);min-height:104px;max-height:154px;padding:10px 16px;border-radius:20px}
+.mic,.speak{width:38px;height:38px;top:9px}.mic{left:9px}.speak{left:53px}
+.expr{font-size:clamp(1.45rem,5.2vmin,2.25rem)}.out{font-size:clamp(1rem,3.2vmin,1.4rem)}
+.pads{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.sci,.std{min-height:0;min-width:0;overflow:hidden;grid-auto-rows:minmax(0,1fr);align-content:stretch;gap:5px}
+.sci{grid-template-rows:repeat(4,minmax(0,1fr));flex:4 1 0}.std{grid-template-rows:repeat(5,minmax(0,1fr));flex:5 1 0}
+.k{min-height:0;height:100%;min-width:0;border-radius:13px;font-size:clamp(.92rem,3.1vmin,1.45rem);padding:2px;line-height:1.1}
+.k.fn{font-size:clamp(.72rem,2.5vmin,1.05rem)}.k.eq{font-size:clamp(1.15rem,3.8vmin,1.8rem)}
+.bottom-nav{position:relative;inset:auto;z-index:1;flex:0 0 auto;margin-top:0;padding:4px;gap:3px;border-radius:19px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+.bottom-nav button{min-height:48px;height:48px;gap:2px;padding:3px 1px;font-size:clamp(.62rem,2.4vmin,.75rem)}
+.bottom-nav button svg{width:20px;height:20px}
+#graph,#tools,#history,#conv{min-height:0;max-height:100%;overscroll-behavior:contain}
+.sheet{align-items:flex-end;padding:0}
+.panel{width:min(620px,100%);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 8px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:22px 22px 0 0}
+.settings-head{position:sticky;top:-14px;z-index:3;padding:6px 0 10px;background:var(--sur)}
+.settings-section{margin-top:10px;padding-top:10px}.settings-section-title{margin-bottom:5px;font-size:.9rem}
+.row{margin-top:8px;padding:8px 10px}.row b{margin-bottom:7px;font-size:.84rem}
+.seg,.dots{gap:6px}.seg button{min-height:40px;padding:7px 10px;font-size:.82rem}.dot{width:34px;height:34px}
+.app-version{margin-top:12px;padding-top:9px}
+@media(max-height:740px){
+ main.app{gap:5px;padding-top:calc(env(safe-area-inset-top,0px) + 5px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5px)}
+ .app-header{gap:4px}.brand-icon{width:34px;height:34px;flex-basis:34px}.brand-copy strong{font-size:1rem}.brand-copy span{font-size:.46rem}
+ .brand-row .ib{width:38px;height:38px;min-height:38px}.mode-switch button{min-height:32px}
+ .screen{flex-basis:clamp(94px,14dvh,120px);min-height:88px;padding:8px 12px}
+ .mic,.speak{width:32px;height:32px}.mic{left:8px}.speak{left:46px}
+ #calc{gap:5px}.pads,.sci,.std{gap:4px}.k{border-radius:11px;font-size:clamp(.82rem,2.9vmin,1.2rem)}.k.fn{font-size:clamp(.66rem,2.2vmin,.9rem)}
+ .bottom-nav button{height:44px;min-height:44px}.bottom-nav button svg{width:18px;height:18px}
+}
+@media(min-width:700px) and (orientation:landscape){
+ main.app{max-width:1100px}
+ #calc{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.4fr);grid-template-rows:minmax(0,1fr);gap:12px}
+ .screen{grid-column:1;grid-row:1;height:100%;max-height:none;min-height:0;flex:initial}
+ .pads{grid-column:2;grid-row:1;height:100%;flex-direction:row}
+ .sci,.std{flex:1 1 0;grid-template-rows:repeat(4,minmax(0,1fr))}
+ .std{grid-template-rows:repeat(5,minmax(0,1fr))}
+ .bottom-nav{max-width:760px;align-self:center;width:100%}
+}
+@media(min-width:700px) and (orientation:portrait){.screen{flex-basis:clamp(150px,19dvh,220px);max-height:220px}.k{font-size:clamp(1.05rem,2.3vmin,1.55rem)}}
