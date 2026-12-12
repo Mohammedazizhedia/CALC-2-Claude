@@ -170,3 +170,12 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Workflow 266 (`48899890478`) passed the JavaScript regression suite, Android debug build, and both artifact uploads.
 - Artifact `CALC-v0.1.266-debug`, 6,071,794 bytes; archive digest `sha256:30f36a53c57bd92d3f7f07ad556a3cc16fb3fffa8b945e5535766f5377bee43c`.
 - This batch added regression coverage; it did not alter runtime behavior. Physical TalkBack and device verification remain NOT_TESTED.
+
+
+## Root-finding engine audit — Workflow 270 (2026-12-12)
+- Added `findRoots(expression, options)` to the graph engine. The algorithm scans the requested interval for sign changes and refines candidate roots by bisection.
+- Regression coverage exercises `x^2-4`, degree-mode `sin(x)`, a tangent discontinuity, and invalid range/tolerance inputs.
+- The original graph-engine regression suite was restored and retained; new tests were appended rather than replacing prior coverage.
+- Workflow 270 passed JavaScript regression tests, Android debug build, and artifact uploads. Initial dependency downloads encountered Maven Central HTTP 429; retrying the failed job completed successfully.
+- Artifact `CALC-v0.1.270-debug`: 6,072,228 bytes; archive digest `sha256:6698ab7495c4d6bb5caefb415c6446f8c249396747b71b0ed7bcf323f9dfac23`.
+- Limitation: this confirms engine-level behavior only. It does not prove the feature is exposed in the graph UI or validated on a physical device.
