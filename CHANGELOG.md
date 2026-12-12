@@ -231,3 +231,10 @@
 - Included `icon.svg` in the Capacitor web bundle.
 - Workflow 281 passed JavaScript tests, Android build, and both artifact uploads. Debug artifact: `CALC-v0.1.281-debug` (ID `16619819789`).
 - APK extracted and inspected; web icon and Android launcher resources are present. Physical-device validation remains outstanding.
+
+## 2026-12-12 — Light contrast, compact navigation, icon v2 and lock-screen support
+- Replaced the CALC icon with a second editable Figma-generated orbit/keypad design; applied it to mobile and tablet Figma concepts and exported it to `icon.svg` for Android/web packaging.
+- Changed the calculator header to one row; moved Scientific beside Standard in the footer; hide wordmark/tagline and footer text labels while Standard/Scientific calculator is active, retaining action/navigation icons.
+- Strengthened light-mode neutral text/surface tokens and explicit result/help/history text colors across screens.
+- Added Activity-level show-over-keyguard and turn-screen-on behavior without programmatically dismissing the secure keyguard; build verifies manifest attributes.
+- Workflow 291 JavaScript regression suite passed; Android build pending, so no new APK is declared yet. Physical device test remains outstanding.
