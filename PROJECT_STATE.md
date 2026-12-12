@@ -320,3 +320,11 @@
 - Workflow 281: JavaScript regression suite PASS; Android Build PASS; APK and package-lock artifact uploads PASS.
 - Debug APK artifact `CALC-v0.1.281-debug`, ID `16619819789`, ZIP 4,710,191 bytes; extracted APK `/mnt/data/calc281/CALC-v0.1.281-debug.apk`, 5,327,346 bytes.
 - APK archive inspection confirms `assets/public/icon.svg` and Android launcher mipmap resources are packaged. Device installation, settings persistence interaction, and actual viewport rendering remain NOT_TESTED.
+
+### High-contrast theme, compact calculator navigation, Figma icon v2 and lock-screen launch — 2026-12-12
+- New Figma AI-generated editable icon node `9:73`: turquoise orbital loop around a keypad, champagne-gold keys, electric-blue glint, midnight navy tile. Exported SVG replaces repository `icon.svg`; the same mark is now applied to seven mobile Figma brand marks and the tablet rail mark. The mobile calculator concept now has a one-row header, no brand wordmark/tagline while calculating, five footer destinations with Scientific beside Standard, and hidden footer text labels while calculating.
+- `styles.css` / `app.js`: stronger light-mode semantic tokens and darker output/result/help text across calculator, graph, converter, tools, history and settings; one-row header; five-column bottom navigation; hide brand copy and footer labels in `std`/`sci` modes while retaining icons/actions.
+- `index.html` / `app.js`: removed the separate header mode switch and wired Scientific as a first-class footer destination. `selectMode` now highlights the actual selected nav item.
+- `native/android/MainActivity.java`: enables `setShowWhenLocked(true)` and `setTurnScreenOn(true)` on API 27+, with legacy window flags on older devices. It deliberately does not call `requestDismissKeyguard`; the phone remains locked. Workflow validates matching activity manifest attributes. Quick Settings tile remains the system-authorized launch route.
+- Regression suite on workflow 291: PASS. Android build is still running; no APK artifact is confirmed yet. Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/48986819528
+- Physical-device validation is still required, especially secure lock-screen interaction and OEM Quick Settings policy. Android may require enabling Quick Settings access from lock screen in device settings.
