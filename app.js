@@ -256,10 +256,12 @@ $('mic').addEventListener('click',function(){
 /* ---------- Tabs, language, theme ---------- */
 
 function selectMode(mode){
-  var tab=$('tabs').querySelector('button[data-m="'+mode+'"]');
+  var navMode=mode==='sci'?'std':mode;
+  var tab=$('tabs').querySelector('button[data-m="'+navMode+'"]');
   if(!tab)return;
   document.body.dataset.mode=mode;
   [].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===tab)});
+  [].forEach.call(document.querySelectorAll('[data-mode-select]'),function(x){x.classList.toggle('on',x.dataset.modeSelect===mode)});
   if(mode==='history')renderHistory();
   if(mode==='graph')drawGraph();
   updateModeMenu();
@@ -314,6 +316,8 @@ $('modeMenuList').addEventListener('click',function(e){
 });
 $('toolsShortcut').addEventListener('click',function(){selectMode('tools')});
 $('historyShortcut').addEventListener('click',function(){selectMode('history')});
+$('standardModeButton').addEventListener('click',function(){selectMode('std')});
+$('scientificModeButton').addEventListener('click',function(){selectMode('sci')});
 document.addEventListener('click',function(e){
   if(e.target.closest('.mode-menu'))return;
   if(!$('modeMenuList').hidden)closeModeMenu(false);
