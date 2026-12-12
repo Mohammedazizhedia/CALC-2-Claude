@@ -31,9 +31,16 @@ public class CalculatorQuickTileService extends TileService {
             | Intent.FLAG_ACTIVITY_SINGLE_TOP
             | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
-        // Launch through the system-authorized TileService API. Starting an Activity
-        // from getApplicationContext() is blocked by Android background-launch rules
-        // while the keyguard is showing, even though this click came from a QS tile.
+        // Android's TileService guidance distinguishes safe lock-screen actions:
+        // launch the Activity directly from this service while keyguard is showing.
+        // MainActivity opts into showWhenLocked/turnScreenOn, so CALC can be used
+        // without dismissing the user's device credential screen.
+        if (isLocked()) {
+            startActivity(intent);
+            return;
+        }
+
+        // On an unlocked device, collapse Quick Settings as part of the launch.
         if (Build.VERSION.SDK_INT >= 34) {
             PendingIntent pending = PendingIntent.getActivity(
                 this, 701, intent,
