@@ -223,3 +223,11 @@
 - Android debug build and both artifact uploads succeeded.
 - Delivered artifact: `CALC-v0.1.278-debug` (artifact ID `16619783585`; archive digest `sha256:aea9d28a893ef5c853921c50835121e3b9c84f00487a442a3e96cd74652419cb`).
 - Extracted APK contains launcher icon resources; the xxxhdpi foreground icon was inspected and matches the new CALC mark. Device installation/runtime remain unverified.
+
+## 2026-12-12 — Responsive layout and settings repair (Build 281)
+- Fixed calculator viewport allocation and scientific/standard keypad row clipping by removing fixed bottom navigation and sizing key rows within the available height.
+- Removed redundant pseudo-header, compacted header/display on short screens, and added a landscape tablet layout.
+- Constrained settings sheet to the viewport with internal scrolling and sticky header.
+- Included `icon.svg` in the Capacitor web bundle.
+- Workflow 281 passed JavaScript tests, Android build, and both artifact uploads. Debug artifact: `CALC-v0.1.281-debug` (ID `16619819789`).
+- APK extracted and inspected; web icon and Android launcher resources are present. Physical-device validation remains outstanding.
