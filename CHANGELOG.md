@@ -248,3 +248,10 @@
 ## 2026-12-12 — Lock-screen launch regression coverage
 - Added automated coverage for the existing secure Quick Settings tile launch wiring and lock-screen Activity flags.
 - No keyguard dismissal is requested; lock-screen use still requires device/OEM verification.
+
+
+## 2026-12-12 — Figma theme and lock-screen follow-up
+- Defaulted the Figma-inspired calculator to system light/dark mode and the teal accent.
+- Fixed voice-control visibility so the setting actually hides/shows the related controls.
+- Changed locked Quick Settings tile behavior to launch the safe Activity directly over keyguard; unlocked launches still collapse Quick Settings.
+- Added regression tests. Device verification and a successful Debug APK build remain pending.
