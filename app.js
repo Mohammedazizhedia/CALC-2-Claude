@@ -313,13 +313,14 @@ $('modeMenuList').addEventListener('click',function(e){
   selectMode(b.dataset.modeChoice);closeModeMenu(true);
 });
 $('toolsShortcut').addEventListener('click',function(){selectMode('tools')});
+$('historyShortcut').addEventListener('click',function(){selectMode('history')});
 document.addEventListener('click',function(e){
   if(e.target.closest('.mode-menu'))return;
   if(!$('modeMenuList').hidden)closeModeMenu(false);
 });
 var mq=window.matchMedia('(prefers-color-scheme: dark)');
 var PAL={
- default:{l:['#185FA5','#FFFFFF','#D6E7F9','#0B3E6F'],d:['#F4C45E','#35250B','#5B431A','#FFE5A0']},
+ default:{l:['#087F79','#FFFFFF','#DCEFEB','#0B5D59'],d:['#47D1C4','#09101C','#1D3C4B','#47D1C4']},
  teal:{l:['#0F766E','#FFFFFF','#99F6E4','#134E4A'],d:['#5EEAD4','#06302B','#0B3B36','#8CE8D4']},
  indigo:{l:['#4F46E5','#FFFFFF','#E0E7FF','#3730A3'],d:['#A5B4FC','#1E1B4B','#2A2753','#C7D2FE']},
  amber:{l:['#B45309','#FFFFFF','#FDE68A','#78350F'],d:['#FFC247','#392507','#604315','#FFE2A0']},
@@ -329,8 +330,8 @@ var PAL={
 };
 var AN={default:'أزرق|Blue',teal:'أخضر مزرق|Teal',indigo:'نيلي|Indigo',amber:'كهرماني|Amber',rose:'وردي|Rose',black:'أسود|Black',white:'أبيض|White'};
 var NEU={
- l:{bg:'#F8F7F3',sur:'#FDFDFB',sv:'#EFEDE6',tx:'#1B1C1A',mut:'#44463F',line:'#D7D5CB',clbg:'#FCEBEB',cltx:'#A32D2D'},
- d:{bg:'#06172B',sur:'#0B2440',sv:'#102D4D',tx:'#F3F6FC',mut:'#B7C7D9',line:'#285071',clbg:'#4B2029',cltx:'#FFD5D8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
+ l:{bg:'#F4F7F8',sur:'#FFFFFF',sv:'#EAF0F3',tx:'#142033',mut:'#5D6B7C',line:'#D9E2E8',clbg:'#FCE9EA',cltx:'#A32D3D'},
+ d:{bg:'#09101C',sur:'#121C2E',sv:'#21334D',tx:'#F0F5FC',mut:'#9CADC7',line:'#26364D',clbg:'#432B36',cltx:'#FFC2C8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
 };
 var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
 var FONTS=[['"Cairo",'+FS,'Cairo'],['"Tajawal",'+FS,'Tajawal'],['"Amiri",serif','Amiri'],[FS,'النظام|System'],['"IBM Plex Sans Arabic",'+FS,'IBM Plex']].map(function(f){return f.length===2?[f[0],f[0],f[1]]:f});
@@ -516,7 +517,7 @@ function applyLang(){
   document.querySelector('header').setAttribute('data-brand','CALC');
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
-  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
+  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('historyShortcut').setAttribute('aria-label',t('history'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
   $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));$('vA').setAttribute('aria-label',t('sourceValue'));$('uA').setAttribute('aria-label',t('sourceUnit'));$('vB').setAttribute('aria-label',t('convertedValue'));$('uB').setAttribute('aria-label',t('targetUnit'));
   applyTheme();applyVoiceControls();updateModeMenu();updateAngleAccessibility();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
 }
