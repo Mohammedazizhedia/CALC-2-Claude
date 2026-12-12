@@ -349,3 +349,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Verify Android build and downloadable debug APK artifact.
 - [ ] Test launch and keypad interaction from secure lock screen on the user's device; verify OEM lock-screen Quick Settings policy.
 - [ ] Visually validate light theme on every screen and phone/tablet orientations.
+
+## Approved prism icon — final packaging
+- [x] User approval recorded for the violet prism identity.
+- [x] Correct PNG signature check in the build workflow.
+- [x] Add regression test for approved icon palette and prevention of old palette regression.
+- [ ] Confirm a new successful Android debug build and APK artifact for the approved icon.
+- [ ] Install and verify launcher icon, all screens/settings, and secure lock-screen tile behavior on the user's device.
