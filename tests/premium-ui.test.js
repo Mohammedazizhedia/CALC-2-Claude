@@ -132,3 +132,9 @@ test('Figma visual defaults follow the device theme and restore persisted appear
   assert.match(app, /var mq=window\.matchMedia\('\(prefers-color-scheme: dark\)'\)/);
   assert.match(app, /if\(S\.theme==='system'\)applyTheme\(\)/);
 });
+
+
+test('voice-controls preference hides both voice actions and their status row', () => {
+  assert.match(app, /document\.body\.dataset\.voiceControls=S\.voiceControls\?'on':'off'/);
+  assert.match(css, /body\[data-voice-controls="off"\] \.mic,[\s\S]*?\.voice-status\{display:none!important\}/);
+});
