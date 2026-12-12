@@ -18,29 +18,36 @@
   <div class="app-version"><strong class="bfb-signature">BFB.Ai</strong><span class="bfb-tagline">Built For Benefits</span><span>CALC · v<span id="appVersion">__CALC_VERSION__</span></span></div>
 </div></div>
 <main class="app">
-  <header>
-    <nav class="tabs" id="tabs" aria-hidden="true">
-      <button data-m="std" class="on" data-i="std" tabindex="-1"></button>
-      <button data-m="sci" data-i="sci" tabindex="-1"></button>
-      <button data-m="conv" data-i="conv" tabindex="-1"></button>
-      <button data-m="tools" data-i="tools" tabindex="-1"></button>
-      <button data-m="history" data-i="history" tabindex="-1"></button>
-      <button data-m="graph" data-i="graph" tabindex="-1"></button>
-    </nav>
-    <div class="top-actions">
-      <div class="mode-menu">
-        <button class="ib mode-trigger" id="modeMenuToggle" type="button" aria-haspopup="true" aria-controls="modeMenuList" aria-expanded="false"><span id="modeLabel">عادية</span><span class="chevron" aria-hidden="true">⌄</span></button>
-        <div class="mode-menu-list" id="modeMenuList" role="menu" aria-label="Calculator modes" hidden>
-          <button type="button" data-mode-choice="std" data-i="std" role="menuitem"></button>
-          <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
-          <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
-          <button type="button" data-mode-choice="history" data-i="history" role="menuitem"></button>
-          <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
-        </div>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-lockup">
+        <img class="brand-icon" src="icon.svg" alt="" aria-hidden="true">
+        <div class="brand-copy"><strong>CALC</strong><span>SMART CALCULATION</span></div>
       </div>
-      <button class="ib" id="toolsShortcut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></svg><span data-i="tools"></span></button>
-      <button class="ib" id="set" type="button"></button>
+      <div class="top-actions">
+        <div class="mode-menu">
+          <button class="ib mode-trigger" id="modeMenuToggle" type="button" aria-haspopup="true" aria-controls="modeMenuList" aria-expanded="false"><span id="modeLabel">عادية</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <div class="mode-menu-list" id="modeMenuList" role="menu" aria-label="Calculator modes" hidden>
+            <button type="button" data-mode-choice="std" data-i="std" role="menuitem"></button>
+            <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
+            <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
+            <button type="button" data-mode-choice="history" data-i="history" role="menuitem"></button>
+            <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
+          </div>
+        </div>
+        <button class="ib history-shortcut" id="historyShortcut" type="button" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
+        <button class="ib" id="toolsShortcut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></svg><span data-i="tools"></span></button>
+        <button class="ib" id="set" type="button"></button>
+      </div>
     </div>
+    <nav class="tabs" id="tabs" aria-label="Calculator sections">
+      <button data-m="std" class="on" data-i="std"></button>
+      <button data-m="sci" data-i="sci"></button>
+      <button data-m="conv" data-i="conv"></button>
+      <button data-m="tools" data-i="tools"></button>
+      <button data-m="history" data-i="history"></button>
+      <button data-m="graph" data-i="graph"></button>
+    </nav>
   </header>
 
   <section id="calc">
