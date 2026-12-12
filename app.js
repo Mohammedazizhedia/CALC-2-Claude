@@ -571,7 +571,7 @@ function initSmartTools(){if(!ST){$('toolbox').textContent='Smart Tools engine u
 
 /* ---------- Init ---------- */
 S.lang=ls('calcLang')||((navigator.language||'en').slice(0,2)==='ar'?'ar':'en');S.voiceControls=ls('calcVoiceControls')!=='off';
-S.theme=['system','light','dark'].indexOf(ls('calcTheme'))>=0?ls('calcTheme'):'dark';S.skin=['calc','iphone','samsung'].indexOf(ls('calcSkin'))>=0?ls('calcSkin'):'calc';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'amber';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));ls('calcDepth','off');S.shape=['soft','balanced','round'].indexOf(ls('calcShape'))>=0?ls('calcShape'):'balanced';S.density=ls('calcDensity')==='compact'?'compact':'comfortable';S.motion=ls('calcMotion')!=='off';S.fontSize=['small','normal','large'].indexOf(ls('calcFontSize'))>=0?ls('calcFontSize'):'normal';
+S.theme=['system','light','dark'].indexOf(ls('calcTheme'))>=0?ls('calcTheme'):'system';S.skin=['calc','iphone','samsung'].indexOf(ls('calcSkin'))>=0?ls('calcSkin'):'calc';S.accent=PAL[ls('calcAccent')]?ls('calcAccent'):'default';S.font=Math.min(4,Math.max(0,parseInt(ls('calcFont'),10)||0));ls('calcDepth','off');S.shape=['soft','balanced','round'].indexOf(ls('calcShape'))>=0?ls('calcShape'):'balanced';S.density=ls('calcDensity')==='compact'?'compact':'comfortable';S.motion=ls('calcMotion')!=='off';S.fontSize=['small','normal','large'].indexOf(ls('calcFontSize'))>=0?ls('calcFontSize'):'normal';
 $('set').innerHTML=IC.gear;
 $('mic').innerHTML=IC.mic;
 setCat(0);initSmartTools();applyLang();applyVoiceControls();updateModeMenu();renderHistory();render();
