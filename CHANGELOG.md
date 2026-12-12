@@ -9,7 +9,7 @@
 - Added layered raised surfaces and tactile depth to the display, keypad, operator/equal keys, navigation, settings, and supporting feature surfaces.
 - Scoped the correction to the default CALC dark skin; alternate iPhone/Samsung skins and other appearance modes remain separate.
 - Added regression assertions for the actual palette and raised keypad treatment.
-- Source updates are committed on `feature/smart-tools-foundation`; automated test execution, Android debug build, APK verification, and device rendering are still pending.
+- Source updates are committed on `feature/smart-tools-foundation`; GitHub Actions run #310 passed the JavaScript regression-suite step. Android debug build is still running; APK verification and device rendering remain pending.
  
 # Changelog
 
