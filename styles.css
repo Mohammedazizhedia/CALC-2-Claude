@@ -477,3 +477,30 @@ textarea:focus-visible {
 body[data-t="dark"] .screen{box-shadow:0 16px 42px rgba(0,0,0,.22)}
 body[data-t="dark"] .k{box-shadow:0 3px 0 rgba(0,0,0,.18)}
 body[data-t="dark"] .brand-copy span{color:#9CADC7}
+
+
+/* Figma-aligned CALC navigation hierarchy */
+.app-header{gap:12px}
+.brand-row .top-actions{gap:8px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;border:1px solid var(--line);border-radius:18px;background:var(--sur)}
+.mode-switch button{min-height:42px;border:0;border-radius:14px;background:transparent;color:var(--mut);font:inherit;font-size:.88rem;font-weight:750}
+.mode-switch button.on{background:var(--ac);color:var(--eqtx);box-shadow:0 5px 16px color-mix(in srgb,var(--ac) 22%,transparent)}
+.bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:0 0 auto;padding:6px;border:1px solid var(--line);border-radius:24px;background:var(--sur);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.bottom-nav button{min-width:0;min-height:58px;padding:5px 2px;border:0;border-radius:17px;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:.72rem;font-weight:700}
+.bottom-nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bottom-nav button.on{background:color-mix(in srgb,var(--ac) 15%,var(--sur));color:var(--ac2)}
+.bottom-nav button[hidden]{display:none}
+.app-header .tabs{display:none}
+.legacy-mode-menu{display:none}
+main.app{gap:10px}
+@media(max-width:520px){
+ .mode-switch button{min-height:40px;font-size:.82rem}
+ .bottom-nav{border-radius:22px}
+ .bottom-nav button{min-height:54px;font-size:.68rem}
+}
+@media(min-width:700px){
+ .mode-switch{max-width:380px}
+ .mode-switch button{min-height:46px}
+ .bottom-nav{max-width:680px;align-self:center;width:100%;padding:8px}
+ .bottom-nav button{min-height:62px;font-size:.82rem}
+}
