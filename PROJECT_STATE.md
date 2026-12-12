@@ -358,3 +358,11 @@
 - The voice-controls preference now hides the microphone, speak action, and voice-status row together.
 - Quick Settings tile now checks `TileService.isLocked()`; while keyguard is showing it launches the safe calculator Activity directly from the TileService, as Android guidance specifies. On an unlocked device it retains the API-appropriate collapse launch.
 - Automated regression coverage added for these behaviors. Physical-device lock-screen verification and the resulting Debug APK are still pending; do not claim lock-screen success until tested on the target device.
+
+### Android Debug build verification — workflow 314 (2026-12-12)
+- Commit: `3014374dfcb39dcb0b7704704a981be7a0ba8b1d` on `feature/smart-tools-foundation`; `main` was not modified.
+- Workflow run 314 completed successfully: JavaScript regression step PASS; Gradle `assembleDebug` PASS; `:app:validateSigningDebug` PASS; both artifact uploads PASS.
+- Debug artifact: `CALC-v0.1.314-debug`, artifact ID `16641417921`, ZIP size 4,955,266 bytes; archive SHA-256 `9bc7aa6534c0b5075dbb2de21b936aaf9600d804dc2496313df787e85155e8ba`.
+- Extracted APK: `CALC-v0.1.314-debug.apk`, 5,592,198 bytes. Workflow sets application ID `com.mohammed.calculator`, versionCode `314`, versionName `0.1.314`, and requires protected debug signing secrets. Device installation/runtime and independent APK signature verification remain NOT_TESTED.
+- Build log reports Gradle deprecation warnings for future Gradle 9 compatibility; no build failure.
+- Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
