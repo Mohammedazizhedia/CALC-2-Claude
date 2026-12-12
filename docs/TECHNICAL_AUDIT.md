@@ -223,3 +223,11 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - API 34+ launches via immutable `PendingIntent` passed to `startActivityAndCollapse`; pre-34 uses the Intent overload. MainActivity opts into `setShowWhenLocked(true)` and `setTurnScreenOn(true)`; it intentionally does not request keyguard dismissal.
 - Added regression tests for these contracts in commit `bd0016758f9897d0cfc0da4ee40ec607c105cb35`.
 - Automated source checks cannot prove the system shade is accessible while locked or that OEM policy permits it; physical-device validation remains NOT_TESTED.
+
+
+## 2026-12-12 — Lock-screen behavior and settings audit
+- Android's TileService reference states that a safe action may launch an Activity directly from the service while the device is locked; unsafe actions should use `unlockAndRun`. CALC's calculator is treated as a safe action.
+- Updated `CalculatorQuickTileService.onClick()` to call `isLocked()` and use `startActivity(intent)` for keyguard; unlocked flow uses `startActivityAndCollapse(PendingIntent)` on API 34+ and the Intent overload on earlier supported versions.
+- Activity keeps `setShowWhenLocked(true)` and `setTurnScreenOn(true)`; it does not dismiss the keyguard.
+- Default theme fallback is now `system`; default accent is Figma teal. Voice visibility setting now controls all three related UI elements.
+- Regression tests added. These source-level checks do not replace testing on the target device. Android may restrict Quick Settings on a secure lock screen depending on OEM/user settings.
