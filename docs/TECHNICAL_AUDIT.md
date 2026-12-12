@@ -210,3 +210,9 @@ Source-level review of the active `feature/smart-tools-foundation` branch: calcu
 - Figma icon node `9:73` exported to `icon.svg`; seven mobile mark slots and tablet mark slot updated. Mobile concept screenshot confirms the single-row icon header and five-item footer.
 - Native Activity enables showWhenLocked/turnScreenOn for API 27+ and legacy window flags otherwise; does not request keyguard dismissal. Quick Settings launch still depends on Android/OEM lock-screen tile policy and must be verified on-device.
 - Workflow 291 JavaScript suite PASS; Android build remains in progress, artifact not yet confirmed. Physical-device visual/accessibility/lock-screen checks NOT_TESTED.
+
+## 2026-12-12 — Approved icon packaging validation correction
+- `sharp` successfully rasterizes the approved `icon.svg` to `assets/icon.png` at 1024x1024. The first validation implementation compared escaped literal text instead of PNG signature bytes and therefore failed despite valid rasterization.
+- Corrected the workflow to compare the PNG signature against `bytes.fromhex('89504e470d0a1a0a')`, then verify dimensions.
+- Regression tests assert graphite/violet/lime identity and disallow the prior teal/gold palette.
+- Corrected workflow commit `b2a3f930111b5df17c1bc1635d3015389a4be489`; test commit `e204c8e101e022c7b55c97481fc82e3af87fd765`. New APK remains unverified pending a workflow run on the corrected commit.
