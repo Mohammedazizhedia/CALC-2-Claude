@@ -113,11 +113,22 @@ test('lock-screen Quick Settings launch is declared and uses the system tile lau
   assert.match(tile, /extends TileService/);
   assert.match(workflow, /QS_TILE/);
   assert.match(workflow, /BIND_QUICK_SETTINGS_TILE/);
-  assert.match(tile, /startActivityAndCollapse\(pending\)/);
+  assert.match(tile, /if \(isLocked\(\)\)\s*\{\s*startActivity\(intent\);\s*return;/);\n  assert.match(tile, /startActivityAndCollapse\(pending\)/);
   assert.match(tile, /startActivityAndCollapse\(intent\)/);
   assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
   assert.match(workflow, /android:name="\.CalculatorQuickTileService"[\s\S]*?BIND_QUICK_SETTINGS_TILE[\s\S]*?QS_TILE/);
   assert.match(activity, /setShowWhenLocked\(true\)/);
   assert.match(activity, /setTurnScreenOn\(true\)/);
   assert.doesNotMatch(activity, /requestDismissKeyguard|KeyguardManager/);
+});
+
+
+test('Figma visual defaults follow the device theme and restore persisted appearance choices', () => {
+  assert.match(app, /S\.theme=\['system','light','dark'\]\.indexOf\(ls\('calcTheme'\)\)>=0\?ls\('calcTheme'\):'system'/);
+  assert.match(app, /S\.accent=PAL\[ls\('calcAccent'\)\]\?ls\('calcAccent'\):'default'/);
+  for (const key of ['calcSkin', 'calcAccent', 'calcFont', 'calcShape', 'calcDensity', 'calcMotion', 'calcFontSize', 'calcLang', 'calcFinish', 'calcHaptics', 'calcVoiceControls']) {
+    assert.ok(app.includes(key), key + ' must be loaded and persisted');
+  }
+  assert.match(app, /var mq=window\.matchMedia\('\(prefers-color-scheme: dark\)'\)/);
+  assert.match(app, /if\(S\.theme==='system'\)applyTheme\(\)/);
 });
