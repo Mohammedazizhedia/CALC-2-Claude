@@ -1,0 +1,24 @@
+name: Add fonts
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download fonts
+        run: |
+          mkdir -p fonts
+          B=https://github.com/google/fonts/raw/main/ofl
+          curl -fL "$B/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o fonts/cairo.ttf
+          curl -fL "$B/tajawal/Tajawal-Regular.ttf" -o fonts/tajawal.ttf
+          curl -fL "$B/amiri/Amiri-Regular.ttf" -o fonts/amiri.ttf
+          cp IBMPlexSansArabic-Bold.ttf fonts/plex.ttf
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add fonts
+          git commit -m "Add fonts" || echo "nothing to commit"
+          git push
