@@ -1041,7 +1041,6 @@ body[data-skin="calc"]:is([data-t="dark"],[data-t="light"]) .screen.done .out{fo
   white-space:normal
 }
 .mode-trigger{min-width:90px}
-# set{display:grid}
 #set{font-size:0}
 #set svg{width:23px;height:23px;stroke-width:1.9}
 @media (orientation:portrait){
