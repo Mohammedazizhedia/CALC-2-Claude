@@ -359,6 +359,12 @@ function applyTheme(){
   var v={'--bg':n.bg,'--sur':n.sur,'--key':n.sv,'--fnbg':n.sv,'--line':n.line,'--tx':n.tx,'--mut':n.mut,'--clbg':n.clbg,'--cltx':n.cltx,'--ac':a[0],'--eqtx':a[1],'--opbg':a[2],'--ac2':a[3]};
   for(var p in v)st.setProperty(p,v[p]);
   st.fontFamily=FONTS[S.font][0];
+  var brandIcon=document.querySelector('.brand-icon');
+  if(brandIcon){
+    var useLightIcon=white||(!black&&!dk);
+    brandIcon.src=useLightIcon?'icon-light.svg':'icon.svg';
+    brandIcon.dataset.variant=useLightIcon?'light':'dark';
+  }
   document.querySelector('meta[name=theme-color]').content=n.bg;
 }
 if(mq.addEventListener)mq.addEventListener('change',function(){if(S.theme==='system')applyTheme()});
