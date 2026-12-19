@@ -5,7 +5,7 @@ var IC={
  sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
  auto:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
- gear:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9L3 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>',
  swap:'<svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>'
 };
@@ -331,7 +331,6 @@ $('modeMenuList').addEventListener('click',function(e){
   var b=e.target.closest('[data-mode-choice]');if(!b)return;
   selectMode(b.dataset.modeChoice);closeModeMenu(true);
 });
-$('toolsShortcut').addEventListener('click',function(){selectMode('tools')});
 $('historyShortcut').addEventListener('click',function(){selectMode('history')});
 document.addEventListener('click',function(e){
   if(e.target.closest('.mode-menu'))return;
@@ -360,6 +359,12 @@ function applyTheme(){
   var v={'--bg':n.bg,'--sur':n.sur,'--key':n.sv,'--fnbg':n.sv,'--line':n.line,'--tx':n.tx,'--mut':n.mut,'--clbg':n.clbg,'--cltx':n.cltx,'--ac':a[0],'--eqtx':a[1],'--opbg':a[2],'--ac2':a[3]};
   for(var p in v)st.setProperty(p,v[p]);
   st.fontFamily=FONTS[S.font][0];
+  var brandIcon=document.querySelector('.brand-icon');
+  if(brandIcon){
+    var useLightIcon=white||(!black&&!dk);
+    brandIcon.src=useLightIcon?'icon-light.svg':'icon.svg';
+    brandIcon.dataset.variant=useLightIcon?'light':'dark';
+  }
   document.querySelector('meta[name=theme-color]').content=n.bg;
 }
 if(mq.addEventListener)mq.addEventListener('change',function(){if(S.theme==='system')applyTheme()});
@@ -537,7 +542,7 @@ function applyLang(){
   document.querySelector('header').setAttribute('data-brand','CALC');
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
-  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('historyShortcut').setAttribute('aria-label',t('history'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
+  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('historyShortcut').setAttribute('aria-label',t('history'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
   $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));$('vA').setAttribute('aria-label',t('sourceValue'));$('uA').setAttribute('aria-label',t('sourceUnit'));$('vB').setAttribute('aria-label',t('convertedValue'));$('uB').setAttribute('aria-label',t('targetUnit'));
   applyTheme();applyVoiceControls();updateModeMenu();updateAngleAccessibility();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
 }

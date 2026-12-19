@@ -28,6 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/calc-fonts
+          key: calc-fonts-v1
       - name: Run JavaScript regression suite
         run: node --test tests/*.test.js
       - uses: actions/setup-java@v4
@@ -41,10 +46,19 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          mkdir -p www/fonts && cp index.html styles.css app.js expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js icon.svg www/
-          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
-          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
-          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o www/fonts/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
+          mkdir -p www/fonts "$HOME/.cache/calc-fonts"
+          cp index.html styles.css app.js expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js icon.svg icon-light.svg www/
+          fetch_font() {
+            local name="$1" url="$2" cached="$HOME/.cache/calc-fonts/$1"
+            if [ ! -s "$cached" ]; then
+              curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o "$cached.tmp" "$url"
+              mv "$cached.tmp" "$cached"
+            fi
+            cp "$cached" "www/fonts/$name"
+          }
+          fetch_font cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+          fetch_font tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
+          fetch_font amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
           for font in www/fonts/cairo.ttf www/fonts/tajawal.ttf www/fonts/amiri.ttf IBMPlexSansArabic-Bold.ttf; do
             if [ ! -s "$font" ]; then echo "::error::Required font asset is missing or empty: $font"; exit 1; fi
           done
@@ -221,6 +235,15 @@ jobs:
           sed -i 's#</application>#<service android:name=".CalculatorQuickTileService" android:label="CALC" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android
+          python3 - <<'PY'
+          from pathlib import Path
+          res = Path('android/app/src/main/res')
+          required = [res/'mipmap-anydpi-v26/ic_launcher.xml', res/'mipmap-hdpi/ic_launcher.png', res/'mipmap-xhdpi/ic_launcher.png', res/'mipmap-xxhdpi/ic_launcher.png', res/'mipmap-xxxhdpi/ic_launcher.png']
+          missing = [str(p) for p in required if not p.is_file() or p.stat().st_size == 0]
+          if missing:
+              raise SystemExit('Generated launcher icon set is incomplete: ' + ', '.join(missing))
+          print('Verified CALC launcher icon resources across Android densities')
+          PY
           npx cap sync
           cd android && chmod +x gradlew && ./gradlew assembleDebug
           cd ..

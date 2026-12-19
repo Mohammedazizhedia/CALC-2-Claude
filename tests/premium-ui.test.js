@@ -66,7 +66,7 @@ test('settings sheet remains scrollable within short mobile viewports', () => {
 test('Capacitor web bundle includes the CALC brand icon referenced by the header', () => {
   const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
   assert.match(html, /src="icon\.svg"/);
-  assert.match(workflow, /graph-engine\.js icon\.svg www\//);
+  assert.match(workflow, /graph-engine\.js icon\.svg icon-light\.svg www\//);
 });
 
 
@@ -161,4 +161,118 @@ test('final responsive authority keeps tablet and desktop keypad controls compac
   assert.match(responsive, /@media \(min-width:760px\) and \(min-height:500px\) and \(orientation:landscape\)/);
   assert.match(responsive, /@media \(max-height:620px\) and \(orientation:landscape\)/);
   assert.doesNotMatch(responsive, /font-size:clamp\(1\.2rem,5vmin,2rem\)/);
+});
+
+
+test('standard mode doubles the display share and compacts numeric keys while navigation moves beside history', () => {
+  assert.ok(html.indexOf('id="historyShortcut"') < html.indexOf('class="mode-menu"'));
+  assert.ok(html.indexOf('class="mode-menu"') < html.indexOf('id="modeMenuToggle"'));
+  assert.ok(html.indexOf('id="modeMenuToggle"') < html.indexOf('id="modeMenuList"'));
+  assert.match(html, /<nav class="bottom-nav"/);
+  assert.ok(css.includes('body[data-skin="calc"][data-mode="std"]'));
+  assert.ok(css.includes('30dvh'));
+  assert.ok(css.includes('body[data-mode="std"] .std .k'));
+  assert.ok(css.includes('width:84%;height:82%'));
+  assert.ok(css.includes('.bottom-nav{display:none!important}'));
+  assert.match(app, /\$\('toolsShortcut'\)\.setAttribute\('aria-label',t\('tools'\)\)/);
+  assert.match(app, /modeMenuToggle/);
+});
+
+
+test('mode dropdown is wide and readable and omits the redundant History entry', () => {
+  assert.doesNotMatch(html, /data-mode-choice="history"/);
+  assert.match(css, /\.mode-menu-list\{[\s\S]*?min-width:220px/);
+  assert.match(css, /\.mode-menu-list button\{[\s\S]*?font-size:1rem/);
+  assert.match(app, /gear:'<svg[\s\S]*?M12 8\.2a3\.8 3\.8 0 1 0/);
+  assert.ok(html.includes('id="historyShortcut"'));
+});
+
+test('Standard keys use clearer labels with tighter spacing', () => {
+  assert.match(css, /body\[data-mode="std"\] \.std\{gap:3px\}/);
+  assert.match(css, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?font-size:clamp\(\.98rem,1\.35vmin,1\.2rem\)/);
+});
+
+test('Scientific portrait separates the function and primary key grids without overlap', () => {
+  assert.match(css, /body\[data-mode="sci"\] \.sci\{[\s\S]*?grid-template-rows:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.std\{[\s\S]*?grid-template-rows:repeat\(5,minmax\(0,1fr\)\)/);
+});
+
+test('Scientific landscape fills the available calculator height in a balanced split', () => {
+  assert.match(css, /body\[data-mode="sci"\] #calc\{[\s\S]*?grid-template-rows:minmax\(0,1fr\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.screen\{[\s\S]*?height:auto;min-height:0/);
+  assert.match(css, /body\[data-mode="sci"\] \.pads\{[\s\S]*?height:100%;min-height:0/);
+});
+
+
+test('mode selector width is increased in its closed header trigger, not only its open menu', () => {
+  assert.match(css, /\.brand-row \.mode-trigger\{[\s\S]*?width:126px;min-width:126px/);
+  assert.match(css, /\.brand-row \.mode-trigger #modeLabel\{flex:1;text-align:center\}/);
+});
+test('standard keypad keys fill their cells and use a larger readable label size', () => {
+  assert.match(css, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?width:100%;height:100%/);
+  assert.match(css, /font-size:clamp\(1\.08rem,2\.2vmin,1\.5rem\)/);
+});
+test('pure white accent retains the active CALC visual system instead of falling back to legacy styling', () => {
+  assert.match(css, /body\[data-skin="calc"\]\[data-t="white"\]\{[\s\S]*?--s-hi:#FFFFFF/);
+  assert.match(css, /:is\(\[data-t="dark"\],\[data-t="light"\],\[data-t="white"\]\)/);
+  assert.match(css, /body\[data-skin="calc"\]\[data-t="white"\] \.k\{/);
+});
+test('scientific portrait display fills its allocated row and scientific keys fill their cells', () => {
+  assert.match(css, /body\[data-mode="sci"\] #calc\{[\s\S]*?grid-template-rows:minmax\(0,\.9fr\) minmax\(0,1\.1fr\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.screen\{[\s\S]*?height:100%;min-height:0;max-height:none/);
+  assert.match(css, /body\[data-mode="sci"\] \.sci \.k,[\s\S]*?width:100%;height:100%/);
+});
+test('scientific landscape display stretches through the full calculator height', () => {
+  assert.match(css, /@media\(min-width:700px\) and \(orientation:landscape\)\{[\s\S]*?body\[data-mode="sci"\] \.screen\{[\s\S]*?height:100%;min-height:0;max-height:none/);
+});
+
+
+test('header width rule targets the actual closed mode trigger and the trigger exists in the header', () => {
+  assert.match(html, /<header class="app-header">[\s\S]*?class="ib mode-trigger" id="modeMenuToggle"/);
+  assert.match(css, /\.brand-row \.top-actions \.mode-menu \.mode-trigger\{[\s\S]*?flex:0 0 126px;width:126px/);
+});
+test('standard keypad dimensions are enlarged in both portrait and landscape', () => {
+  const rules = css.slice(css.lastIndexOf('/* Corrective pass v2'));
+  assert.match(rules, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?width:100%;height:100%/);
+  assert.match(rules, /font-size:clamp\(1\.08rem,2\.2vmin,1\.5rem\)/);
+});
+test('white accent fully recolors the active CALC skin controls and keypad', () => {
+  const rules = css.slice(css.lastIndexOf('/* Corrective pass v2'));
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\]\{[\s\S]*?--bg:#FFFFFF/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.mode-menu-list/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.panel/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.k\.eq/);
+});
+
+
+test('scientific portrait uses a content-sized display row and gives all remaining height to both key grids', () => {
+  const finalRules = css.slice(css.lastIndexOf('/* Portrait scientific spacing correction'));
+  assert.match(finalRules, /grid-template-rows:\s*minmax\(0,\s*clamp\(160px,\s*22dvh,\s*260px\)\)\s*minmax\(0,\s*1fr\)/);
+  assert.match(finalRules, /#calc > \.screen[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(finalRules, /#calc > \.pads[\s\S]*?grid-row:\s*2;[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(finalRules, /\.pads > \.sci[\s\S]*?flex:\s*0 1 36%/);
+  assert.match(finalRules, /\.pads > \.std[\s\S]*?flex:\s*1 1 0/);
+});
+
+test('approved calculator prism icon remains identical and unfiltered in light and white themes', () => {
+  assert.match(html, /<img class="brand-icon" src="icon\.svg"/);
+  const finalRules = css.slice(css.lastIndexOf('/* The approved prism mark is theme-invariant'));
+  assert.match(finalRules, /data-t="light".*data-t="white"/);
+  assert.match(finalRules, /filter:\s*none/);
+  assert.match(finalRules, /mix-blend-mode:\s*normal/);
+  assert.match(icon, /#191A23/);
+  assert.match(icon, /#8C69DD/);
+  assert.match(icon, /#C4FF38/);
+});
+
+
+test('scientific landscape uses a full-height display and explicit four/five-row keypad grids', () => {
+  const rules = css.slice(css.lastIndexOf('/* Landscape scientific layout'));
+  assert.match(rules, /orientation:\s*landscape/);
+  assert.match(rules, /#calc[\s\S]*?grid-template-columns:\s*minmax\(150px,\s*\.62fr\)\s*minmax\(0,\s*1\.38fr\)/);
+  assert.match(rules, /#calc > \.screen[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(rules, /#calc > \.pads[\s\S]*?display:\s*grid[\s\S]*?height:\s*100%/);
+  assert.match(rules, /\.pads > \.sci[\s\S]*?grid-template-rows:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(rules, /\.pads > \.std[\s\S]*?grid-template-rows:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(rules, /\.pads > \.sci \.k,[\s\S]*?height:\s*100%;[\s\S]*?min-height:\s*0/);
 });

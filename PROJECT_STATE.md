@@ -1,3 +1,14 @@
+# Current verified work — 2026-12-19
+
+- Active branch: `feature/standard-display-and-top-menu`; PR #2 remains open and unmerged pending user visual acceptance.
+- Latest correction: scientific landscape is explicitly allocated as a full-height display column plus two independently sized keypad grids (4 scientific rows / 5 numeric rows); portrait retains its bounded display row and full-height key area.
+- In-app CALC branding switches between `icon.svg` (dark canvas) and `icon-light.svg` (light canvas) while preserving the same purple prism artwork. Android launcher uses the single canonical `icon.svg` for consistent identity across system themes.
+- CI now caches npm/font inputs and checks generated launcher resources. Build/test result for this latest correction is pending; do not reuse the previous run #360 as validation of these changes.
+- Repository hygiene: tracked files are app source, isolated calculation engines, native Android integrations, required fonts, tests, build workflow, and CALC-specific docs. No unrelated or generated files are present to delete. Generated `android/`, `www/`, `assets/`, dependency/build output and signing material remain ignored.
+- Required next gate: fresh CI (all tests + Android APK + launcher icon resource checks), then user validation of landscape and light-theme branding on device.
+
+---
+
 # CALC Project State
 
 ## Canonical development baseline
@@ -379,3 +390,63 @@
 - Source/CI status is VERIFIED. Physical phone/tablet visual comparison, touch-feel, and real-device orientation/split-screen behavior remain NOT_VERIFIED; do not mark the design fully accepted until checked on devices.
 - Feature inventory retained: standard/scientific calculation, strict expression engine, Arabic/English voice input and TTS, graphing, unit conversion, Smart Tools (percentage, increase/decrease, discount, tax, profit/margin, target-margin pricing, installments, date arithmetic), history, theme/settings, and Android Quick Settings/lock-screen integration.
 - No extra product feature was proven from the small legacy CALC repository or the source-unindexed KIMI-CALC repository during this pass. Do not port unverified code. Keep the old repositories untouched pending a source-level parity review.
+
+
+## Layout revision in progress — 2026-12-19
+- Working branch: `feature/standard-display-and-top-menu`, based on the latest `main` checkpoint.
+- Standard mode now allocates approximately twice the portrait height to the display, increases the display column in landscape, and reduces key size/typography.
+- Section navigation is moved from the bottom bar to a dropdown adjacent to History; the bottom bar no longer consumes layout space.
+- Automated verification: 104/104 JavaScript tests passed; Android Debug APK build and artifact upload succeeded in Actions run 339.
+- APK: `CALC-v0.1.343-debug.apk` (5,595,530 bytes; SHA-256 `53bb02bdc0beb83c5af7f6066ea77657f2f729e9c2c3a20864049c57e8879287`).
+- Physical-device visual validation and user acceptance remain pending.
+
+
+## Latest UI follow-up — 2026-12-19
+- Branch: `feature/standard-display-and-top-menu`.
+- Changes: wider mode menu without duplicate History, gear-shaped Settings icon, larger Standard key labels with tighter spacing, explicit Scientific portrait row sizing, and full-height Scientific landscape grid.
+- Automated workflow status: pending for commit `05a16447c4c750384dafdbd28a2a7f0ddc601178`.
+- Physical-device visual validation: NOT_TESTED.
+
+- Regression-test correction: the Settings icon assertion now checks the actual SVG gear path rather than expecting a circle element. Fresh CI verification pending.
+
+## Validation update — 2026-12-19
+- CI run #350: SUCCESS (`50495130713`). Regression suite: 108 passed / 0 failed.
+- Android debug build: SUCCESS; APK artifact `CALC-v0.1.350-debug` (`17312214390`).
+- APK SHA-256: `9db99790810bbebbaf944ab53233a2d84824e1c83791d975be877ae87a486cf1`.
+- Branch remains `feature/standard-display-and-top-menu`; PR #2 is open and mergeable. Physical-device visual/touch validation is still pending.
+
+
+## UI corrective pass — 2026-12-19
+- Active branch: `feature/standard-display-and-top-menu`.
+- Scope: closed header selector width, actual keypad size, pure-white theme parity, and scientific display height/unused-space correction.
+- Source and regression assertions updated; awaiting CI. Physical-device verification remains pending.
+
+
+## Corrective pass v2 — 2026-12-19
+- Corrected header selector sizing against the actual header DOM.
+- Standard keypad sizing now applies across portrait and landscape.
+- Expanded white-accent styling across the complete CALC skin instead of only the screen and keypad.
+- Regression assertions added; fresh CI and device validation pending.
+
+
+## Portrait scientific layout and theme-invariant app icon — 2026-12-19
+- Corrected the portrait scientific layout at the final cascade: the display now occupies a bounded content-sized row (160–260 CSS px, responsive to viewport height), while the two keypad grids share all remaining calculator height. This removes the oversized dead band caused by the former fractional display row combined with a capped/flex-sized display.
+- Kept the four-row scientific function grid and five-row numeric/operator grid fully stretched with no artificial top margin.
+- Explicitly preserve the approved violet 3D prism icon unchanged in light and white themes: same `icon.svg`, dark tile, purple prism and lime accent; no theme filter or blend alteration.
+- Added regression tests for the final portrait grid sizing and theme-invariant icon rendering.
+- Physical-device verification is still required; CI success alone does not prove visual acceptance.
+
+
+## CI follow-up — 2026-12-19
+- Workflow run #357 executed 118 regression tests; 116 passed and 2 newly added assertions failed because the tests expected CSS declarations without the actual formatting whitespace. The Android build step was skipped because the test step failed.
+- Corrected the assertions to accept CSS whitespace (`3daae17` then final assertion cleanup `9f9c059`). No application source rollback was needed.
+- A fresh CI run for the final assertion commit has not yet been returned by GitHub; do not mark tests/build green or publish a new APK until a successful run is confirmed.
+- PR #2 remains open and unmerged. Physical-device visual validation is still pending.
+
+
+## 2026-12-19 — Landscape and light-brand correction
+- Scientific landscape now uses a strict viewport-filling two-column grid: display on the left; scientific functions and numeric keypad in independent, explicitly sized grids on the right. All 4 scientific rows and 5 primary-key rows stretch within the available height, including short landscape viewports.
+- The in-app CALC brand mark now selects a light-canvas SVG in light/pure-white appearances and the original dark-canvas SVG in dark/pure-black appearances. Prism gradients, geometry and lime detail remain identical. Android launcher remains one stable cross-theme icon; it is generated from the canonical dark-canvas source.
+- Build workflow now caches npm and downloaded font assets, packages both in-app icon variants, and verifies Android launcher icon resources across density buckets after generation.
+- Repository hygiene review: all tracked source, native plugins, tests, fonts and documentation are CALC-specific and referenced by build/runtime/tests. No unrelated or generated files were found to delete; generated Android/www/assets/build outputs remain ignored and untracked.
+- Added landscape geometry and theme-icon regression coverage. CI/device validation pending.

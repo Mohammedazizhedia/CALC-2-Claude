@@ -1,3 +1,13 @@
+# Current decisions — 2026-12-19
+
+- In-app icon: use `icon.svg` for dark/pure-black appearance and `icon-light.svg` for light/pure-white appearance. The prism geometry and colors are identical; only the canvas changes.
+- Android launcher: keep one canonical `icon.svg` identity across system themes. The launcher icon is generated during CI and is not dynamically changed with the in-app theme.
+- Scientific landscape: use a viewport-bounded two-column grid; the screen occupies the first column and scientific/numeric key matrices occupy the second, with 4 and 5 rows respectively.
+- Repository cleanup: do not delete source, native integrations, tests, fonts or CALC-specific docs. Generated outputs and secrets are excluded through `.gitignore`.
+- Build efficiency: cache npm packages and fetched font inputs; retain tests, security audit, stable signing and Android packaging checks.
+
+---
+
 # Architecture and Product Decisions
 
 ## 2026-12-11 — Primary repository
@@ -25,3 +35,11 @@
 **Decision:** Develop on `feature/smart-tools-foundation`; keep `main` unchanged until regression tests and Android packaging are verified.
 
 **Reason:** The existing app is functional and should remain recoverable while the foundation is stabilized.
+
+
+## 2026-12-19 — Landscape and light-brand correction
+- Scientific landscape now uses a strict viewport-filling two-column grid: display on the left; scientific functions and numeric keypad in independent, explicitly sized grids on the right. All 4 scientific rows and 5 primary-key rows stretch within the available height, including short landscape viewports.
+- The in-app CALC brand mark now selects a light-canvas SVG in light/pure-white appearances and the original dark-canvas SVG in dark/pure-black appearances. Prism gradients, geometry and lime detail remain identical. Android launcher remains one stable cross-theme icon; it is generated from the canonical dark-canvas source.
+- Build workflow now caches npm and downloaded font assets, packages both in-app icon variants, and verifies Android launcher icon resources across density buckets after generation.
+- Repository hygiene review: all tracked source, native plugins, tests, fonts and documentation are CALC-specific and referenced by build/runtime/tests. No unrelated or generated files were found to delete; generated Android/www/assets/build outputs remain ignored and untracked.
+- Added landscape geometry and theme-icon regression coverage. CI/device validation pending.

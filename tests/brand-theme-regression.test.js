@@ -32,3 +32,27 @@ test('normal, matte and glossy are an independent finish setting',()=>{
   assert.match(source,/body\[data-finish="matte"\]/);
   assert.match(source,/body\[data-finish="gloss"\]/);
 });
+
+
+test('in-app calculator mark switches to a light canvas while preserving the same prism artwork',()=>{
+  const light=fs.readFileSync('icon-light.svg','utf8');
+  assert.match(app,/brandIcon\.src=useLightIcon\?'icon-light\.svg':'icon\.svg'/);
+  assert.match(app,/brandIcon\.dataset\.variant=useLightIcon\?'light':'dark'/);
+  assert.match(light,/id="paint1_linear_13_73"/);
+  assert.match(light,/fill="url\(#paint1_linear_13_73\)"/);
+  assert.match(light,/stop-color="#8C69DD"/);
+  assert.match(light,/stop-color="#494390"/);
+  assert.match(light,/stop-color="#FFFFFF"/);
+  assert.match(light,/stop-color="#F1EEF8"/);
+  assert.match(light,/fill="#C4FF38"/);
+});
+
+
+test('Android packaging includes both in-app marks and verifies the canonical launcher icon set',()=>{
+  assert.match(workflow,/icon\.svg icon-light\.svg www\//);
+  assert.match(workflow,/npx capacitor-assets generate --android/);
+  assert.match(workflow,/mipmap-anydpi-v26\/ic_launcher\.xml/);
+  assert.match(workflow,/mipmap-xxxhdpi\/ic_launcher\.png/);
+  assert.match(workflow,/cache: npm/);
+  assert.match(workflow,/calc-fonts-v1/);
+});
