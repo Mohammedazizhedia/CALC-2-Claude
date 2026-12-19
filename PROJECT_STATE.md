@@ -395,3 +395,5 @@
 - Changes: wider mode menu without duplicate History, gear-shaped Settings icon, larger Standard key labels with tighter spacing, explicit Scientific portrait row sizing, and full-height Scientific landscape grid.
 - Automated workflow status: pending for commit `05a16447c4c750384dafdbd28a2a7f0ddc601178`.
 - Physical-device visual validation: NOT_TESTED.
+
+- Regression-test correction: the Settings icon assertion now checks the actual SVG gear path rather than expecting a circle element. Fresh CI verification pending.
