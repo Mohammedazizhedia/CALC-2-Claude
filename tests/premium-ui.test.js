@@ -264,3 +264,15 @@ test('approved calculator prism icon remains identical and unfiltered in light a
   assert.match(icon, /#8C69DD/);
   assert.match(icon, /#C4FF38/);
 });
+
+
+test('scientific landscape uses a full-height display and explicit four/five-row keypad grids', () => {
+  const rules = css.slice(css.lastIndexOf('/* Landscape scientific layout'));
+  assert.match(rules, /orientation:\s*landscape/);
+  assert.match(rules, /#calc[\s\S]*?grid-template-columns:\s*minmax\(150px,\s*\.62fr\)\s*minmax\(0,\s*1\.38fr\)/);
+  assert.match(rules, /#calc > \.screen[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(rules, /#calc > \.pads[\s\S]*?display:\s*grid[\s\S]*?height:\s*100%/);
+  assert.match(rules, /\.pads > \.sci[\s\S]*?grid-template-rows:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(rules, /\.pads > \.std[\s\S]*?grid-template-rows:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(rules, /\.pads > \.sci \.k,[\s\S]*?height:\s*100%;[\s\S]*?min-height:\s*0/);
+});
