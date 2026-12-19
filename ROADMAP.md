@@ -1,3 +1,16 @@
+# Current execution gate — 2026-12-19
+
+- [x] Correct the scientific landscape layout with an explicit full-height display/keypad grid and complete 4-row/5-row key matrices.
+- [x] Add a light-canvas in-app logo variant with identical CALC prism artwork and automatic appearance switching.
+- [x] Keep the Android launcher identity canonical and add generated-resource checks.
+- [x] Cache npm and font inputs to reduce repeated CI setup time.
+- [x] Audit tracked repository contents; retain only CALC source, native integrations, assets, tests and project documentation.
+- [x] Add the project README and update continuity records.
+- [ ] Pass fresh CI for the latest branch head (tests, Android build, launcher resource checks).
+- [ ] Verify landscape layout and light-theme icon on the physical device; keep PR #2 unmerged until accepted.
+
+---
+
 # CALC Roadmap
 
 ## Engineering profile
