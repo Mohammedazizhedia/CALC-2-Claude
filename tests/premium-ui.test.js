@@ -228,7 +228,7 @@ test('scientific landscape display stretches through the full calculator height'
 
 
 test('header width rule targets the actual closed mode trigger and the trigger exists in the header', () => {
-  assert.match(html, /<header class="app-header">[\s\S]*?class="mode-trigger" id="modeMenuToggle"/);
+  assert.match(html, /<header class="app-header">[\s\S]*?class="ib mode-trigger" id="modeMenuToggle"/);
   assert.match(css, /\.brand-row \.top-actions \.mode-menu \.mode-trigger\{[\s\S]*?flex:0 0 126px;width:126px/);
 });
 test('standard keypad dimensions are enlarged in both portrait and landscape', () => {
