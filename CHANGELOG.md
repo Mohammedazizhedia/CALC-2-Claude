@@ -301,3 +301,5 @@
 - Automated regression coverage added for all requested layout behaviors. Device rendering and touch validation remain pending until the user tests the APK.
 
 - Test maintenance: corrected the Settings gear regression assertion to match the actual SVG path; fresh CI verification pending.
+
+- CI run #350 passed all 108 regression tests (0 failures) and produced `CALC-v0.1.350-debug`; APK artifact upload succeeded. Physical-device validation remains pending.
