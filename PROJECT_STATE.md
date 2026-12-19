@@ -403,3 +403,9 @@
 - Android debug build: SUCCESS; APK artifact `CALC-v0.1.350-debug` (`17312214390`).
 - APK SHA-256: `9db99790810bbebbaf944ab53233a2d84824e1c83791d975be877ae87a486cf1`.
 - Branch remains `feature/standard-display-and-top-menu`; PR #2 is open and mergeable. Physical-device visual/touch validation is still pending.
+
+
+## UI corrective pass — 2026-12-19
+- Active branch: `feature/standard-display-and-top-menu`.
+- Scope: closed header selector width, actual keypad size, pure-white theme parity, and scientific display height/unused-space correction.
+- Source and regression assertions updated; awaiting CI. Physical-device verification remains pending.
