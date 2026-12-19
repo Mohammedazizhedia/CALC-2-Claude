@@ -324,3 +324,10 @@
 - Explicitly preserve the approved violet 3D prism icon unchanged in light and white themes: same `icon.svg`, dark tile, purple prism and lime accent; no theme filter or blend alteration.
 - Added regression tests for the final portrait grid sizing and theme-invariant icon rendering.
 - Physical-device verification is still required; CI success alone does not prove visual acceptance.
+
+
+## CI follow-up — 2026-12-19
+- Workflow run #357 executed 118 regression tests; 116 passed and 2 newly added assertions failed because the tests expected CSS declarations without the actual formatting whitespace. The Android build step was skipped because the test step failed.
+- Corrected the assertions to accept CSS whitespace (`3daae17` then final assertion cleanup `9f9c059`). No application source rollback was needed.
+- A fresh CI run for the final assertion commit has not yet been returned by GitHub; do not mark tests/build green or publish a new APK until a successful run is confirmed.
+- PR #2 remains open and unmerged. Physical-device visual validation is still pending.
