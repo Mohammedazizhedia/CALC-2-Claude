@@ -419,3 +419,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Reduce Standard keypad key footprint and numeral typography to preserve a balanced reading/keypad hierarchy.
 - [x] Run JavaScript regression tests and Android debug build for this layout revision (Actions run 339: 104/104 tests passed; APK build and upload succeeded).
 - [ ] Validate portrait, landscape, tablet and short-height layouts on physical devices; visual acceptance remains pending.
+
+
+## 2026-12-19 — Calculator layout refinement follow-up
+- Widened the top mode dropdown and increased item typography; removed History from the dropdown because the dedicated History shortcut already exists.
+- Replaced the Settings control's adjustment-style glyph with a recognizable gear icon.
+- Standard mode: increased keypad label size while reducing gaps and slightly increasing key fill within each cell.
+- Scientific portrait: explicitly allocated four rows to scientific functions and five rows to primary keys, with a controlled separator to prevent overlap.
+- Scientific landscape: made the display and both keypad groups stretch through the available calculator height instead of leaving unused vertical space.
+- Automated regression coverage added for all requested layout behaviors. Device rendering and touch validation remain pending until the user tests the APK.
