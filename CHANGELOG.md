@@ -273,3 +273,11 @@
 - Physical-device installation/runtime and independent APK signature verification are still pending; CI success is not device validation. Gradle emitted deprecation warnings for Gradle 9 compatibility.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
 - Exact JavaScript regression result: **99 tests passed, 0 failed**.
+
+
+## 2026-12-19 — CALC main promotion and responsive sizing
+- Promoted the active smart-tools implementation to main; preserved the previous main tip in archive/main-before-promotion-2026-12-19.
+- Corrected the tablet/desktop keypad sizing cascade with bounded display height, compact key typography, responsive portrait/landscape layouts, and short-height adjustments.
+- Added a responsive regression test. GitHub Actions run 336 passed the JavaScript suite and Android debug build.
+- Device rendering is still pending; this is not yet a physical-device visual acceptance.
+- Artifact: CALC-v0.1.336-debug (ID 17309437460); run https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/50487172371
