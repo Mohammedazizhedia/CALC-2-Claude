@@ -248,10 +248,10 @@ test('white accent fully recolors the active CALC skin controls and keypad', () 
 test('scientific portrait uses a content-sized display row and gives all remaining height to both key grids', () => {
   const finalRules = css.slice(css.lastIndexOf('/* Portrait scientific spacing correction'));
   assert.match(finalRules, /grid-template-rows:\s*minmax\(0,\s*clamp\(160px,\s*22dvh,\s*260px\)\)\s*minmax\(0,\s*1fr\)/);
-  assert.match(finalRules, /#calc > \.screen[\s\S]*?height:100%;[\s\S]*?flex:none/);
-  assert.match(finalRules, /#calc > \.pads[\s\S]*?grid-row:2;[\s\S]*?height:100%;[\s\S]*?flex:none/);
-  assert.match(finalRules, /\.pads > \.sci[\s\S]*?flex:0 1 36%/);
-  assert.match(finalRules, /\.pads > \.std[\s\S]*?flex:1 1 0/);
+  assert.match(finalRules, /#calc > \.screen[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(finalRules, /#calc > \.pads[\s\S]*?grid-row:\s*2;[\s\S]*?height:\s*100%;[\s\S]*?flex:\s*none/);
+  assert.match(finalRules, /\.pads > \.sci[\s\S]*?flex:\s*0 1 36%/);
+  assert.match(finalRules, /\.pads > \.std[\s\S]*?flex:\s*1 1 0/);
 });
 
 test('approved calculator prism icon remains identical and unfiltered in light and white themes', () => {
@@ -259,7 +259,7 @@ test('approved calculator prism icon remains identical and unfiltered in light a
   const finalRules = css.slice(css.lastIndexOf('/* The approved prism mark is theme-invariant'));
   assert.match(finalRules, /data-t="light".*data-t="white"/);
   assert.match(finalRules, /filter:\s*none/);
-  assert.match(finalRules, /mix-blend-mode:normal/);
+  assert.match(finalRules, /mix-blend-mode:\s*normal/);
   assert.match(icon, /#191A23/);
   assert.match(icon, /#8C69DD/);
   assert.match(icon, /#C4FF38/);
