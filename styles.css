@@ -1210,3 +1210,76 @@ body[data-skin="calc"][data-t="white"] .seg button.on{
   color:#FFFFFF;background:#27364B;border-color:#27364B
 }
 body[data-skin="calc"][data-t="white"] .dot.on{outline-color:#27364B}
+
+
+/* Portrait scientific spacing correction: size the display row to its content,
+   then give every remaining calculator pixel to the scientific and numeric grids. */
+@media (orientation: portrait) {
+  body[data-mode="sci"] #calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, clamp(160px, 22dvh, 260px)) minmax(0, 1fr);
+    align-content: stretch;
+    gap: 8px;
+  }
+  body[data-mode="sci"] #calc > .screen {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    flex: none;
+  }
+  body[data-mode="sci"] #calc > .pads {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: none;
+    gap: 6px;
+  }
+  body[data-mode="sci"] .pads > .sci {
+    flex: 0 1 36%;
+    min-height: 0;
+    height: auto;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: stretch;
+    margin: 0;
+  }
+  body[data-mode="sci"] .pads > .std {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: stretch;
+    margin: 0;
+  }
+  body[data-mode="sci"] .pads > .sci .k,
+  body[data-mode="sci"] .pads > .std .k {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+}
+
+/* The approved prism mark is theme-invariant: light/white modes retain the
+   exact same dark tile, purple 3D calculator prism and lime detail. */
+body[data-skin="calc"]:is([data-t="light"], [data-t="white"]) .brand-icon {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  filter: none;
+  mix-blend-mode: normal;
+  object-fit: contain;
+  background: transparent;
+}
