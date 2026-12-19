@@ -367,3 +367,15 @@
 - Build log reports Gradle deprecation warnings for future Gradle 9 compatibility; no build failure.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
 - Exact JavaScript regression totals from the workflow log: **99 tests, 99 passed, 0 failed**.
+
+
+## Canonical branch and responsive correction — 2026-12-19
+- **Canonical/default branch: main.** It now points to 160fcf1480ef2f3c1363ba076ca411bf13defd71, the promoted feature/smart-tools-foundation revision plus the responsive sizing correction and regression guard.
+- The previous main tip (fbe263d072dd88c7de63948772b17ef0880d45f8) is preserved at archive/main-before-promotion-2026-12-19; its font assets and test-only commits were not destroyed.
+- feature/smart-tools-foundation remains as a temporary compatibility branch at the same promoted revision. The tests/premium-ui.test.js branch contains no independent product feature; retain it until final branch cleanup.
+- Root cause of oversized controls: late, high-specificity theme CSS overrode earlier responsive rules, including .screen flex sizing and .k typography based on 5vmin. This made the keypad scale with large tablet viewports.
+- Added a final responsive sizing authority after all legacy theme rules: bounded display height, compact key typography, touch-sized but non-oversized controls, portrait tablet layout, landscape split layout, and short-landscape adjustments. Added a regression assertion that guards the final cascade.
+- CI run 336 passed: JavaScript regression suite, Android debug build, and artifact upload. Artifact CALC-v0.1.336-debug, ID 17309437460, ZIP size 4,959,174 bytes, SHA-256 bc76bfa979d6fbf8bccadb1499f448586ceb3007434e59984bc1c5f87fdd94c5. Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/50487172371
+- Source/CI status is VERIFIED. Physical phone/tablet visual comparison, touch-feel, and real-device orientation/split-screen behavior remain NOT_VERIFIED; do not mark the design fully accepted until checked on devices.
+- Feature inventory retained: standard/scientific calculation, strict expression engine, Arabic/English voice input and TTS, graphing, unit conversion, Smart Tools (percentage, increase/decrease, discount, tax, profit/margin, target-margin pricing, installments, date arithmetic), history, theme/settings, and Android Quick Settings/lock-screen integration.
+- No extra product feature was proven from the small legacy CALC repository or the source-unindexed KIMI-CALC repository during this pass. Do not port unverified code. Keep the old repositories untouched pending a source-level parity review.
