@@ -339,7 +339,7 @@ document.addEventListener('click',function(e){
 });
 var mq=window.matchMedia('(prefers-color-scheme: dark)');
 var PAL={
- default:{l:['#087F79','#FFFFFF','#DCEFEB','#0B5D59'],d:['#47D1C4','#09101C','#1D3C4B','#47D1C4']},
+ default:{l:['#6D3FD1','#FFFFFF','#E7DCFB','#4B2394'],d:['#F5C451','#2A1B00','#3B2766','#F5C451']},
  teal:{l:['#0F766E','#FFFFFF','#99F6E4','#134E4A'],d:['#5EEAD4','#06302B','#0B3B36','#8CE8D4']},
  indigo:{l:['#4F46E5','#FFFFFF','#E0E7FF','#3730A3'],d:['#A5B4FC','#1E1B4B','#2A2753','#C7D2FE']},
  amber:{l:['#B45309','#FFFFFF','#FDE68A','#78350F'],d:['#FFC247','#392507','#604315','#FFE2A0']},
@@ -347,10 +347,10 @@ var PAL={
  black:{l:['#000000','#FFFFFF','#151515','#FFFFFF'],d:['#000000','#FFFFFF','#151515','#FFFFFF']},
  white:{l:['#FFFFFF','#080808','#F4F4F4','#080808'],d:['#FFFFFF','#080808','#F4F4F4','#080808']}
 };
-var AN={default:'أزرق|Blue',teal:'أخضر مزرق|Teal',indigo:'نيلي|Indigo',amber:'كهرماني|Amber',rose:'وردي|Rose',black:'أسود|Black',white:'أبيض|White'};
+var AN={default:'ذهبي|Gold',teal:'أخضر مزرق|Teal',indigo:'نيلي|Indigo',amber:'كهرماني|Amber',rose:'وردي|Rose',black:'أسود|Black',white:'أبيض|White'};
 var NEU={
- l:{bg:'#F2F5F8',sur:'#FFFFFF',sv:'#E7EDF2',tx:'#101B2A',mut:'#34465B',line:'#C5D0DA',clbg:'#FCE8E8',cltx:'#8F1725'},
- d:{bg:'#09101C',sur:'#121C2E',sv:'#21334D',tx:'#F0F5FC',mut:'#9CADC7',line:'#26364D',clbg:'#432B36',cltx:'#FFC2C8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
+ l:{bg:'#F6F2FC',sur:'#FFFFFF',sv:'#ECE5F8',tx:'#1E1233',mut:'#5B4B7A',line:'#D8CCEE',clbg:'#FFE4EA',cltx:'#B4234A'},
+ d:{bg:'#12091F',sur:'#1E1233',sv:'#2A1B47',tx:'#F3ECFF',mut:'#B9A9D9',line:'#4A3380',clbg:'#3A1530',cltx:'#FF8FA8'},b:{bg:'#000000',sur:'#090909',sv:'#151515',tx:'#FFFFFF',mut:'#D0D0D0',line:'#343434',clbg:'#40151A',cltx:'#FFD8DC'},w:{bg:'#FFFFFF',sur:'#FFFFFF',sv:'#F4F4F4',tx:'#080808',mut:'#303030',line:'#C8C8C8',clbg:'#FFE8E8',cltx:'#9E1111'}
 };
 var FS='system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif';
 var FONTS=[['"Cairo",'+FS,'Cairo'],['"Tajawal",'+FS,'Tajawal'],['"Amiri",serif','Amiri'],[FS,'النظام|System'],['"IBM Plex Sans Arabic",'+FS,'IBM Plex']].map(function(f){return f.length===2?[f[0],f[0],f[1]]:f});
