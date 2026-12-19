@@ -1,3 +1,13 @@
+# Latest changes — 2026-12-19
+
+- Scientific landscape now uses a strict full-height layout: display at left, four-row scientific pad and five-row numeric pad at right; keys stretch to their grid cells even on short landscape screens.
+- In-app branding changes only the icon canvas between light/dark appearances; the purple 3D calculator prism and lime detail remain identical.
+- Android launcher icon remains one stable canonical design and is generated from `icon.svg`; CI now verifies generated density resources.
+- GitHub Actions caches npm and downloaded font files to reduce repeated build setup.
+- Added README and refreshed project state, roadmap and architecture decisions. No unrelated tracked files were found; generated build folders and signing files remain excluded.
+
+---
+
 ## 2026-12-11 — Premium night-sky visual implementation
 - Applied a new user-authorized CALC visual direction: deep navy surfaces, teal-blue glass accents, warm gold actions, clearer calculator display, and coordinated tools/history/settings surfaces.
 - Updated dark theme defaults and amber accent defaults while retaining user-selectable light/dark modes and existing font/language controls.
