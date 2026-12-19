@@ -32,3 +32,17 @@ test('normal, matte and glossy are an independent finish setting',()=>{
   assert.match(source,/body\[data-finish="matte"\]/);
   assert.match(source,/body\[data-finish="gloss"\]/);
 });
+
+
+test('in-app calculator mark switches to a light canvas while preserving the same prism artwork',()=>{
+  const light=fs.readFileSync('icon-light.svg','utf8');
+  assert.match(app,/brandIcon\.src=useLightIcon\?'icon-light\.svg':'icon\.svg'/);
+  assert.match(app,/brandIcon\.dataset\.variant=useLightIcon\?'light':'dark'/);
+  assert.match(light,/id="paint1_linear_13_73"/);
+  assert.match(light,/fill="url\(#paint1_linear_13_73\)"/);
+  assert.match(light,/stop-color="#8C69DD"/);
+  assert.match(light,/stop-color="#494390"/);
+  assert.match(light,/stop-color="#FFFFFF"/);
+  assert.match(light,/stop-color="#F1EEF8"/);
+  assert.match(light,/fill="#C4FF38"/);
+});
