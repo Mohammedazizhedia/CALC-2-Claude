@@ -44,6 +44,10 @@ GitHub Actions runs the JavaScript regression suite, dependency audit and Androi
 | PROJECT_STATE.md, ROADMAP.md, CHANGELOG.md | Current baseline, release closure and history |
 | FUTURE_ROADMAP.md | Deferred proposals for later releases |
 
+## Documentation
+
+See [docs/README.md](docs/README.md) for the documentation index and [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md) for the file-retention and build-reference audit.
+
 ## Reopening the project
 The project is closed at the v0.1.368 baseline, not abandoned or locked. To continue, start from the latest main, review PROJECT_STATE.md, then select a bounded item from FUTURE_ROADMAP.md and create a new feature branch.
 
