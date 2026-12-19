@@ -397,3 +397,16 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - Artifact ID `16641417921`; archive SHA-256 `9bc7aa6534c0b5075dbb2de21b936aaf9600d804dc2496313df787e85155e8ba`.
 - Run: https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/49032751308
 - Regression result: **99/99 passed** (0 failures), confirmed from the workflow log.
+
+
+## Current authoritative checkpoint — 2026-12-19
+- [x] Promote the active CALC implementation to the canonical main branch.
+- [x] Preserve the former main history at archive/main-before-promotion-2026-12-19.
+- [x] Diagnose the oversized-key issue: late theme CSS overrode responsive sizing and used viewport-minimum typography that grew excessively on large screens.
+- [x] Add a final compact responsive layer for phones, tablet portrait, tablet landscape, desktop, and short landscape windows.
+- [x] Add a regression test preventing oversized tablet/desktop keypad typography from returning.
+- [x] Verify JavaScript regression suite and Android debug build in Actions run 336.
+- [ ] Install the resulting APK and compare actual rendering on a phone and tablet in portrait, landscape, and split-screen.
+- [ ] Review the remaining legacy CSS layers and consolidate them into one maintainable visual system after device comparison.
+- [ ] Complete source-level comparison of CALC and KIMI-CALC; no unverified code is to be ported.
+- [ ] After device verification, retire redundant branches while keeping the pre-promotion archive.
