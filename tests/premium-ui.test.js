@@ -202,3 +202,26 @@ test('Scientific landscape fills the available calculator height in a balanced s
   assert.match(css, /body\[data-mode="sci"\] \.screen\{[\s\S]*?height:auto;min-height:0/);
   assert.match(css, /body\[data-mode="sci"\] \.pads\{[\s\S]*?height:100%;min-height:0/);
 });
+
+
+test('mode selector width is increased in its closed header trigger, not only its open menu', () => {
+  assert.match(css, /\.brand-row \.mode-trigger\{[\s\S]*?width:126px;min-width:126px/);
+  assert.match(css, /\.brand-row \.mode-trigger #modeLabel\{flex:1;text-align:center\}/);
+});
+test('standard keypad keys fill their cells and use a larger readable label size', () => {
+  assert.match(css, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?width:100%;height:100%/);
+  assert.match(css, /font-size:clamp\(1\.08rem,2\.2vmin,1\.5rem\)/);
+});
+test('pure white accent retains the active CALC visual system instead of falling back to legacy styling', () => {
+  assert.match(css, /body\[data-skin="calc"\]\[data-t="white"\]\{[\s\S]*?--s-hi:#FFFFFF/);
+  assert.match(css, /:is\(\[data-t="dark"\],\[data-t="light"\],\[data-t="white"\]\)/);
+  assert.match(css, /body\[data-skin="calc"\]\[data-t="white"\] \.k\{/);
+});
+test('scientific portrait display fills its allocated row and scientific keys fill their cells', () => {
+  assert.match(css, /body\[data-mode="sci"\] #calc\{[\s\S]*?grid-template-rows:minmax\(0,\.9fr\) minmax\(0,1\.1fr\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.screen\{[\s\S]*?height:100%;min-height:0;max-height:none/);
+  assert.match(css, /body\[data-mode="sci"\] \.sci \.k,[\s\S]*?width:100%;height:100%/);
+});
+test('scientific landscape display stretches through the full calculator height', () => {
+  assert.match(css, /@media\(min-width:700px\) and \(orientation:landscape\)\{[\s\S]*?body\[data-mode="sci"\] \.screen\{[\s\S]*?height:100%;min-height:0;max-height:none/);
+});
