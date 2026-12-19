@@ -42,3 +42,12 @@ This closure freezes the v0.1.368 scope; it does not prevent future changes. For
 
 ## Current next action
 None. The current release scope is closed. Future proposals are recorded separately in FUTURE_ROADMAP.md.
+
+
+## Repository hygiene — final tracked-tree audit
+- Reviewed the complete recursive `main` tree and cross-checked runtime script loading, Android copy steps, native integration copy, test glob, package manifest/lockfile and asset usage.
+- No tracked file was proven unused; no source, test, asset, dependency manifest or required documentation was deleted.
+- Preserved the dated foundation audit under `docs/archive/` and added a current audit plus documentation index.
+- Confirmed generated Android/web/assets/dependency outputs and signing material remain excluded by `.gitignore`.
+- Historical branches remain visible for recovery/traceability; `main` alone is canonical. The available GitHub integration did not expose a safe branch-delete action, so no branch refs were rewritten or force-deleted.
+- See `docs/REPOSITORY_AUDIT.md` for the complete decisions and limits.
