@@ -258,7 +258,7 @@ test('approved calculator prism icon remains identical and unfiltered in light a
   assert.match(html, /<img class="brand-icon" src="icon\.svg"/);
   const finalRules = css.slice(css.lastIndexOf('/* The approved prism mark is theme-invariant'));
   assert.match(finalRules, /data-t="light".*data-t="white"/);
-  assert.match(finalRules, /filter:none/);
+  assert.match(finalRules, /filter:\\s*none/);
   assert.match(finalRules, /mix-blend-mode:normal/);
   assert.match(icon, /#191A23/);
   assert.match(icon, /#8C69DD/);
