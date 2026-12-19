@@ -66,7 +66,7 @@ test('settings sheet remains scrollable within short mobile viewports', () => {
 test('Capacitor web bundle includes the CALC brand icon referenced by the header', () => {
   const workflow = fs.readFileSync('.github/workflows/build-apk.yml', 'utf8');
   assert.match(html, /src="icon\.svg"/);
-  assert.match(workflow, /graph-engine\.js icon\.svg www\//);
+  assert.match(workflow, /graph-engine\.js icon\.svg icon-light\.svg www\//);
 });
 
 
