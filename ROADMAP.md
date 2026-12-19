@@ -437,3 +437,10 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 ## 2026-12-19 — Corrective UI pass
 - Correct the closed header mode trigger width, restore full-cell keypad sizing with larger key labels, preserve CALC visual styling in pure-white accent mode, and fill the scientific display allocation.
 - Regression coverage added; CI and physical-device verification pending.
+
+
+## 2026-12-19 — Corrective pass v2
+- Tightened the selector to the actual closed header trigger and applied a fixed, responsive width there.
+- Standard keypad cells now fill their grid slots in both orientations, with larger labels.
+- White accent now recolors the complete active CALC skin, including header actions, mode menu, screen, keys, and settings surfaces.
+- Fresh CI and physical-device verification remain pending.
