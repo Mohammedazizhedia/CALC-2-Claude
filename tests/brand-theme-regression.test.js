@@ -46,3 +46,13 @@ test('in-app calculator mark switches to a light canvas while preserving the sam
   assert.match(light,/stop-color="#F1EEF8"/);
   assert.match(light,/fill="#C4FF38"/);
 });
+
+
+test('Android packaging includes both in-app marks and verifies the canonical launcher icon set',()=>{
+  assert.match(workflow,/icon\.svg icon-light\.svg www\//);
+  assert.match(workflow,/npx capacitor-assets generate --android/);
+  assert.match(workflow,/mipmap-anydpi-v26\/ic_launcher\.xml/);
+  assert.match(workflow,/mipmap-xxxhdpi\/ic_launcher\.png/);
+  assert.match(workflow,/cache: npm/);
+  assert.match(workflow,/calc-fonts-v1/);
+});
