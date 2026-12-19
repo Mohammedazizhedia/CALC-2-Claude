@@ -1,3 +1,14 @@
+# Current verified work — 2026-12-19
+
+- Active branch: `feature/standard-display-and-top-menu`; PR #2 remains open and unmerged pending user visual acceptance.
+- Latest correction: scientific landscape is explicitly allocated as a full-height display column plus two independently sized keypad grids (4 scientific rows / 5 numeric rows); portrait retains its bounded display row and full-height key area.
+- In-app CALC branding switches between `icon.svg` (dark canvas) and `icon-light.svg` (light canvas) while preserving the same purple prism artwork. Android launcher uses the single canonical `icon.svg` for consistent identity across system themes.
+- CI now caches npm/font inputs and checks generated launcher resources. Build/test result for this latest correction is pending; do not reuse the previous run #360 as validation of these changes.
+- Repository hygiene: tracked files are app source, isolated calculation engines, native Android integrations, required fonts, tests, build workflow, and CALC-specific docs. No unrelated or generated files are present to delete. Generated `android/`, `www/`, `assets/`, dependency/build output and signing material remain ignored.
+- Required next gate: fresh CI (all tests + Android APK + launcher icon resource checks), then user validation of landscape and light-theme branding on device.
+
+---
+
 # CALC Project State
 
 ## Canonical development baseline
