@@ -183,7 +183,7 @@ test('mode dropdown is wide and readable and omits the redundant History entry',
   assert.doesNotMatch(html, /data-mode-choice="history"/);
   assert.match(css, /\.mode-menu-list\{[\s\S]*?min-width:220px/);
   assert.match(css, /\.mode-menu-list button\{[\s\S]*?font-size:1rem/);
-  assert.match(app, /gear:'<svg[\s\S]*?circle cx="12" cy="12"/);
+  assert.match(app, /gear:'<svg[\s\S]*?M12 8\.2a3\.8 3\.8 0 1 0/);
   assert.ok(html.includes('id="historyShortcut"'));
 });
 
