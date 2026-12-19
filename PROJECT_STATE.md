@@ -409,3 +409,10 @@
 - Active branch: `feature/standard-display-and-top-menu`.
 - Scope: closed header selector width, actual keypad size, pure-white theme parity, and scientific display height/unused-space correction.
 - Source and regression assertions updated; awaiting CI. Physical-device verification remains pending.
+
+
+## Corrective pass v2 — 2026-12-19
+- Corrected header selector sizing against the actual header DOM.
+- Standard keypad sizing now applies across portrait and landscape.
+- Expanded white-accent styling across the complete CALC skin instead of only the screen and keypad.
+- Regression assertions added; fresh CI and device validation pending.
