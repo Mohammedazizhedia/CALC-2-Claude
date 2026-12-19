@@ -416,3 +416,11 @@
 - Standard keypad sizing now applies across portrait and landscape.
 - Expanded white-accent styling across the complete CALC skin instead of only the screen and keypad.
 - Regression assertions added; fresh CI and device validation pending.
+
+
+## Portrait scientific layout and theme-invariant app icon — 2026-12-19
+- Corrected the portrait scientific layout at the final cascade: the display now occupies a bounded content-sized row (160–260 CSS px, responsive to viewport height), while the two keypad grids share all remaining calculator height. This removes the oversized dead band caused by the former fractional display row combined with a capped/flex-sized display.
+- Kept the four-row scientific function grid and five-row numeric/operator grid fully stretched with no artificial top margin.
+- Explicitly preserve the approved violet 3D prism icon unchanged in light and white themes: same `icon.svg`, dark tile, purple prism and lime accent; no theme filter or blend alteration.
+- Added regression tests for the final portrait grid sizing and theme-invariant icon rendering.
+- Physical-device verification is still required; CI success alone does not prove visual acceptance.
