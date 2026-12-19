@@ -303,3 +303,10 @@
 - Test maintenance: corrected the Settings gear regression assertion to match the actual SVG path; fresh CI verification pending.
 
 - CI run #350 passed all 108 regression tests (0 failures) and produced `CALC-v0.1.350-debug`; APK artifact upload succeeded. Physical-device validation remains pending.
+
+
+## 2026-12-19 — UI corrections
+- Increased the closed mode selector width in the header rather than only widening its expanded menu.
+- Restored full-cell keypad dimensions and increased key-label size.
+- Preserved the active CALC visual identity when selecting pure white.
+- Made the scientific display fill its allocated region in portrait and landscape.
