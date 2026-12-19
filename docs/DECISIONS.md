@@ -25,3 +25,11 @@
 **Decision:** Develop on `feature/smart-tools-foundation`; keep `main` unchanged until regression tests and Android packaging are verified.
 
 **Reason:** The existing app is functional and should remain recoverable while the foundation is stabilized.
+
+
+## 2026-12-19 — Landscape and light-brand correction
+- Scientific landscape now uses a strict viewport-filling two-column grid: display on the left; scientific functions and numeric keypad in independent, explicitly sized grids on the right. All 4 scientific rows and 5 primary-key rows stretch within the available height, including short landscape viewports.
+- The in-app CALC brand mark now selects a light-canvas SVG in light/pure-white appearances and the original dark-canvas SVG in dark/pure-black appearances. Prism gradients, geometry and lime detail remain identical. Android launcher remains one stable cross-theme icon; it is generated from the canonical dark-canvas source.
+- Build workflow now caches npm and downloaded font assets, packages both in-app icon variants, and verifies Android launcher icon resources across density buckets after generation.
+- Repository hygiene review: all tracked source, native plugins, tests, fonts and documentation are CALC-specific and referenced by build/runtime/tests. No unrelated or generated files were found to delete; generated Android/www/assets/build outputs remain ignored and untracked.
+- Added landscape geometry and theme-icon regression coverage. CI/device validation pending.
