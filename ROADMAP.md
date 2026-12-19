@@ -430,3 +430,5 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - Automated regression coverage added for all requested layout behaviors. Device rendering and touch validation remain pending until the user tests the APK.
 
 - Follow-up CI initially exposed an overly specific test assertion for the new gear SVG; the assertion was corrected to validate the actual gear path. A fresh full run is pending.
+
+- **Automated validation completed:** GitHub Actions run #350 (`50495130713`) passed: 108 tests, 0 failures; Android debug APK build and both artifact uploads succeeded. APK artifact: `CALC-v0.1.350-debug` (artifact `17312214390`). Physical-device visual/touch validation remains the final acceptance gate.
