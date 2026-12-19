@@ -225,3 +225,21 @@ test('scientific portrait display fills its allocated row and scientific keys fi
 test('scientific landscape display stretches through the full calculator height', () => {
   assert.match(css, /@media\(min-width:700px\) and \(orientation:landscape\)\{[\s\S]*?body\[data-mode="sci"\] \.screen\{[\s\S]*?height:100%;min-height:0;max-height:none/);
 });
+
+
+test('header width rule targets the actual closed mode trigger and the trigger exists in the header', () => {
+  assert.match(html, /<header class="app-header">[\s\S]*?class="mode-trigger" id="modeMenuToggle"/);
+  assert.match(css, /\.brand-row \.top-actions \.mode-menu \.mode-trigger\{[\s\S]*?flex:0 0 126px;width:126px/);
+});
+test('standard keypad dimensions are enlarged in both portrait and landscape', () => {
+  const rules = css.slice(css.lastIndexOf('/* Corrective pass v2'));
+  assert.match(rules, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?width:100%;height:100%/);
+  assert.match(rules, /font-size:clamp\(1\.08rem,2\.2vmin,1\.5rem\)/);
+});
+test('white accent fully recolors the active CALC skin controls and keypad', () => {
+  const rules = css.slice(css.lastIndexOf('/* Corrective pass v2'));
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\]\{[\s\S]*?--bg:#FFFFFF/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.mode-menu-list/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.panel/);
+  assert.match(rules, /body\[data-skin="calc"\]\[data-t="white"\] \.k\.eq/);
+});
