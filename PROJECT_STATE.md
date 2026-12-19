@@ -385,4 +385,6 @@
 - Working branch: `feature/standard-display-and-top-menu`, based on the latest `main` checkpoint.
 - Standard mode now allocates approximately twice the portrait height to the display, increases the display column in landscape, and reduces key size/typography.
 - Section navigation is moved from the bottom bar to a dropdown adjacent to History; the bottom bar no longer consumes layout space.
-- Automated CI and physical-device visual validation are pending. Do not treat the UI as accepted until the user tests the APK.
+- Automated verification: 104/104 JavaScript tests passed; Android Debug APK build and artifact upload succeeded in Actions run 339.
+- APK: `CALC-v0.1.343-debug.apk` (5,595,530 bytes; SHA-256 `53bb02bdc0beb83c5af7f6066ea77657f2f729e9c2c3a20864049c57e8879287`).
+- Physical-device visual validation and user acceptance remain pending.
