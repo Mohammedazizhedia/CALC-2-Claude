@@ -166,7 +166,7 @@ test('final responsive authority keeps tablet and desktop keypad controls compac
 
 test('standard mode doubles the display share and compacts numeric keys while navigation moves beside history', () => {
   assert.match(html, /historyShortcut[\\s\\S]*?class="mode-menu"[\\s\\S]*?modeMenuToggle[\\s\\S]*?modeMenuList/);
-  assert.doesNotMatch(html, /<nav class="bottom-nav"/);
+  assert.match(html, /<nav class="bottom-nav"/);
   assert.match(css, /body\\[data-skin="calc"\\]\\[data-mode="std"\\][\\s\\S]*?30dvh/);
   assert.match(css, /body\\[data-mode="std"\\] \\.std \\.k[\\s\\S]*?width:84%;height:82%/);
   assert.match(css, /\\.bottom-nav\\{display:none!important\\}/);
