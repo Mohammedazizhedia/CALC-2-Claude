@@ -1132,3 +1132,81 @@ body[data-skin="calc"][data-t="white"] .bottom-nav button.on{color:#111111;backg
  body[data-mode="std"] .std .k{width:100%;height:100%;min-height:0;font-size:clamp(1.08rem,2.2vmin,1.5rem);border-radius:13px}
  body[data-mode="std"] .std .k.eq{font-size:clamp(1.2rem,2.5vmin,1.7rem)}
 }
+
+
+/* Corrective pass v2: target the real header control and make key sizing
+   independent of orientation-specific legacy sizing rules. */
+.brand-row .top-actions .mode-menu .mode-trigger{
+  flex:0 0 126px;width:126px;min-width:126px;max-width:126px;
+  justify-content:space-between;padding-inline:12px
+}
+.brand-row .top-actions .mode-menu .mode-trigger #modeLabel{
+  display:block;flex:1 1 auto;min-width:0;text-align:center
+}
+@media(max-width:520px){
+  .brand-row .top-actions .mode-menu .mode-trigger{
+    flex-basis:112px;width:112px;min-width:112px;max-width:112px
+  }
+}
+/* Standard keypad: fill the grid cells in portrait AND landscape. */
+body[data-mode="std"] .std .k{
+  width:100%;height:100%;min-height:0;justify-self:stretch;align-self:stretch;
+  font-size:clamp(1.08rem,2.2vmin,1.5rem);line-height:1.15
+}
+body[data-mode="std"] .std .k.fn{font-size:clamp(.88rem,1.8vmin,1.18rem)}
+body[data-mode="std"] .std .k.eq{font-size:clamp(1.2rem,2.5vmin,1.7rem)}
+/* White accent is a complete recolor of the current CALC skin, not a legacy fallback. */
+body[data-skin="calc"][data-t="white"]{
+  --bg:#FFFFFF;--sur:#FFFFFF;--key:#F0F1F3;--fnbg:#E8EAED;--line:#D5D9DE;
+  --tx:#111827;--mut:#4B5563;--ac:#27364B;--eqtx:#FFFFFF;--opbg:#E7ECF2;
+  --ac2:#26364A;--clbg:#FDE8E8;--cltx:#A32626;
+  color-scheme:light;background:#FFFFFF;color:#111827
+}
+body[data-skin="calc"][data-t="white"]::before{display:none!important}
+body[data-skin="calc"][data-t="white"] .app-header,
+body[data-skin="calc"][data-t="white"] .brand-row{color:#111827}
+body[data-skin="calc"][data-t="white"] header::before{color:#27364B;text-shadow:none}
+body[data-skin="calc"][data-t="white"] .ib,
+body[data-skin="calc"][data-t="white"] .mic,
+body[data-skin="calc"][data-t="white"] .speak{
+  color:#26364A;background:#FFFFFF;border:1px solid #D5D9DE;
+  box-shadow:0 2px 7px rgba(15,23,42,.08);backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body[data-skin="calc"][data-t="white"] .mode-menu-list{
+  background:#FFFFFF;border:1px solid #D5D9DE;box-shadow:0 12px 28px rgba(15,23,42,.14)
+}
+body[data-skin="calc"][data-t="white"] .mode-menu-list button{color:#1F2937}
+body[data-skin="calc"][data-t="white"] .mode-menu-list button:active,
+body[data-skin="calc"][data-t="white"] .mode-menu-list button[aria-current="true"]{
+  color:#FFFFFF;background:#27364B
+}
+body[data-skin="calc"][data-t="white"] .screen{
+  background:#FFFFFF;border-color:#D5D9DE;box-shadow:0 5px 18px rgba(15,23,42,.07)
+}
+body[data-skin="calc"][data-t="white"] .expr{color:#111827}
+body[data-skin="calc"][data-t="white"] .out,
+body[data-skin="calc"][data-t="white"] .voice-status{color:#4B5563}
+body[data-skin="calc"][data-t="white"] .k{
+  color:#172033;background:#F4F5F7;border-color:#D5D9DE;
+  box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 #D5D9DE,0 4px 8px rgba(15,23,42,.07)
+}
+body[data-skin="calc"][data-t="white"] .k.op,
+body[data-skin="calc"][data-t="white"] .k.fn{color:#26364A;background:#E9EDF2;border-color:#D5D9DE}
+body[data-skin="calc"][data-t="white"] .k.cl{color:#A32626;background:#FDE8E8}
+body[data-skin="calc"][data-t="white"] .k.eq{color:#FFFFFF;background:#27364B;border-color:#27364B}
+body[data-skin="calc"][data-t="white"] .panel{
+  color:#111827;background:#FFFFFF;border-color:#D5D9DE
+}
+body[data-skin="calc"][data-t="white"] .row{
+  color:#111827;background:#F8F9FA;border-color:#E1E5EA
+}
+body[data-skin="calc"][data-t="white"] .settings-section-title span{
+  color:#26364A;background:#E9EDF2;box-shadow:none
+}
+body[data-skin="calc"][data-t="white"] .seg button{
+  color:#26364A;background:#F1F3F5;border-color:#D5D9DE
+}
+body[data-skin="calc"][data-t="white"] .seg button.on{
+  color:#FFFFFF;background:#27364B;border-color:#27364B
+}
+body[data-skin="calc"][data-t="white"] .dot.on{outline-color:#27364B}
