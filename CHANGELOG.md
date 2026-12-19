@@ -290,3 +290,12 @@
 - Scientific, graphing, converter, tools, and history modes retain their existing selection logic.
 - GitHub Actions run 339 passed all 104 JavaScript tests and produced `CALC-v0.1.343-debug.apk` (5,595,530 bytes; SHA-256 `53bb02bdc0beb83c5af7f6066ea77657f2f729e9c2c3a20864049c57e8879287`).
 - Physical-device visual verification remains pending.
+
+
+## 2026-12-19 — Calculator layout refinement follow-up
+- Widened the top mode dropdown and increased item typography; removed History from the dropdown because the dedicated History shortcut already exists.
+- Replaced the Settings control's adjustment-style glyph with a recognizable gear icon.
+- Standard mode: increased keypad label size while reducing gaps and slightly increasing key fill within each cell.
+- Scientific portrait: explicitly allocated four rows to scientific functions and five rows to primary keys, with a controlled separator to prevent overlap.
+- Scientific landscape: made the display and both keypad groups stretch through the available calculator height instead of leaving unused vertical space.
+- Automated regression coverage added for all requested layout behaviors. Device rendering and touch validation remain pending until the user tests the APK.
