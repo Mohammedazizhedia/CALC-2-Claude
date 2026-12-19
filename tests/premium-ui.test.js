@@ -71,7 +71,7 @@ test('Capacitor web bundle includes the CALC brand icon referenced by the header
 
 
 test('light theme semantic text and result colors maintain strong contrast', () => {
-  assert.match(app, /l:\{bg:'#F2F5F8',sur:'#FFFFFF',sv:'#E7EDF2',tx:'#101B2A',mut:'#34465B',line:'#C5D0DA'/);
+  assert.match(app, /l:\{bg:'#F6F2FC',sur:'#FFFFFF',sv:'#ECE5F8',tx:'#1E1233',mut:'#5B4B7A',line:'#D8CCEE'/);  
   assert.match(css, /body\[data-t="light"\] \.out,[\s\S]*?color:#26384D/);
   assert.match(css, /body\[data-t="light"\] \.hist-expression,[\s\S]*?color:#34465B/);
 });
