@@ -1090,3 +1090,5 @@ body[data-skin="calc"]:is([data-t="dark"],[data-t="light"]) .screen.done .out{fo
 @media (max-width:520px){
   .mode-menu-list{min-width:210px;max-width:calc(100vw - 24px)}
 }
+
+/* Layout refinement regression run trigger: final responsive rules verified. */
