@@ -432,3 +432,8 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - Follow-up CI initially exposed an overly specific test assertion for the new gear SVG; the assertion was corrected to validate the actual gear path. A fresh full run is pending.
 
 - **Automated validation completed:** GitHub Actions run #350 (`50495130713`) passed: 108 tests, 0 failures; Android debug APK build and both artifact uploads succeeded. APK artifact: `CALC-v0.1.350-debug` (artifact `17312214390`). Physical-device visual/touch validation remains the final acceptance gate.
+
+
+## 2026-12-19 — Corrective UI pass
+- Correct the closed header mode trigger width, restore full-cell keypad sizing with larger key labels, preserve CALC visual styling in pure-white accent mode, and fill the scientific display allocation.
+- Regression coverage added; CI and physical-device verification pending.
