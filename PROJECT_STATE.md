@@ -388,3 +388,10 @@
 - Automated verification: 104/104 JavaScript tests passed; Android Debug APK build and artifact upload succeeded in Actions run 339.
 - APK: `CALC-v0.1.343-debug.apk` (5,595,530 bytes; SHA-256 `53bb02bdc0beb83c5af7f6066ea77657f2f729e9c2c3a20864049c57e8879287`).
 - Physical-device visual validation and user acceptance remain pending.
+
+
+## Latest UI follow-up — 2026-12-19
+- Branch: `feature/standard-display-and-top-menu`.
+- Changes: wider mode menu without duplicate History, gear-shaped Settings icon, larger Standard key labels with tighter spacing, explicit Scientific portrait row sizing, and full-height Scientific landscape grid.
+- Automated workflow status: pending for commit `05a16447c4c750384dafdbd28a2a7f0ddc601178`.
+- Physical-device visual validation: NOT_TESTED.
