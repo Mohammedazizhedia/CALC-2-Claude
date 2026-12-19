@@ -149,3 +149,16 @@ test('approved CALC dark visual system uses the Figma navy and teal palette, not
   assert.match(css, /\.bottom-nav button\.on\{[\s\S]*?rgba\(71,209,196/);
   assert.match(css, /\.panel \.seg button\.on\{[\s\S]*?background:var\(--ac\)/);
 });
+
+
+test('final responsive authority keeps tablet and desktop keypad controls compact after every theme override', () => {
+  const responsive = css.slice(css.lastIndexOf('/* Final responsive authority'));
+  assert.ok(responsive.length > 0, 'final responsive authority must be last in the cascade');
+  assert.match(responsive, /font-size:clamp\(\.95rem,1\.25vmin,1\.25rem\)/);
+  assert.match(responsive, /flex:0 0 clamp\(104px,15dvh,168px\)/);
+  assert.match(responsive, /grid-template-columns:minmax\(190px,\.62fr\) minmax\(0,1\.38fr\)/);
+  assert.match(responsive, /@media \(min-width:700px\) and \(orientation:portrait\)/);
+  assert.match(responsive, /@media \(min-width:760px\) and \(min-height:500px\) and \(orientation:landscape\)/);
+  assert.match(responsive, /@media \(max-height:620px\) and \(orientation:landscape\)/);
+  assert.doesNotMatch(responsive, /font-size:clamp\(1\.2rem,5vmin,2rem\)/);
+});
