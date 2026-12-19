@@ -177,3 +177,28 @@ test('standard mode doubles the display share and compacts numeric keys while na
   assert.match(app, /\$\('toolsShortcut'\)\.setAttribute\('aria-label',t\('tools'\)\)/);
   assert.match(app, /modeMenuToggle/);
 });
+
+
+test('mode dropdown is wide and readable and omits the redundant History entry', () => {
+  assert.doesNotMatch(html, /data-mode-choice="history"/);
+  assert.match(css, /\.mode-menu-list\{[\s\S]*?min-width:220px/);
+  assert.match(css, /\.mode-menu-list button\{[\s\S]*?font-size:1rem/);
+  assert.match(app, /gear:'<svg[\s\S]*?circle cx="12" cy="12"/);
+  assert.ok(html.includes('id="historyShortcut"'));
+});
+
+test('Standard keys use clearer labels with tighter spacing', () => {
+  assert.match(css, /body\[data-mode="std"\] \.std\{gap:3px\}/);
+  assert.match(css, /body\[data-mode="std"\] \.std \.k\{[\s\S]*?font-size:clamp\(\.98rem,1\.35vmin,1\.2rem\)/);
+});
+
+test('Scientific portrait separates the function and primary key grids without overlap', () => {
+  assert.match(css, /body\[data-mode="sci"\] \.sci\{[\s\S]*?grid-template-rows:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.std\{[\s\S]*?grid-template-rows:repeat\(5,minmax\(0,1fr\)\)/);
+});
+
+test('Scientific landscape fills the available calculator height in a balanced split', () => {
+  assert.match(css, /body\[data-mode="sci"\] #calc\{[\s\S]*?grid-template-rows:minmax\(0,1fr\)/);
+  assert.match(css, /body\[data-mode="sci"\] \.screen\{[\s\S]*?height:auto;min-height:0/);
+  assert.match(css, /body\[data-mode="sci"\] \.pads\{[\s\S]*?height:100%;min-height:0/);
+});
