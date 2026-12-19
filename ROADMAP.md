@@ -428,3 +428,5 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - Scientific portrait: explicitly allocated four rows to scientific functions and five rows to primary keys, with a controlled separator to prevent overlap.
 - Scientific landscape: made the display and both keypad groups stretch through the available calculator height instead of leaving unused vertical space.
 - Automated regression coverage added for all requested layout behaviors. Device rendering and touch validation remain pending until the user tests the APK.
+
+- Follow-up CI initially exposed an overly specific test assertion for the new gear SVG; the assertion was corrected to validate the actual gear path. A fresh full run is pending.
