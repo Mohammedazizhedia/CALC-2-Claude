@@ -1,3 +1,13 @@
+# Current decisions — 2026-12-19
+
+- In-app icon: use `icon.svg` for dark/pure-black appearance and `icon-light.svg` for light/pure-white appearance. The prism geometry and colors are identical; only the canvas changes.
+- Android launcher: keep one canonical `icon.svg` identity across system themes. The launcher icon is generated during CI and is not dynamically changed with the in-app theme.
+- Scientific landscape: use a viewport-bounded two-column grid; the screen occupies the first column and scientific/numeric key matrices occupy the second, with 4 and 5 rows respectively.
+- Repository cleanup: do not delete source, native integrations, tests, fonts or CALC-specific docs. Generated outputs and secrets are excluded through `.gitignore`.
+- Build efficiency: cache npm packages and fetched font inputs; retain tests, security audit, stable signing and Android packaging checks.
+
+---
+
 # Architecture and Product Decisions
 
 ## 2026-12-11 — Primary repository
