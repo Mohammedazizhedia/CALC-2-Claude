@@ -912,6 +912,11 @@ body[data-skin="calc"][data-t="light"] .hist-result,body[data-skin="calc"][data-
 body[data-skin="calc"][data-t="light"] .panel .settings-section-title span{background:#E7DCFB;color:#4B2394}
 body[data-skin="calc"][data-t="light"] .toast{background:#4B2394;color:#FFFFFF}
 body[data-skin="calc"][data-t="light"] :is(button,input,select,textarea):focus-visible{outline-color:#6D3FD1}
+body[data-skin="calc"][data-t] .screen{flex:1 1 0!important;min-height:150px!important;max-height:none!important}
+body[data-skin="calc"][data-t] .pads{flex:1.35 1 0!important}
+body[data-skin="calc"][data-t] .expr{font-size:clamp(2.2rem,8vmin,3.6rem)!important}
+body[data-skin="calc"][data-t] .screen.done .out{font-size:clamp(2.8rem,10vmin,4.6rem)!important}
+
 /* Settings signature hierarchy: product/version first, brand second, tagline third. */
 .app-version{width:100%;text-align:center;align-items:center;justify-content:center;gap:5px}
 .app-product{order:0;font-size:.82rem;font-weight:750;letter-spacing:.025em;color:var(--tx);direction:ltr}
