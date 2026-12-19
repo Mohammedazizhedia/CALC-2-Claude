@@ -397,3 +397,9 @@
 - Physical-device visual validation: NOT_TESTED.
 
 - Regression-test correction: the Settings icon assertion now checks the actual SVG gear path rather than expecting a circle element. Fresh CI verification pending.
+
+## Validation update — 2026-12-19
+- CI run #350: SUCCESS (`50495130713`). Regression suite: 108 passed / 0 failed.
+- Android debug build: SUCCESS; APK artifact `CALC-v0.1.350-debug` (`17312214390`).
+- APK SHA-256: `9db99790810bbebbaf944ab53233a2d84824e1c83791d975be877ae87a486cf1`.
+- Branch remains `feature/standard-display-and-top-menu`; PR #2 is open and mergeable. Physical-device visual/touch validation is still pending.
