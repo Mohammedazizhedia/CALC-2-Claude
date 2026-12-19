@@ -288,4 +288,5 @@
 - Reduced Standard keypad key dimensions and numeral typography to balance the enlarged display.
 - Moved the section switcher from the footer to a dropdown beside History and reclaimed the footer's vertical space.
 - Scientific, graphing, converter, tools, and history modes retain their existing selection logic.
-- Regression/build and physical-device verification pending.
+- GitHub Actions run 339 passed all 104 JavaScript tests and produced `CALC-v0.1.343-debug.apk` (5,595,530 bytes; SHA-256 `53bb02bdc0beb83c5af7f6066ea77657f2f729e9c2c3a20864049c57e8879287`).
+- Physical-device visual verification remains pending.
