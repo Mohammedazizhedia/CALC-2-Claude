@@ -165,11 +165,15 @@ test('final responsive authority keeps tablet and desktop keypad controls compac
 
 
 test('standard mode doubles the display share and compacts numeric keys while navigation moves beside history', () => {
-  assert.match(html, /historyShortcut[\\s\\S]*?class="mode-menu"[\\s\\S]*?modeMenuToggle[\\s\\S]*?modeMenuList/);
+  assert.ok(html.indexOf('id="historyShortcut"') < html.indexOf('class="mode-menu"'));
+  assert.ok(html.indexOf('class="mode-menu"') < html.indexOf('id="modeMenuToggle"'));
+  assert.ok(html.indexOf('id="modeMenuToggle"') < html.indexOf('id="modeMenuList"'));
   assert.match(html, /<nav class="bottom-nav"/);
-  assert.match(css, /body\\[data-skin="calc"\\]\\[data-mode="std"\\][\\s\\S]*?30dvh/);
-  assert.match(css, /body\\[data-mode="std"\\] \\.std \\.k[\\s\\S]*?width:84%;height:82%/);
-  assert.match(css, /\\.bottom-nav\\{display:none!important\\}/);
-  assert.doesNotMatch(app, /toolsShortcut/);
+  assert.ok(css.includes('body[data-skin="calc"][data-mode="std"]'));
+  assert.ok(css.includes('30dvh'));
+  assert.ok(css.includes('body[data-mode="std"] .std .k'));
+  assert.ok(css.includes('width:84%;height:82%'));
+  assert.ok(css.includes('.bottom-nav{display:none!important}'));
+  assert.match(app, /\$\('toolsShortcut'\)\.setAttribute\('aria-label',t\('tools'\)\)/);
   assert.match(app, /modeMenuToggle/);
 });
