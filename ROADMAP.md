@@ -410,3 +410,12 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [ ] Review the remaining legacy CSS layers and consolidate them into one maintainable visual system after device comparison.
 - [ ] Complete source-level comparison of CALC and KIMI-CALC; no unverified code is to be ported.
 - [ ] After device verification, retire redundant branches while keeping the pre-promotion archive.
+
+
+## User layout revision — 2026-12-19
+- [x] Move calculator section navigation from the footer into a compact dropdown beside History in the top bar.
+- [x] Remove the footer navigation's reserved screen space while retaining its mode-selection behavior and accessibility menu controls.
+- [x] Give Standard mode a doubled portrait display allocation and a wider landscape display column.
+- [x] Reduce Standard keypad key footprint and numeral typography to preserve a balanced reading/keypad hierarchy.
+- [ ] Run JavaScript regression tests and Android debug build for this layout revision.
+- [ ] Validate portrait, landscape, tablet and short-height layouts on physical devices; visual acceptance remains pending.

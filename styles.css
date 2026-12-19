@@ -984,3 +984,48 @@ body[data-skin="calc"]:is([data-t="dark"],[data-t="light"]) .screen.done .out{fo
   .sheet{align-items:center;padding:20px}
   .panel{width:min(640px,100%);max-height:min(88dvh,820px);border-radius:24px}
 }
+
+
+/* User-requested standard-mode space priority and compact top navigation. */
+.top-actions{position:relative;display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.mode-menu{position:relative;display:flex;align-items:center}
+.mode-trigger{min-width:78px;max-width:116px;min-height:44px;height:44px;padding:0 10px;gap:6px;white-space:nowrap}
+.mode-trigger #modeLabel{overflow:hidden;text-overflow:ellipsis}
+.mode-menu-list{top:calc(100% + 7px);inset-inline-end:0;min-width:168px;max-height:min(70dvh,440px);overflow-y:auto;overscroll-behavior:contain}
+.bottom-nav{display:none!important}
+.legacy-mode-menu{display:none!important}
+
+/* In Standard mode, double the display's portrait share and shrink the keypad controls. */
+@media (orientation:portrait){
+  body[data-mode="std"] #calc{
+    display:flex;flex-direction:column;gap:8px
+  }
+  body[data-skin="calc"][data-mode="std"]:is([data-t="dark"],[data-t="light"]) .screen{
+    flex:0 0 clamp(190px,30dvh,290px);min-height:180px;max-height:290px
+  }
+  body[data-mode="std"] .pads{flex:1 1 0;min-height:0;gap:5px}
+  body[data-mode="std"] .std{gap:5px}
+  body[data-mode="std"] .std .k{
+    width:84%;height:82%;min-height:0;justify-self:center;align-self:center;
+    font-size:clamp(.78rem,1.05vmin,1.05rem);line-height:1.05;border-radius:11px
+  }
+  body[data-mode="std"] .std .k.eq{font-size:clamp(.9rem,1.2vmin,1.2rem)}
+}
+@media (min-width:760px) and (orientation:landscape){
+  body[data-mode="std"] #calc{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px}
+  body[data-skin="calc"][data-mode="std"]:is([data-t="dark"],[data-t="light"]) .screen{
+    grid-column:1;grid-row:1;height:100%;max-height:none;min-height:0;flex:initial
+  }
+  body[data-mode="std"] .pads{grid-column:2;grid-row:1}
+  body[data-mode="std"] .std .k{
+    width:84%;height:82%;justify-self:center;align-self:center;
+    font-size:clamp(.78rem,1.05vmin,1.05rem)
+  }
+}
+@media(max-height:620px) and (orientation:landscape){
+  body[data-mode="std"] .std .k{height:78%;width:82%}
+}
+@media(max-width:520px){
+  .mode-trigger{min-width:68px;padding-inline:7px;font-size:.76rem}
+  .mode-menu-list{min-width:154px}
+}

@@ -331,7 +331,6 @@ $('modeMenuList').addEventListener('click',function(e){
   var b=e.target.closest('[data-mode-choice]');if(!b)return;
   selectMode(b.dataset.modeChoice);closeModeMenu(true);
 });
-$('toolsShortcut').addEventListener('click',function(){selectMode('tools')});
 $('historyShortcut').addEventListener('click',function(){selectMode('history')});
 document.addEventListener('click',function(e){
   if(e.target.closest('.mode-menu'))return;
@@ -537,7 +536,7 @@ function applyLang(){
   document.querySelector('header').setAttribute('data-brand','CALC');
   document.documentElement.lang=S.lang;document.documentElement.dir=ar?'rtl':'ltr';
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){e.textContent=t(e.dataset.i)});
-  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('toolsShortcut').setAttribute('aria-label',t('tools'));$('historyShortcut').setAttribute('aria-label',t('history'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
+  document.title=t('title');[].forEach.call(document.querySelectorAll('.pads button'),function(b){b.setAttribute('aria-label',keyName(b.dataset.v))});$('set').setAttribute('aria-label',t('settings'));$('historyShortcut').setAttribute('aria-label',t('history'));$('modeMenuList').setAttribute('aria-label',t('modesLabel'));$('settingsClose').setAttribute('aria-label',t('close'));$('graphCanvas').setAttribute('aria-label',t('graphCanvasLabel'));
   $('mic').setAttribute('aria-label',t('mic'));$('speak').setAttribute('aria-label',S.lang==='ar'?'اقرأ النتيجة صوتيًا':'Speak result aloud');$('swap').setAttribute('aria-label',t('swap'));$('vA').setAttribute('aria-label',t('sourceValue'));$('uA').setAttribute('aria-label',t('sourceUnit'));$('vB').setAttribute('aria-label',t('convertedValue'));$('uB').setAttribute('aria-label',t('targetUnit'));
   applyTheme();applyVoiceControls();updateModeMenu();updateAngleAccessibility();labels();if(document.body.dataset.mode==='history')renderHistory();if(document.body.dataset.mode==='graph')drawGraph();if(!$('sheet').hidden)buildSettings();
 }

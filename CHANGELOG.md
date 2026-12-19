@@ -281,3 +281,11 @@
 - Added a responsive regression test. GitHub Actions run 336 passed the JavaScript suite and Android debug build.
 - Device rendering is still pending; this is not yet a physical-device visual acceptance.
 - Artifact: CALC-v0.1.336-debug (ID 17309437460); run https://github.com/Mohammedazizhedia/CALC-2-Claude/actions/runs/50487172371
+
+
+## 2026-12-19 — Standard display and top navigation
+- Expanded the Standard calculator display to roughly twice its prior portrait allocation, with a larger display column in landscape.
+- Reduced Standard keypad key dimensions and numeral typography to balance the enlarged display.
+- Moved the section switcher from the footer to a dropdown beside History and reclaimed the footer's vertical space.
+- Scientific, graphing, converter, tools, and history modes retain their existing selection logic.
+- Regression/build and physical-device verification pending.

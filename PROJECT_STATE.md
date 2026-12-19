@@ -379,3 +379,10 @@
 - Source/CI status is VERIFIED. Physical phone/tablet visual comparison, touch-feel, and real-device orientation/split-screen behavior remain NOT_VERIFIED; do not mark the design fully accepted until checked on devices.
 - Feature inventory retained: standard/scientific calculation, strict expression engine, Arabic/English voice input and TTS, graphing, unit conversion, Smart Tools (percentage, increase/decrease, discount, tax, profit/margin, target-margin pricing, installments, date arithmetic), history, theme/settings, and Android Quick Settings/lock-screen integration.
 - No extra product feature was proven from the small legacy CALC repository or the source-unindexed KIMI-CALC repository during this pass. Do not port unverified code. Keep the old repositories untouched pending a source-level parity review.
+
+
+## Layout revision in progress — 2026-12-19
+- Working branch: `feature/standard-display-and-top-menu`, based on the latest `main` checkpoint.
+- Standard mode now allocates approximately twice the portrait height to the display, increases the display column in landscape, and reduces key size/typography.
+- Section navigation is moved from the bottom bar to a dropdown adjacent to History; the bottom bar no longer consumes layout space.
+- Automated CI and physical-device visual validation are pending. Do not treat the UI as accepted until the user tests the APK.

@@ -162,3 +162,14 @@ test('final responsive authority keeps tablet and desktop keypad controls compac
   assert.match(responsive, /@media \(max-height:620px\) and \(orientation:landscape\)/);
   assert.doesNotMatch(responsive, /font-size:clamp\(1\.2rem,5vmin,2rem\)/);
 });
+
+
+test('standard mode doubles the display share and compacts numeric keys while navigation moves beside history', () => {
+  assert.match(html, /historyShortcut[\\s\\S]*?class="mode-menu"[\\s\\S]*?modeMenuToggle[\\s\\S]*?modeMenuList/);
+  assert.doesNotMatch(html, /<nav class="bottom-nav"/);
+  assert.match(css, /body\\[data-skin="calc"\\]\\[data-mode="std"\\][\\s\\S]*?30dvh/);
+  assert.match(css, /body\\[data-mode="std"\\] \\.std \\.k[\\s\\S]*?width:84%;height:82%/);
+  assert.match(css, /\\.bottom-nav\\{display:none!important\\}/);
+  assert.doesNotMatch(app, /toolsShortcut/);
+  assert.match(app, /modeMenuToggle/);
+});
