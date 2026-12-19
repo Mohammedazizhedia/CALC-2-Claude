@@ -417,5 +417,5 @@ The Dropbox reference remains unavailable at pixel level, but the user explicitl
 - [x] Remove the footer navigation's reserved screen space while retaining its mode-selection behavior and accessibility menu controls.
 - [x] Give Standard mode a doubled portrait display allocation and a wider landscape display column.
 - [x] Reduce Standard keypad key footprint and numeral typography to preserve a balanced reading/keypad hierarchy.
-- [ ] Run JavaScript regression tests and Android debug build for this layout revision.
+- [x] Run JavaScript regression tests and Android debug build for this layout revision (Actions run 339: 104/104 tests passed; APK build and upload succeeded).
 - [ ] Validate portrait, landscape, tablet and short-height layouts on physical devices; visual acceptance remains pending.
