@@ -310,3 +310,9 @@
 - Restored full-cell keypad dimensions and increased key-label size.
 - Preserved the active CALC visual identity when selecting pure white.
 - Made the scientific display fill its allocated region in portrait and landscape.
+
+
+## 2026-12-19 — Follow-up corrections
+- Applied the mode selector width directly to the closed header trigger.
+- Standard keys now fill their grid cells in both orientations.
+- Completed the white-accent recolor for header controls, dropdown, keypad, and settings surfaces.
