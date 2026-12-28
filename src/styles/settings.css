@@ -1,0 +1,203 @@
+/* Settings Studio Modal Sheet */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(5, 8, 13, 0.62);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100dvh - var(--sa-top) - 20px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border-radius: calc(var(--r-lg) + 4px);
+  background: var(--sur);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.settings-head p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--mut);
+}
+
+.settings-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--r-pill);
+  background: var(--key);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: 1.35rem;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.settings-close:hover {
+  background: var(--key-hover);
+  border-color: var(--line-strong);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--mut);
+}
+
+.settings-section-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--ac-soft);
+  color: var(--ac2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.row > b {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.seg button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.seg button:hover {
+  color: var(--tx);
+  border-color: var(--line-strong);
+}
+
+.seg button.on {
+  background: var(--ac);
+  color: var(--eqtx);
+  border-color: var(--ac);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  transition: transform var(--t-fast), outline var(--t-fast);
+}
+
+.dot:hover {
+  transform: scale(1.08);
+}
+
+.dot.on {
+  outline: 2px solid var(--tx);
+  outline-offset: 2px;
+}
+
+.app-version {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.app-product {
+  font-size: 0.78rem;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.bfb-signature {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ac2);
+}
+
+.bfb-tagline {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mut);
+}

@@ -1,10 +1,15 @@
 {
   "name": "calc-2-claude",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Arabic-first offline calculator with scientific, converter, and Smart Tools modules",
+  "description": "Arabic-first offline scientific calculator, interactive function grapher, unit converter, and Smart Tools",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build-web.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test && npm run build"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

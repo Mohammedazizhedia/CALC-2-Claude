@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const T=require('../smart-tools.js');
+const T = require('../src/js/engines/smart-tools.js');
 
 test('percentage calculations',()=>{
   assert.equal(T.percentageOf(200,10).amount,20);

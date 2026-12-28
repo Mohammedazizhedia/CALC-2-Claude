@@ -1,0 +1,152 @@
+/* Unified Responsive Layout — Phone Portrait, Landscape, Tablet & Desktop */
+
+/* Compact mobile adjustments */
+@media (max-width: 520px) {
+  .brand-copy span { display: none; }
+  .graph-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .graph-canvas-wrap { height: 39dvh; min-height: 240px; }
+  .mode-trigger { min-width: 108px; padding: 0 10px; }
+}
+
+/* Mobile landscape: side-by-side display & keypad so all rows stay inside viewport */
+@media (orientation: landscape) and (min-width: 520px) {
+  body[data-mode="std"] #calc,
+  body[data-mode="sci"] #calc {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #calc > .screen {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+    flex: none;
+  }
+
+  #calc > .pads {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+    flex: none;
+  }
+
+  body[data-mode="sci"] #calc {
+    grid-template-columns: minmax(160px, 0.56fr) minmax(0, 1.44fr);
+  }
+
+  body[data-mode="sci"] #calc > .pads {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  body[data-mode="sci"] .pads > .sci {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  body[data-mode="sci"] .pads > .std {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  body[data-mode="sci"] .k {
+    font-size: clamp(0.76rem, 1.6vmin, 1.15rem);
+  }
+
+  body[data-mode="sci"] .k.fn {
+    font-size: clamp(0.66rem, 1.25vmin, 0.94rem);
+  }
+}
+
+/* Tablet & Desktop */
+@media (min-width: 760px) {
+  .app {
+    padding-inline: 20px;
+    padding-block: 14px;
+    gap: 12px;
+  }
+
+  .sheet {
+    align-items: center;
+  }
+
+  .conv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  .graph-canvas-wrap {
+    height: clamp(320px, 50dvh, 520px);
+  }
+
+  .cats,
+  .toolcats {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  body[data-mode="std"] .screen {
+    flex: 0 0 clamp(170px, 28dvh, 260px);
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .k {
+    font-size: clamp(1rem, 1.5vmin, 1.38rem);
+  }
+  .k.fn {
+    font-size: clamp(0.8rem, 1.15vmin, 1rem);
+  }
+  .expr {
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+  }
+  .screen.done .out {
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  }
+  .graph-panel {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .graph-layout {
+    display: grid;
+    grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .graph-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .graph-stage {
+    height: 100%;
+    min-height: 0;
+  }
+  .graph-canvas-wrap {
+    flex: 1 1 0;
+    height: clamp(340px, 58dvh, 560px);
+    min-height: 320px;
+  }
+}
+
+/* Short landscape height tightening */
+@media (orientation: landscape) and (max-height: 540px) {
+  .app-header { min-height: 40px; }
+  .brand-row { min-height: 40px; }
+  .ib { height: 38px; min-width: 38px; }
+  .brand-icon { width: 32px; height: 32px; flex-basis: 32px; }
+  .screen { padding: 10px 14px; }
+  .expr { font-size: clamp(1.3rem, 4.5vh, 2rem); }
+  .screen.done .out { font-size: clamp(1.4rem, 5vh, 2.2rem); }
+}

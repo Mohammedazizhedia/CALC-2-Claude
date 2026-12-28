@@ -2,24 +2,34 @@ name: Build APK
 on:
   push:
     paths:
-      - '*.html'
-      - '*.css'
-      - '*.js'
+      - 'src/**'
+      - 'scripts/**'
       - 'tests/**'
       - 'native/android/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/build-apk.yml'
-      - '*.png'
-      - '*.svg'
-      - '*.ttf'
-      - '*.b64'
   workflow_dispatch:
+
 concurrency:
   group: calc-android-build-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  build:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run static checks, tests, and web build
+        run: npm run verify
+
+  build-android:
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -33,229 +43,57 @@ jobs:
         with:
           path: ~/.cache/calc-fonts
           key: calc-fonts-v1
-      - name: Run JavaScript regression suite
-        run: node --test tests/*.test.js
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Build
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Install dependencies & audit
         run: |
-          mkdir -p www/fonts "$HOME/.cache/calc-fonts"
-          cp index.html styles.css app.js expression-engine.js voice-command-engine.js smart-tools.js converter-engine.js graph-engine.js icon.svg icon-light.svg www/
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm audit --json > npm-audit.json || true
+          node scripts/verify-audit.mjs npm-audit.json
+      - name: Build web bundle
+        env:
+          CALC_FONT_CACHE: ${{ runner.temp }}/calc-fonts
+        run: |
+          mkdir -p "$CALC_FONT_CACHE"
           fetch_font() {
             local name="$1" url="$2" cached="$HOME/.cache/calc-fonts/$1"
             if [ ! -s "$cached" ]; then
               curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -o "$cached.tmp" "$url"
               mv "$cached.tmp" "$cached"
             fi
-            cp "$cached" "www/fonts/$name"
+            cp "$cached" "$CALC_FONT_CACHE/$name"
           }
           fetch_font cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
           fetch_font tajawal.ttf "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-Regular.ttf"
           fetch_font amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
-          for font in www/fonts/cairo.ttf www/fonts/tajawal.ttf www/fonts/amiri.ttf IBMPlexSansArabic-Bold.ttf; do
-            if [ ! -s "$font" ]; then echo "::error::Required font asset is missing or empty: $font"; exit 1; fi
-          done
-          file www/fonts/cairo.ttf www/fonts/tajawal.ttf www/fonts/amiri.ttf IBMPlexSansArabic-Bold.ttf
-          cp IBMPlexSansArabic-Bold.ttf www/fonts/plex.ttf
-          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm run build:web
+      - name: Prepare Capacitor Android project & icons
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
           mkdir -p assets
-          node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').then(()=>console.log('Approved CALC app icon rasterized'))"
-          python3 - <<'PY'
-          from pathlib import Path
-          import struct
-          icon = Path('assets/icon.png')
-          data = icon.read_bytes()
-          if data[:8] != bytes.fromhex('89504e470d0a1a0a'):
-              raise SystemExit('Generated CALC launcher icon is not a valid PNG')
-          width, height = struct.unpack('>II', data[16:24])
-          if (width, height) != (1024, 1024):
-              raise SystemExit(f'CALC launcher icon must be 1024x1024, got {width}x{height}')
-          print('Verified approved CALC launcher icon PNG: 1024x1024')
-          PY
-          npm audit --json > npm-audit.json || true
-                    node <<'NODE'
-          const report = require('./npm-audit.json');
-          const counts = report.metadata && report.metadata.vulnerabilities;
-          if (!counts) {
-            console.error('NPM audit did not return a valid vulnerability summary');
-            process.exit(1);
-          }
-          console.log('NPM AUDIT SUMMARY', JSON.stringify(counts));
-          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-            console.log('AUDIT', name, JSON.stringify({ severity: item.severity, direct: item.isDirect, range: item.range, via: item.via, fixAvailable: item.fixAvailable }));
-          }
-          if ((counts.high || 0) > 0 || (counts.critical || 0) > 0) {
-            console.error('Blocking: high or critical npm vulnerabilities detected');
-            process.exit(1);
-          }
-          if ((counts.moderate || 0) > 0) {
-            console.warn('Review moderate npm advisories; they do not block this debug-only build.');
-          }
-          NODE
-          npx cap init CALC com.mohammed.calculator --web-dir=www
+          node -e "require('sharp')('src/assets/icons/icon.svg').resize(1024,1024).png().toFile('assets/icon.png')"
+          npx cap init CALC com.mohammed.calculator --web-dir www
           npx cap add android
-          # Enforce the exact product label in the generated Android manifest.
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          manifest = Path('android/app/src/main/AndroidManifest.xml')
-          source = manifest.read_text()
-          source, count = re.subn(
-              r'(<application\b[^>]*\bandroid:label=")[^"]*(")',
-              r'\1CALC\2',
-              source,
-              count=1
-          )
-          if count == 0:
-              source, count = re.subn(r'<application\b', '<application android:label="CALC"', source, count=1)
-          if count != 1:
-              raise SystemExit('Could not enforce CALC Android application label')
-          manifest.write_text(source)
-          if 'android:label="CALC"' not in source:
-              raise SystemExit('CALC label verification failed')
-          print('Verified Android application label: CALC')
-          PY
-          # Stable DEBUG signing identity: protected Actions Secrets are mandatory.
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Required GitHub Actions secret $name is missing"
-              exit 1
-            fi
-          done
-          export ANDROID_KEYSTORE_PATH="$HOME/.android/debug.keystore"
-          python3 - <<'PY'
-          import base64, os
-          from pathlib import Path
-          encoded = os.environ['ANDROID_KEYSTORE_BASE64'].strip()
-          try:
-              keystore = base64.b64decode(encoded, validate=True)
-          except Exception as exc:
-              raise SystemExit(f'ANDROID_KEYSTORE_BASE64 is invalid: {exc}')
-          if not keystore:
-              raise SystemExit('Signing keystore is empty')
-          target = Path(os.environ['ANDROID_KEYSTORE_PATH'])
-          target.parent.mkdir(parents=True, exist_ok=True)
-          target.write_bytes(keystore)
-          print('Protected stable debug signing material configured')
-          PY
-          # Bind Gradle's DEBUG signing config to the protected stable key.
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          p = Path('android/app/build.gradle')
-          s = p.read_text()
-          if 'signingConfigs {' not in s:
-              s, count = re.subn(r'(?m)^(\s*android\s*\{)', r'''\1
-              signingConfigs {
-                  debug {
-                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-                  }
-              }''', s, count=1)
-              if count != 1:
-                  raise SystemExit('Could not create Gradle signingConfigs block')
-          else:
-              # Replace/add the debug signing config without touching release signing.
-              if re.search(r'(?s)signingConfigs\s*\{[^}]*debug\s*\{', s) is None:
-                  s, count = re.subn(r'(?m)^(\s*signingConfigs\s*\{)', r'''\1
-                  debug {
-                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-                  }''', s, count=1)
-                  if count != 1:
-                      raise SystemExit('Could not add debug signing config')
-          # Capacitor templates may omit buildTypes entirely; append it at the END of android {}.
-          if re.search(r'(?m)^\s*buildTypes\s*\{', s) is None:
-              android = re.search(r'(?m)^\s*android\s*\{', s)
-              if android is None:
-                  raise SystemExit('Could not locate Gradle android block')
-              depth = 0
-              insert_at = None
-              for i in range(android.end() - 1, len(s)):
-                  if s[i] == '{':
-                      depth += 1
-                  elif s[i] == '}':
-                      depth -= 1
-                      if depth == 0:
-                          insert_at = i
-                          break
-              if insert_at is None:
-                  raise SystemExit('Could not locate end of Gradle android block')
-              s = s[:insert_at] + '\n    buildTypes { debug { signingConfig signingConfigs.debug } }\n' + s[insert_at:]
-          elif re.search(r'(?s)buildTypes\s*\{.*?debug\s*\{', s) is None:
-              s, count = re.subn(r'(?m)^(\s*buildTypes\s*\{)', r'\1\n        debug { signingConfig signingConfigs.debug }', s, count=1)
-              if count != 1:
-                  raise SystemExit('Could not add debug build type signing config')
-          p.write_text(s)
-          print('Gradle debug build type explicitly uses the protected stable key')
-          PY
-          # Give every CI APK a higher versionCode so Android installs it as an update.
-          python3 - <<'PY'
-          import os, re
-          from pathlib import Path
-          p = Path('android/app/build.gradle')
-          s = p.read_text()
-          run = os.environ['GITHUB_RUN_NUMBER']
-          s, c1 = re.subn(r'(?m)^(\s*versionCode\s+)\d+', lambda m: m.group(1) + run, s, count=1)
-          s, c2 = re.subn(r"""(?m)^(\s*versionName\s+)['"][^'"]+['"]""", lambda m: m.group(1) + '"0.1.' + run + '"', s, count=1)
-          if c1 != 1 or c2 != 1:
-              raise SystemExit(f'Could not set Android version metadata (versionCode={c1}, versionName={c2})')
-          p.write_text(s)
-          version = f'0.1.{run}'
-          web = Path('www/index.html')
-          page = web.read_text()
-          if '__CALC_VERSION__' not in page:
-              raise SystemExit('Version display placeholder is missing from www/index.html')
-          web.write_text(page.replace('__CALC_VERSION__', version))
-          print(f'Android versionCode={run}, versionName={version}; app label=CALC')
-          PY
-          mkdir -p android/app/src/main/java/com/mohammed/calculator android/app/src/main/res/drawable
-          cp native/android/*.java android/app/src/main/java/com/mohammed/calculator/
-          cp native/android/ic_qs_calc.xml android/app/src/main/res/drawable/
-          sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:showWhenLocked="true" android:turnScreenOn="true"#' android/app/src/main/AndroidManifest.xml
-          python3 - <<'PY'
-          from pathlib import Path
-          manifest = Path('android/app/src/main/AndroidManifest.xml').read_text()
-          activity = next((line for line in manifest.splitlines() if 'android:name=".MainActivity"' in line), '')
-          if 'android:showWhenLocked="true"' not in activity or 'android:turnScreenOn="true"' not in activity:
-              raise SystemExit('CALC MainActivity is not configured to appear over the lock screen')
-          print('Verified CALC lock-screen activity attributes; keyguard dismissal is not requested')
-          PY
-          sed -i 's#</application>#<service android:name=".CalculatorQuickTileService" android:label="CALC" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>#' android/app/src/main/AndroidManifest.xml
-          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries><intent><action android:name="android.speech.RecognitionService" /></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/calc-debug.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
+          fi
+          node scripts/prepare-android.mjs
           npx capacitor-assets generate --android
-          python3 - <<'PY'
-          from pathlib import Path
-          res = Path('android/app/src/main/res')
-          required = [res/'mipmap-anydpi-v26/ic_launcher.xml', res/'mipmap-hdpi/ic_launcher.png', res/'mipmap-xhdpi/ic_launcher.png', res/'mipmap-xxhdpi/ic_launcher.png', res/'mipmap-xxxhdpi/ic_launcher.png']
-          missing = [str(p) for p in required if not p.is_file() or p.stat().st_size == 0]
-          if missing:
-              raise SystemExit('Generated launcher icon set is incomplete: ' + ', '.join(missing))
-          print('Verified CALC launcher icon resources across Android densities')
-          PY
           npx cap sync
+      - name: Build Debug APK
+        run: |
           cd android && chmod +x gradlew && ./gradlew assembleDebug
           cd ..
-          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/CALC-v0.1.${GITHUB_RUN_NUMBER}-debug.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/CALC-v0.2.${GITHUB_RUN_NUMBER}-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: CALC-v0.1.${{ github.run_number }}-debug
+          name: CALC-v0.2.${{ github.run_number }}-debug
           path: android/app/build/outputs/apk/debug/CALC-v*-debug.apk
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: calc-package-lock
-          path: package-lock.json
           retention-days: 30

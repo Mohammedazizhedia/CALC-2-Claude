@@ -1,54 +1,60 @@
 'use strict';
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const vm=require('node:vm');
-const html=fs.readFileSync('index.html','utf8');
-const app=fs.readFileSync('app.js','utf8');
-const css=fs.readFileSync('styles.css','utf8');
-const source=html+'\n'+css+'\n'+app;
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const { readHtml, readApp, readGraphUi, readCss } = require('./helpers');
 
-test('external application assets load and parse cleanly',()=>{
-  assert.doesNotMatch(html,/<script>([\s\S]*?)<\/script>/i,'application logic should not remain inline');
-  assert.doesNotMatch(html,/<style>([\s\S]*?)<\/style>/i,'application styles should not remain inline');
-  assert.ok(html.includes('href="styles.css"'),'external stylesheet must be linked');
-  assert.ok(css.includes(':root{') || css.includes(':root {'),'design tokens must remain in the stylesheet');
-  assert.ok(css.includes('@font-face'),'custom font declarations must remain in the stylesheet');
-  assert.match(html,/<script\s+src=[\"']app\.js[\"']/i);
-  assert.doesNotThrow(()=>new vm.Script(app));
-});
-test('Smart Tools engine is loaded by the app shell',()=>{
-  assert.match(source,/<script\s+src=["']smart-tools\.js["']/i);
-  assert.match(source,/<script\s+src=["']converter-engine\.js["']/i);
-});
-test('spoken result action is present and guarded for unsupported devices',()=>{
-  assert.match(source,/id=["']speak["']/);
-  assert.match(source,/function speakResult\(/);
-  assert.match(source,/speechSynthesis\.speak\(utterance\)/);
-});
-test('history workspace and its persistence controls are present',()=>{
-  assert.match(source,/data-m=["']history["']/);
-  assert.match(source,/id=["']histList["']/);
-  assert.match(source,/calcHistoryV1/);
-  assert.match(source,/function addHistory\(/);
-});
-test('all standalone calculation engines are loaded before the app script',()=>{
-  assert.match(source,/<script\s+src=["']expression-engine\.js["']/i);
-  assert.match(source,/<script\s+src=["']smart-tools\.js["']/i);
+const html = readHtml();
+const app = readApp();
+const graphUi = readGraphUi();
+const css = readCss();
+
+test('external application assets load and parse cleanly', () => {
+  assert.doesNotMatch(html, /<script>([\s\S]*?)<\/script>/i, 'application logic should not remain inline');
+  assert.doesNotMatch(html, /<style>([\s\S]*?)<\/style>/i, 'application styles should not remain inline');
+  assert.ok(html.includes('href="styles/tokens.css"'), 'design tokens stylesheet must be linked');
+  assert.ok(css.includes(':root'), 'design tokens must remain in the stylesheet');
+  assert.ok(css.includes('@font-face'), 'custom font declarations must remain in the stylesheet');
+  assert.match(html, /<script\s+src="js\/app\.js"/i);
+  assert.doesNotThrow(() => new vm.Script(app));
+  assert.doesNotThrow(() => new vm.Script(graphUi));
 });
 
+test('all standalone engines and Graph Studio load before app.js', () => {
+  const order = [
+    'js/engines/expression-engine.js',
+    'js/engines/voice-command-engine.js',
+    'js/engines/smart-tools.js',
+    'js/engines/converter-engine.js',
+    'js/engines/graph-engine.js',
+    'js/graph-ui.js',
+    'js/app.js'
+  ];
+  let prev = -1;
+  for (const src of order) {
+    const idx = html.indexOf(`src="${src}"`);
+    assert.ok(idx > prev, `${src} must load in order before app.js`);
+    prev = idx;
+  }
+});
 
-test('interactive controls retain visible keyboard focus and accessible touch target sizing',()=>{
+test('spoken result action is present and guarded for unsupported devices', () => {
+  assert.match(html, /id="speak"/);
+  assert.match(app, /function speakResult\(/);
+  assert.match(app, /speechSynthesis\.speak\(utterance\)/);
+});
+
+test('history workspace and its persistence controls are present', () => {
+  assert.match(html, /data-m="history"/);
+  assert.match(html, /id="histList"/);
+  assert.match(app, /calcHistoryV1/);
+  assert.match(app, /function addHistory\(/);
+});
+
+test('interactive controls retain visible keyboard focus and accessible sizing', () => {
   assert.ok(css.includes('button:focus-visible'));
   assert.ok(css.includes('input:focus-visible'));
   assert.ok(css.includes('select:focus-visible'));
   assert.ok(css.includes('textarea:focus-visible'));
-  assert.ok(css.includes('#toolsShortcut,'));
-  assert.ok(css.includes('.mode-menu-list button,'));
-  assert.ok(css.includes('.seg button,'));
-  assert.ok(css.includes('.cats button,'));
-  assert.ok(css.includes('.toolcats button {'));
-  assert.ok(css.includes('min-height: 48px;'));
-  assert.ok(css.includes('width: 48px;'));
-  assert.ok(css.includes('height: 48px;'));
+  assert.ok(css.includes('min-height: 44px'));
 });

@@ -1,58 +1,71 @@
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const html=fs.readFileSync('index.html','utf8');
-const app=fs.readFileSync('app.js','utf8');
-const css=fs.readFileSync('styles.css','utf8');
-const source=html+'\n'+css+'\n'+app;
-const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readHtml, readApp, readGraphUi, readCss, readIcon, readWorkflow } = require('./helpers');
 
-test('product identity is CALC only and BFB.Ai remains the in-app signature',()=>{
-  assert.match(source,/<title>CALC<\/title>/);
-  assert.match(source,/data-brand','CALC'/);
-  assert.match(source,/<strong class="bfb-signature">BFB\.Ai<\/strong>/);
-  assert.match(source,/<span class="bfb-tagline">Built For Benefits<\/span>/);
-  assert.match(workflow,/npx cap init CALC com\.mohammed\.calculator/);
-  assert.doesNotMatch(workflow,/npx cap init (?:الحاسبة|Calculator|Calculator Plus)/);
+const html = readHtml();
+const app = readApp();
+const graphUi = readGraphUi();
+const css = readCss();
+const workflow = readWorkflow();
+
+test('product identity is CALC with BFB.Ai signature in Settings Studio', () => {
+  assert.match(html, /<title>CALC<\/title>/);
+  assert.match(html, /data-brand="CALC"/);
+  assert.match(html, /<strong class="bfb-signature">BFB\.Ai<\/strong>/);
+  assert.match(html, /<span class="bfb-tagline">Built For Benefits<\/span>/);
+  assert.match(workflow, /npx cap init CALC com\.mohammed\.calculator/);
 });
 
-test('black and white are accent palettes, not appearance modes',()=>{
-  assert.match(source,/black:\{l:\['#000000','#FFFFFF'/);
-  assert.match(source,/white:\{l:\['#FFFFFF','#080808'/);
-  assert.match(source,/black:'أسود\|Black',white:'أبيض\|White'/);
-  assert.match(source,/seg\('sMode',\[\['system',t\('system'\)\],\['light',t\('light'\)\],\['dark',t\('dark'\)\]\]/);
-  assert.match(source,/black=S\.accent==='black',white=S\.accent==='white'/);
-  assert.match(source,/body\[data-t="black"\],body\[data-t="white"\]\{background:var\(--bg\)!important;color:var\(--tx\)!important\}/);
-  assert.match(source,/body\[data-t="black"\] \.k,body\[data-t="white"\] \.k\{background:var\(--key\)!important\}/);
+test('dark and light brand icons share the precision graphite and optical teal identity', () => {
+  const dark = readIcon('dark');
+  const light = readIcon('light');
+  for (const svg of [dark, light]) {
+    assert.match(svg, /<svg width="1024" height="1024"/);
+    assert.match(svg, /<linearGradient/);
+    assert.match(svg, /clipPath/);
+    assert.match(svg, /#14B8A6|#0D9488|#2DD4BF/);
+  }
+  assert.match(html, /class="brand-icon brand-icon-dark" src="assets\/icons\/icon\.svg"/);
+  assert.match(html, /class="brand-icon brand-icon-light" src="assets\/icons\/icon-light\.svg"/);
+  assert.match(css, /\.brand-icon-light\s*\{\s*display:\s*none;\s*\}/);
 });
 
-test('normal, matte and glossy are an independent finish setting',()=>{
-  assert.match(source,/id="sFinish"/);
-  assert.match(source,/\['normal',t\('finishNormal'\)\],\['matte',t\('finishMatte'\)\],\['gloss',t\('finishGloss'\)\]/);
-  assert.match(source,/body\[data-finish="matte"\]/);
-  assert.match(source,/body\[data-finish="gloss"\]/);
+test('black and white remain accent palettes independent from light/dark appearance', () => {
+  assert.match(app, /black:\s*\{\s*l:\s*\['#000000', '#FFFFFF'/);
+  assert.match(app, /white:\s*\{\s*l:\s*\['#FFFFFF', '#0A0A0A'/);
+  assert.match(css, /body\[data-t="black"\]/);
+  assert.match(css, /body\[data-t="white"\]/);
 });
 
-
-test('in-app calculator mark switches to a light canvas while preserving the same prism artwork',()=>{
-  const light=fs.readFileSync('icon-light.svg','utf8');
-  assert.match(app,/brandIcon\.src=useLightIcon\?'icon-light\.svg':'icon\.svg'/);
-  assert.match(app,/brandIcon\.dataset\.variant=useLightIcon\?'light':'dark'/);
-  assert.match(light,/id="paint1_linear_13_73"/);
-  assert.match(light,/fill="url\(#paint1_linear_13_73\)"/);
-  assert.match(light,/stop-color="#8C69DD"/);
-  assert.match(light,/stop-color="#494390"/);
-  assert.match(light,/stop-color="#FFFFFF"/);
-  assert.match(light,/stop-color="#F1EEF8"/);
-  assert.match(light,/fill="#C4FF38"/);
+test('normal, matte and glossy finishes plus iPhone/Samsung skins stay independently configurable', () => {
+  assert.match(html, /id="sFinish"/);
+  assert.match(html, /id="sSkin"/);
+  assert.match(css, /body\[data-finish="matte"\]/);
+  assert.match(css, /body\[data-finish="gloss"\]/);
+  assert.match(css, /body\[data-skin="iphone"\]/);
+  assert.match(css, /body\[data-skin="samsung"\]/);
 });
 
+test('Graph Studio canvas forces LTR direction so Arabic RTL never flips negative axis labels', () => {
+  assert.match(graphUi, /ctx\.direction = 'ltr'/);
+  assert.match(graphUi, /ResizeObserver/);
+  assert.match(graphUi, /engine\.niceTicks/);
+  assert.match(graphUi, /engine\.isDiscontinuityJump/);
+  assert.match(graphUi, /engine\.findRoots/);
+});
 
-test('Android packaging includes both in-app marks and verifies the canonical launcher icon set',()=>{
-  assert.match(workflow,/icon\.svg icon-light\.svg www\//);
-  assert.match(workflow,/npx capacitor-assets generate --android/);
-  assert.match(workflow,/mipmap-anydpi-v26\/ic_launcher\.xml/);
-  assert.match(workflow,/mipmap-xxxhdpi\/ic_launcher\.png/);
-  assert.match(workflow,/cache: npm/);
-  assert.match(workflow,/calc-fonts-v1/);
+test('Smart Tools passes result labels through toolLabel so raw pipe strings never leak', () => {
+  assert.match(app, /label\.textContent = toolLabel\(RESULT_LABELS\[k\] \|\| k\)/);
+});
+
+test('landscape keypad grid is scoped strictly to std and sci modes without !important', () => {
+  assert.match(css, /body\[data-mode="std"\] #calc,\s*body\[data-mode="sci"\] #calc\s*\{\s*display:\s*grid;/);
+  assert.doesNotMatch(css, /#calc\s*\{\s*display:\s*grid\s*!important/);
+});
+
+test('CI delegates build, audit, and Android prep to scripts/*.mjs', () => {
+  assert.match(workflow, /npm run verify/);
+  assert.match(workflow, /node scripts\/verify-audit\.mjs/);
+  assert.match(workflow, /node scripts\/prepare-android\.mjs/);
 });

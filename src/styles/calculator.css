@@ -1,0 +1,264 @@
+/* Calculator Display & Keypads */
+#calc {
+  gap: var(--gap);
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 0 0 clamp(148px, 26dvh, 240px);
+  min-height: 120px;
+  padding: 14px 18px 16px;
+  border-radius: var(--r-lg);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  box-shadow: var(--key-highlight);
+  overflow: hidden;
+  gap: 6px;
+}
+
+.screen-tools {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.screen-tools > * {
+  pointer-events: auto;
+}
+
+.angle-badge {
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ac2);
+  background: var(--ac-soft);
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.mic, .speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-pill);
+  color: var(--mut);
+  background: var(--key);
+  border: 1px solid var(--line);
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.mic:hover, .speak:hover {
+  color: var(--tx);
+  border-color: var(--line-strong);
+}
+
+.mic.on {
+  color: var(--eqtx);
+  background: var(--ac);
+  border-color: var(--ac);
+  animation: calc-pulse 1.1s ease-in-out infinite;
+}
+
+.mic svg, .speak svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes calc-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 0.85; }
+}
+
+body[data-voice-controls="off"] .mic,
+body[data-voice-controls="off"] .speak,
+body[data-voice-controls="off"] .voice-status {
+  display: none;
+}
+
+.expr {
+  width: 100%;
+  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  color: var(--tx);
+  transition: font-size var(--t-fast), color var(--t-fast);
+}
+
+.expr::-webkit-scrollbar { display: none; }
+
+.out {
+  min-height: 1.35em;
+  font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mut);
+  transition: font-size var(--t-fast), color var(--t-fast), font-weight var(--t-fast);
+}
+
+.screen.done .expr {
+  font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+  color: var(--mut);
+  font-weight: 500;
+}
+
+.screen.done .out {
+  font-size: clamp(2rem, 7.2vw, 3.3rem);
+  color: var(--ac2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.voice-status {
+  min-height: 1em;
+  font-size: 0.76rem;
+  color: var(--mut);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Keypads */
+.pads {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: var(--gap);
+  direction: ltr;
+}
+
+.std {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.sci {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  min-height: 0;
+}
+
+body[data-mode="sci"] .sci {
+  display: grid;
+  flex: 0 1 38%;
+}
+
+.k {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--r-key);
+  background: var(--key);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--key-highlight);
+  user-select: none;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.k:hover {
+  background: var(--key-hover);
+  border-color: var(--line-strong);
+}
+
+.k:active {
+  transform: scale(0.96);
+}
+
+.k svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.k.zero {
+  grid-column: span 2;
+}
+
+.k.op {
+  background: var(--opbg);
+  color: var(--ac2);
+  border-color: color-mix(in srgb, var(--ac) 22%, var(--line));
+}
+
+.k.cl {
+  background: var(--clbg);
+  color: var(--cltx);
+  border-color: color-mix(in srgb, var(--cltx) 22%, var(--line));
+}
+
+.k.eq {
+  background: var(--ac);
+  color: var(--eqtx);
+  border-color: var(--ac);
+  font-weight: 700;
+}
+
+.k.eq:hover {
+  filter: brightness(1.06);
+}
+
+.k.fn {
+  background: var(--fnbg);
+  color: var(--tx);
+  font-size: clamp(0.84rem, 2.8vw, 1.05rem);
+  font-weight: 600;
+}
+
+.k.tog {
+  color: var(--ac2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body[data-mode="sci"] .screen {
+  flex: 0 0 clamp(120px, 19dvh, 185px);
+}
+
+body[data-mode="sci"] .std .k {
+  font-size: clamp(1rem, 3.6vw, 1.38rem);
+}
