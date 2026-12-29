@@ -14,22 +14,27 @@
   body[data-mode="sci"] #calc {
     display: grid;
     grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr);
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     align-items: stretch;
-    gap: 10px;
+    gap: 8px 10px;
   }
 
   #calc > .screen {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 1 / -1;
     height: 100%;
     min-height: 0;
     flex: none;
   }
 
-  #calc > .pads {
+  #calc > .mem-bar {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  #calc > .pads {
+    grid-column: 2;
+    grid-row: 2;
     height: 100%;
     min-height: 0;
     flex: none;

@@ -95,6 +95,10 @@ body[data-voice-controls="off"] .voice-status {
 
 .expr {
   width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  caret-color: var(--ac);
   font-size: clamp(1.9rem, 7vw, 3.2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -107,6 +111,10 @@ body[data-voice-controls="off"] .voice-status {
   scrollbar-width: none;
   color: var(--tx);
   transition: font-size var(--t-fast), color var(--t-fast);
+}
+
+.expr:focus-visible {
+  outline: none;
 }
 
 .expr::-webkit-scrollbar { display: none; }
@@ -142,6 +150,38 @@ body[data-voice-controls="off"] .voice-status {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Memory & Ans utility bar */
+.mem-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.mem-bar button {
+  min-height: 34px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.mem-bar button:hover {
+  color: var(--tx);
+  border-color: var(--line-strong);
+}
+
+.mem-bar button.is-active {
+  background: var(--ac-soft);
+  color: var(--ac2);
+  border-color: color-mix(in srgb, var(--ac) 38%, var(--line));
 }
 
 /* Keypads */

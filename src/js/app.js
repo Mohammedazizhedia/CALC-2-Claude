@@ -20,6 +20,12 @@
       graphHelp: 'اكتب حتى 5 دوال (مثل x*x أو sin(x) أو 1/x أو |x| أو √x). اسحب للتحريك، واستخدم عجلة الماوس أو الإصبعين للتكبير والتصغير. اضغط على أي دالة في وسيلة الإيضاح لإخفائها أو إظهارها.',
       skin: 'نمط الواجهة', skinCalc: 'CALC', skinIphone: 'iPhone', skinSamsung: 'Samsung',
       historyTitle: 'سجل العمليات', clearHistory: 'مسح السجل', historyEmpty: 'لا توجد عمليات محفوظة بعد',
+      historyNoMatch: 'لا توجد نتائج مطابقة للبحث', historySearchPlaceholder: 'ابحث في السجل أو الملاحظات…',
+      editExpr: 'تعديل', useResult: 'النتيجة', copyResult: 'نسخ', copied: 'تم النسخ',
+      addNote: 'ملاحظة', notePrompt: 'اكتب عنواناً أو ملاحظة للعملية:', exportCsv: 'تصدير CSV',
+      clearedUnpinned: 'تم مسح غير المثبتة فقط', memCleared: 'تم مسح الذاكرة', memSaved: 'تم التحديث في الذاكرة',
+      lockScreenGroup: 'الفتح السريع من شاشة القفل',
+      lockScreenGuide: 'لوضع CALC على شاشة القفل: اسحب شريط الإعدادات السريعة واختر "تعديل" ثم أضف مربع CALC. كما يظهر CALC الآن كتطبيق حاسبة رسمي في اختصارات شاشة القفل (Samsung / Huawei / Android 14+). يعمل فوق القفل بأمان بدون فتح قفل الجهاز.',
       ttsUnavailable: 'ميزة القراءة الصوتية غير متاحة على هذا الجهاز', noResult: 'احسب نتيجة أولاً لقراءتها',
       err: 'خطأ', listen: 'تحدث الآن…', nov: 'الأوامر الصوتية غير متاحة على هذا الجهاز',
       verr: 'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.', voiceAmbiguous: 'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',
@@ -50,6 +56,12 @@
       graphHelp: 'Enter up to 5 functions (e.g. x*x, sin(x), 1/x, |x|, √x). Drag to pan, scroll or pinch to zoom, and tap any legend pill to toggle visibility.',
       skin: 'Interface style', skinCalc: 'CALC', skinIphone: 'iPhone', skinSamsung: 'Samsung',
       historyTitle: 'Calculation History', clearHistory: 'Clear history', historyEmpty: 'No calculations saved yet',
+      historyNoMatch: 'No matching calculations found', historySearchPlaceholder: 'Search expressions or notes…',
+      editExpr: 'Edit', useResult: 'Result', copyResult: 'Copy', copied: 'Copied',
+      addNote: 'Note', notePrompt: 'Add a label or note for this calculation:', exportCsv: 'Export CSV',
+      clearedUnpinned: 'Cleared unpinned items only', memCleared: 'Memory cleared', memSaved: 'Memory updated',
+      lockScreenGroup: 'Lock-screen quick access',
+      lockScreenGuide: 'To open CALC while locked: pull down Quick Settings, tap Edit, and add the CALC tile. CALC is also declared as a system Calculator app for lock-screen shortcuts (Samsung / Huawei / Android 14+). It runs safely over the lock screen without unlocking your device.',
       ttsUnavailable: 'Text-to-speech is unavailable on this device', noResult: 'Calculate a result before speaking it',
       err: 'Error', listen: 'Listening…', nov: 'Voice commands are not available on this device',
       verr: "I couldn't understand that command. Try speaking slowly and clearly.",
@@ -167,33 +179,109 @@
 
   function saveHistory() { ls('calcHistoryV1', JSON.stringify(historyItems)); }
 
+  function copyText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(t('copied')); }).catch(function () { toast(text); });
+      return;
+    }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(t('copied'));
+    } catch (e) { toast(text); }
+  }
+
   function addHistory(expression, result) {
     if (!expression || !result) return;
-    historyItems.unshift({ expression: expression, result: result, at: Date.now() });
-    if (historyItems.length > 100) historyItems.length = 100;
+    historyItems.unshift({ expression: expression, result: result, at: Date.now(), pinned: false, note: '' });
+    if (historyItems.length > 150) historyItems.length = 150;
     saveHistory();
     if (document.body.dataset.mode === 'history') renderHistory();
+  }
+
+  function exportHistoryCsv() {
+    if (!historyItems.length) { toast(t('historyEmpty')); return; }
+    function esc(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var rows = [['Date', 'Note', 'Expression', 'Result', 'Pinned'].map(esc).join(',')];
+    historyItems.forEach(function (item) {
+      rows.push([
+        new Date(item.at || Date.now()).toISOString(),
+        item.note || '',
+        item.expression || '',
+        item.result || '',
+        item.pinned ? 'yes' : 'no'
+      ].map(esc).join(','));
+    });
+    try {
+      var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'calc-history.csv';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {
+      copyText(rows.join('\n'));
+    }
   }
 
   function renderHistory() {
     var host = $('histList');
     if (!host) return;
     host.innerHTML = '';
-    if (!historyItems.length) {
+    var searchEl = $('histSearch');
+    var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+    var entries = historyItems.map(function (item, idx) { return { item: item, index: idx }; });
+    entries.sort(function (a, b) {
+      var pa = a.item.pinned ? 1 : 0;
+      var pb = b.item.pinned ? 1 : 0;
+      if (pa !== pb) return pb - pa;
+      return (b.item.at || 0) - (a.item.at || 0);
+    });
+
+    if (query) {
+      entries = entries.filter(function (entry) {
+        var it = entry.item;
+        var hay = (it.expression + ' ' + it.result + ' ' + (it.note || '')).toLowerCase();
+        return hay.indexOf(query) !== -1;
+      });
+    }
+
+    if (!entries.length) {
       var empty = document.createElement('div');
       empty.className = 'hist-empty';
-      empty.textContent = t('historyEmpty');
+      empty.textContent = historyItems.length ? t('historyNoMatch') : t('historyEmpty');
       host.appendChild(empty);
       return;
     }
-    historyItems.forEach(function (item, index) {
+
+    entries.forEach(function (entry) {
+      var item = entry.item;
+      var index = entry.index;
+
       var row = document.createElement('div');
-      row.className = 'hist-item';
-      row.tabIndex = 0;
-      row.setAttribute('role', 'button');
+      row.className = 'hist-item' + (item.pinned ? ' is-pinned' : '');
 
       var body = document.createElement('div');
       body.className = 'hist-body';
+      body.tabIndex = 0;
+      body.setAttribute('role', 'button');
+
+      if (item.note) {
+        var noteEl = document.createElement('div');
+        noteEl.className = 'hist-note';
+        noteEl.textContent = item.note;
+        body.appendChild(noteEl);
+      }
+
       var expression = document.createElement('div');
       expression.className = 'hist-expression';
       expression.textContent = item.expression;
@@ -207,6 +295,84 @@
       body.appendChild(result);
       body.appendChild(date);
 
+      function restore() {
+        S.expr = item.expression;
+        S.done = false;
+        preview();
+        render();
+        selectMode('std');
+        setTimeout(function () {
+          var exprEl = $('expr');
+          if (exprEl && exprEl.focus) {
+            exprEl.focus({ preventScroll: true });
+            setCaret(S.expr.length);
+          }
+        }, 40);
+      }
+
+      body.onclick = restore;
+      body.onkeydown = function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restore(); }
+      };
+
+      var actions = document.createElement('div');
+      actions.className = 'hist-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'hist-chip';
+      editBtn.textContent = t('editExpr');
+      editBtn.onclick = function (e) { e.stopPropagation(); restore(); };
+
+      var resBtn = document.createElement('button');
+      resBtn.type = 'button';
+      resBtn.className = 'hist-chip';
+      resBtn.textContent = t('useResult');
+      resBtn.onclick = function (e) {
+        e.stopPropagation();
+        var clean = String(item.result || '').replace(/,/g, '');
+        S.expr = clean.replace(/-/g, '−');
+        S.done = false;
+        preview();
+        render();
+        selectMode('std');
+      };
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'hist-chip';
+      copyBtn.textContent = t('copyResult');
+      copyBtn.onclick = function (e) {
+        e.stopPropagation();
+        copyText(String(item.result || '').replace(/,/g, ''));
+      };
+
+      var noteBtn = document.createElement('button');
+      noteBtn.type = 'button';
+      noteBtn.className = 'hist-chip';
+      noteBtn.textContent = t('addNote');
+      noteBtn.onclick = function (e) {
+        e.stopPropagation();
+        var nextNote = window.prompt(t('notePrompt'), item.note || '');
+        if (nextNote === null) return;
+        historyItems[index].note = nextNote.trim().slice(0, 60);
+        saveHistory();
+        renderHistory();
+      };
+
+      var pinBtn = document.createElement('button');
+      pinBtn.type = 'button';
+      pinBtn.className = 'hist-icon-btn' + (item.pinned ? ' is-active' : '');
+      pinBtn.textContent = item.pinned ? '★' : '☆';
+      pinBtn.setAttribute('aria-label', S.lang === 'ar' ? 'تثبيت العملية' : 'Pin calculation');
+      pinBtn.setAttribute('aria-pressed', item.pinned ? 'true' : 'false');
+      pinBtn.onclick = function (e) {
+        e.stopPropagation();
+        historyItems[index].pinned = !historyItems[index].pinned;
+        saveHistory();
+        renderHistory();
+      };
+
       var del = document.createElement('button');
       del.className = 'hist-delete';
       del.type = 'button';
@@ -219,31 +385,92 @@
         renderHistory();
       };
 
-      function restore() {
-        S.expr = item.expression;
-        S.done = false;
-        preview();
-        render();
-        selectMode('std');
-      }
-      row.onclick = restore;
-      row.onkeydown = function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restore(); }
-      };
+      actions.appendChild(editBtn);
+      actions.appendChild(resBtn);
+      actions.appendChild(copyBtn);
+      actions.appendChild(noteBtn);
+      actions.appendChild(pinBtn);
+      actions.appendChild(del);
+
       row.appendChild(body);
-      row.appendChild(del);
+      row.appendChild(actions);
       host.appendChild(row);
     });
   }
 
   $('histClear').addEventListener('click', function () {
     if (!historyItems.length) return;
-    historyItems = [];
+    var pinned = historyItems.filter(function (it) { return !!it.pinned; });
+    if (pinned.length && pinned.length < historyItems.length) {
+      historyItems = pinned;
+      toast(t('clearedUnpinned'));
+    } else {
+      historyItems = [];
+    }
     saveHistory();
     renderHistory();
   });
+  if ($('histSearch')) $('histSearch').addEventListener('input', renderHistory);
+  if ($('histExport')) $('histExport').addEventListener('click', exportHistoryCsv);
 
-  /* ---------- Expression Engine ---------- */
+  /* ---------- Memory & Ans ---------- */
+  var memoryValue = 0;
+  try {
+    var storedMem = Number(ls('calcMemoryV1'));
+    if (Number.isFinite(storedMem)) memoryValue = storedMem;
+  } catch (e) { memoryValue = 0; }
+
+  function updateMemoryUI() {
+    var hasMem = Math.abs(memoryValue) > 1e-12;
+    if ($('memMR')) $('memMR').classList.toggle('is-active', hasMem);
+    if ($('memMC')) $('memMC').classList.toggle('is-active', hasMem);
+    if ($('memMR')) $('memMR').title = hasMem ? String(memoryValue) : '';
+  }
+
+  function currentNumericValue() {
+    if (S.done && S.raw !== '') {
+      var n = Number(S.raw);
+      if (Number.isFinite(n)) return n;
+    }
+    if (!S.expr) return null;
+    try {
+      var r = calc(S.expr);
+      return Number.isFinite(r) ? r : null;
+    } catch (e) { return null; }
+  }
+
+  if ($('memBar')) {
+    $('memBar').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-mem]');
+      if (!btn) return;
+      var action = btn.dataset.mem;
+      if (action === 'ans') {
+        if (S.raw === '') { toast(t('noResult')); return; }
+        insert(toExpr(S.raw));
+      } else if (action === 'mc') {
+        memoryValue = 0;
+        ls('calcMemoryV1', '0');
+        updateMemoryUI();
+        toast(t('memCleared'));
+      } else if (action === 'mr') {
+        if (Math.abs(memoryValue) <= 1e-12) return;
+        insert(toExpr(raw(memoryValue)));
+      } else if (action === 'm+' || action === 'm-') {
+        var val = currentNumericValue();
+        if (val === null) { toast(t('err')); return; }
+        memoryValue += action === 'm+' ? val : -val;
+        ls('calcMemoryV1', String(memoryValue));
+        updateMemoryUI();
+        toast(t('memSaved') + ' (' + show(memoryValue) + ')');
+      } else if (action === 'copy') {
+        var text = S.prev && S.prev !== t('err') ? S.prev.replace(/,/g, '') : S.expr;
+        if (text) copyText(text);
+      }
+      haptic('tap');
+    });
+  }
+
+  /* ---------- Expression Engine & Cursor-Aware Display ---------- */
   function calc(str) { return window.CalcExpressionEngine.evaluate(str, { degrees: S.deg }); }
   function raw(n) { return String(parseFloat(n.toPrecision(12))); }
   function show(n) {
@@ -256,7 +483,7 @@
     return (neg ? '-' : '') + q.join('.');
   }
   function toExpr(s) {
-    return s
+    return String(s)
       .replace(/e\+?(-?\d+)/i, function (_, x) { return '×10^(' + x.replace(/-/g, '−') + ')'; })
       .replace(/-/g, '−');
   }
@@ -265,34 +492,60 @@
     if (!S.expr || !/[+−×÷^!%(]|sin|cos|tan|ln|log|√|abs|exp/.test(S.expr.replace(/^−/, ''))) return;
     try { S.prev = show(calc(S.expr)); } catch (e) { /* Wait for complete expression */ }
   }
-  function render() {
-    $('expr').textContent = S.done ? S.expr + ' =' : (S.expr || '0');
+  function getCaretRange() {
+    var el = $('expr');
+    if (!el || !S.expr) return { start: S.expr.length, end: S.expr.length };
+    if (document.activeElement !== el || typeof el.selectionStart !== 'number') {
+      return { start: S.expr.length, end: S.expr.length };
+    }
+    return { start: Math.min(S.expr.length, el.selectionStart), end: Math.min(S.expr.length, el.selectionEnd) };
+  }
+  function setCaret(pos) {
+    var el = $('expr');
+    if (!el || typeof el.setSelectionRange !== 'function') return;
+    var clamped = Math.max(0, Math.min((el.value || '').length, pos));
+    try { el.setSelectionRange(clamped, clamped); } catch (e) { /* Ignore */ }
+  }
+  function render(caretPos) {
+    var el = $('expr');
+    if (el) {
+      el.value = S.done ? S.expr + ' =' : (S.expr || '0');
+      if (caretPos !== undefined && !S.done) {
+        setCaret(caretPos);
+      } else {
+        el.scrollLeft = el.scrollWidth;
+      }
+    }
     $('out').textContent = S.prev;
     $('screen').classList.toggle('done', S.done);
-    var e = $('expr');
-    e.scrollLeft = e.scrollWidth;
   }
   function insert(v) {
-    if (S.done) {
+    var wasDone = S.done;
+    var caret = wasDone ? null : getCaretRange();
+    if (wasDone) {
       S.done = false;
       S.expr = /^[+−×÷^%!]/.test(v) ? toExpr(S.raw) : '';
+      caret = { start: S.expr.length, end: S.expr.length };
     }
+    var before = S.expr.slice(0, caret.start);
+    var after = S.expr.slice(caret.end);
+
     if (v === '.') {
-      if (/\d*\.\d*$/.test(S.expr)) return;
-      if (!/\d$/.test(S.expr)) v = '0.';
+      var segBefore = before.split(/[+−×÷^()]/).pop() || '';
+      var segAfter = after.split(/[+−×÷^()]/)[0] || '';
+      if (segBefore.indexOf('.') >= 0 || segAfter.indexOf('.') >= 0) return;
+      if (!/\d$/.test(before)) v = '0.';
     }
-    if (/^[×÷]$/.test(v)) {
-      if (!S.expr) return;
-      if (/[+−×÷^]$/.test(S.expr)) S.expr = S.expr.slice(0, -1);
-    } else if (v === '+') {
-      if (!S.expr) return;
-      if (/[+−×÷^]$/.test(S.expr)) S.expr = S.expr.slice(0, -1);
-    } else if (v === '−' && /[+−]$/.test(S.expr)) {
-      S.expr = S.expr.slice(0, -1);
+    if (/^[×÷+]$/.test(v)) {
+      if (!before) return;
+      if (/[+−×÷^]$/.test(before)) before = before.slice(0, -1);
+    } else if (v === '−' && /[+−]$/.test(before)) {
+      before = before.slice(0, -1);
     }
-    S.expr += v;
+    S.expr = before + v + after;
+    var nextPos = before.length + v.length;
     preview();
-    render();
+    render(nextPos);
   }
   function toggleAngleMode() {
     S.deg = !S.deg;
@@ -306,12 +559,28 @@
     render();
   }
   function act(a) {
-    if (a === 'clear') { S.expr = ''; S.prev = ''; S.done = false; }
-    else if (a === 'back') {
-      if (S.done) S.done = false;
-      else S.expr = S.expr.replace(/(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs|exp|√)\($|[\s\S]$/, '');
+    if (a === 'clear') { S.expr = ''; S.prev = ''; S.done = false; render(0); return; }
+    if (a === 'back') {
+      if (S.done) {
+        S.done = false;
+        preview();
+        render(S.expr.length);
+        return;
+      }
+      var caret = getCaretRange();
+      var nextPos = caret.start;
+      if (caret.start !== caret.end) {
+        S.expr = S.expr.slice(0, caret.start) + S.expr.slice(caret.end);
+      } else if (caret.start > 0) {
+        var before = S.expr.slice(0, caret.start).replace(/(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs|exp|√)\($|[\s\S]$/, '');
+        S.expr = before + S.expr.slice(caret.end);
+        nextPos = before.length;
+      }
       preview();
-    } else if (a === 'eq') {
+      render(nextPos);
+      return;
+    }
+    if (a === 'eq') {
       if (!S.expr) return;
       var wasDone = S.done;
       var expression = S.expr;
@@ -326,11 +595,34 @@
       }
       S.done = true;
       haptic(S.prev === t('err') ? 'error' : 'success');
-    } else if (a === 'deg') {
+      render();
+      return;
+    }
+    if (a === 'deg') {
       toggleAngleMode();
       return;
     }
     render();
+  }
+
+  // Allow direct editing/pasting inside #expr without breaking calculator state
+  if ($('expr')) {
+    $('expr').addEventListener('input', function () {
+      var val = this.value.replace(/\s*=\s*$/, '');
+      if (S.done) S.done = false;
+      S.expr = val === '0' && S.expr === '' ? '' : val.replace(/-/g, '−').replace(/\*/g, '×').replace(/\//g, '÷');
+      preview();
+      $('out').textContent = S.prev;
+      $('screen').classList.toggle('done', false);
+    });
+    $('expr').addEventListener('click', function () {
+      if (S.done) {
+        var pos = typeof this.selectionStart === 'number' ? Math.min(S.expr.length, this.selectionStart) : S.expr.length;
+        S.done = false;
+        preview();
+        render(pos);
+      }
+    });
   }
 
   function keyName(v) {
@@ -410,6 +702,13 @@
   ]);
 
   var acts = { clear: 1, back: 1, eq: 1, deg: 1 };
+  // Prevent keypad and memory buttons from stealing cursor focus away from #expr
+  function keepExprCaret(e) {
+    if (document.activeElement === $('expr') && e.target.closest('button')) e.preventDefault();
+  }
+  document.querySelector('.pads').addEventListener('mousedown', keepExprCaret);
+  if ($('memBar')) $('memBar').addEventListener('mousedown', keepExprCaret);
+
   document.querySelector('.pads').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
@@ -421,14 +720,17 @@
 
   document.addEventListener('keydown', function (e) {
     var mode = document.body.dataset.mode;
-    if (mode === 'conv' || mode === 'graph' || mode === 'tools' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    var isExpr = e.target === $('expr');
+    if (mode === 'conv' || mode === 'graph' || mode === 'tools' || (!isExpr && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
     var k = e.key;
     var map = { '-': '−', '*': '×', '/': '÷', ',': '.' };
-    if (/^[0-9.+()^!%]$/.test(k) || map[k]) { e.preventDefault(); insert(map[k] || k); }
+    if (isExpr && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'Home' || k === 'End')) return;
+    if (/^[0-9.+()^!%]$/.test(k) || map[k]) { e.preventDefault(); insert(m_or(map, k)); }
     else if (k === 'Enter' || k === '=') { e.preventDefault(); act('eq'); }
-    else if (k === 'Backspace') act('back');
+    else if (k === 'Backspace') { e.preventDefault(); act('back'); }
     else if (k === 'Escape') act('clear');
   });
+  function m_or(map, k) { return map[k] || k; }
 
   /* ---------- Bilingual Voice Commands & TTS ---------- */
   function voice(txt) {
@@ -632,6 +934,7 @@
     if (mode === 'graph' && graphStudio) graphStudio.draw();
     updateModeMenu();
   }
+  window.calcSelectMode = selectMode;
 
   function updateModeMenu() {
     var mode = document.body.dataset.mode || 'std';
@@ -966,7 +1269,10 @@
     profit: { ar: 'الربح والهامش', en: 'Profit & Margin', fields: [['cost', 'التكلفة|Cost', '80'], ['sellingPrice', 'سعر البيع|Selling price', '100']], run: function (v) { return ST.profit(v.cost, v.sellingPrice); } },
     marginPrice: { ar: 'سعر البيع حسب الهامش', en: 'Price from Target Margin', fields: [['cost', 'التكلفة|Cost', '80'], ['targetMargin', 'هامش الربح المستهدف %|Target margin %', '20']], run: function (v) { return ST.priceFromMargin(v.cost, v.targetMargin); } },
     installment: { ar: 'حاسبة الأقساط', en: 'Installment Estimator', fields: [['principal', 'إجمالي السعر|Purchase price', '12000'], ['downPayment', 'المقدم|Down payment', '2000'], ['annualRate', 'الفائدة السنوية %|Annual rate %', '12'], ['months', 'عدد الشهور|Number of months', '12']], run: function (v) { return ST.installment({ principal: v.principal, downPayment: v.downPayment, annualRate: v.annualRate, months: v.months }); } },
-    date: { ar: 'المدة بين تاريخين', en: 'Date Duration', fields: [['start', 'من تاريخ|Start date', '2026-01-01', 'date'], ['end', 'إلى تاريخ|End date', '2026-12-24', 'date']], run: function (v) { return ST.durationBetween(v.start, v.end); } }
+    compound: { ar: 'الادخار والفائدة المركبة', en: 'Compound Savings', fields: [['principal', 'المبلغ الابتدائي|Initial amount', '10000'], ['monthlyContribution', 'إضافة شهرية|Monthly deposit', '500'], ['annualRate', 'العائد السنوي %|Annual rate %', '15'], ['years', 'عدد السنوات|Years', '5']], run: function (v) { return ST.compoundInterest({ principal: v.principal, monthlyContribution: v.monthlyContribution, annualRate: v.annualRate, years: v.years }); } },
+    splitBill: { ar: 'تقسيم الفاتورة', en: 'Split Bill', fields: [['total', 'إجمالي الفاتورة|Bill total', '600'], ['tipPercent', 'الخدمة / الإكرامية %|Tip %', '12'], ['people', 'عدد الأفراد|People', '4']], run: function (v) { return ST.splitBill({ total: v.total, tipPercent: v.tipPercent, people: v.people }); } },
+    quadratic: { ar: 'حل معادلة تربيعية', en: 'Quadratic Solver', fields: [['a', 'معامل x² (a)|Coefficient a', '1'], ['b', 'معامل x (b)|Coefficient b', '-5'], ['c', 'الثابت (c)|Constant c', '6']], run: function (v) { return ST.quadratic(v.a, v.b, v.c); } },
+    date: { ar: 'المدة بين تاريخين', en: 'Date Duration', fields: [['start', 'من تاريخ|Start date', '2026-01-01', 'date'], ['end', 'إلى تاريخ|End date', '2026-12-28', 'date']], run: function (v) { return ST.durationBetween(v.start, v.end); } }
   };
 
   var RESULT_LABELS = {
@@ -996,6 +1302,16 @@
     monthlyPayment: 'القسط الشهري|Monthly installment',
     totalPaid: 'إجمالي المدفوع|Total paid',
     financingCost: 'تكلفة التمويل|Financing cost',
+    totalContributed: 'إجمالي المودَع|Total contributed',
+    interestEarned: 'الأرباح المكتسبة|Interest earned',
+    finalBalance: 'الرصيد النهائي|Final balance',
+    tipAmount: 'قيمة الخدمة|Tip amount',
+    grandTotal: 'الإجمالي النهائي|Grand total',
+    perPerson: 'نصيب الفرد|Per person',
+    discriminant: 'المميز (Δ)|Discriminant (Δ)',
+    root1: 'الجذر الأول (x₁)|Root 1 (x₁)',
+    root2: 'الجذر الثاني (x₂)|Root 2 (x₂)',
+    rootType: 'نوع الجذور|Root type',
     years: 'سنوات|Years',
     days: 'أيام|Days',
     totalDays: 'إجمالي الأيام|Total days',
@@ -1125,6 +1441,7 @@
     $('uA').setAttribute('aria-label', t('sourceUnit'));
     $('vB').setAttribute('aria-label', t('convertedValue'));
     $('uB').setAttribute('aria-label', t('targetUnit'));
+    if ($('histSearch')) $('histSearch').placeholder = t('historySearchPlaceholder');
     applyTheme();
     applyVoiceControls();
     updateModeMenu();
@@ -1161,6 +1478,7 @@
 
   setCat(0);
   initSmartTools();
+  updateMemoryUI();
   applyLang();
   applyVoiceControls();
   updateModeMenu();

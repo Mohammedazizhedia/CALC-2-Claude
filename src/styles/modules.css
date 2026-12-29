@@ -222,7 +222,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -232,15 +233,48 @@
   font-weight: 700;
 }
 
+.hist-head-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.hist-action-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hist-action-btn:hover {
+  border-color: var(--ac);
+  color: var(--ac2);
+}
+
 .hist-clear {
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 14px;
   border-radius: var(--r-md);
   background: var(--clbg);
   color: var(--cltx);
   border: 1px solid color-mix(in srgb, var(--cltx) 25%, var(--line));
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
+}
+
+.hist-search {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 .hist-list {
@@ -261,15 +295,18 @@
 
 .hist-item {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 10px;
   padding: 12px 14px;
   border-radius: var(--r-md);
   background: var(--sur);
   border: 1px solid var(--line);
-  cursor: pointer;
   transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.hist-item.is-pinned {
+  border-color: color-mix(in srgb, var(--ac) 50%, var(--line));
+  background: color-mix(in srgb, var(--ac-soft) 32%, var(--sur));
 }
 
 .hist-item:hover {
@@ -282,11 +319,23 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  flex: 1;
+  cursor: pointer;
+}
+
+.hist-note {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 8px;
+  margin-bottom: 3px;
+  border-radius: var(--r-pill);
+  background: var(--ac-soft);
+  color: var(--ac2);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .hist-expression {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   color: var(--mut);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -296,7 +345,7 @@
 }
 
 .hist-result {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--ac2);
   font-variant-numeric: tabular-nums;
@@ -310,9 +359,51 @@
   opacity: 0.8;
 }
 
+.hist-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.hist-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.hist-chip:hover {
+  border-color: var(--ac);
+  color: var(--ac2);
+}
+
+.hist-icon-btn {
+  margin-inline-start: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  color: var(--mut);
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hist-icon-btn.is-active {
+  color: var(--warn);
+}
+
 .hist-delete {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   border-radius: var(--r-sm);
   color: var(--mut);

@@ -54,6 +54,13 @@
       <div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div>
     </section>
 
+    <section class="settings-section">
+      <div class="settings-section-title"><span>⚡</span><b data-i="lockScreenGroup"></b></div>
+      <div class="row lock-guide">
+        <p data-i="lockScreenGuide"></p>
+      </div>
+    </section>
+
     <div class="app-version">
       <span class="app-product">CALC · v<span id="appVersion">__CALC_VERSION__</span></span>
       <strong class="bfb-signature">BFB.Ai</strong>
@@ -104,9 +111,17 @@
         </button>
         <span class="angle-badge" id="angleBadge">DEG</span>
       </div>
-      <div class="expr" id="expr" dir="ltr">0</div>
+      <input class="expr" id="expr" type="text" inputmode="none" autocomplete="off" spellcheck="false" dir="ltr" value="0" aria-label="Expression">
       <div class="out" id="out" dir="ltr"></div>
       <div class="voice-status" id="voiceStatus" aria-live="polite"></div>
+    </div>
+    <div class="mem-bar" id="memBar" dir="ltr" aria-label="Memory and answer shortcuts">
+      <button type="button" data-mem="ans" id="memAns">Ans</button>
+      <button type="button" data-mem="mc" id="memMC">MC</button>
+      <button type="button" data-mem="mr" id="memMR">MR</button>
+      <button type="button" data-mem="m+" id="memPlus">M+</button>
+      <button type="button" data-mem="m-" id="memMinus">M−</button>
+      <button type="button" data-mem="copy" id="memCopy" data-i="copyResult">Copy</button>
     </div>
     <div class="pads">
       <div class="sci" id="sci"></div>
@@ -170,8 +185,12 @@
   <section id="history" aria-labelledby="historyHeading">
     <div class="hist-head">
       <h2 id="historyHeading" data-i="historyTitle"></h2>
-      <button class="hist-clear" id="histClear" type="button" data-i="clearHistory"></button>
+      <div class="hist-head-actions">
+        <button class="hist-action-btn" id="histExport" type="button" data-i="exportCsv">CSV</button>
+        <button class="hist-clear" id="histClear" type="button" data-i="clearHistory"></button>
+      </div>
     </div>
+    <input class="hist-search" id="histSearch" type="search" autocomplete="off" placeholder="Search history...">
     <div class="hist-list" id="histList" aria-live="polite"></div>
   </section>
 

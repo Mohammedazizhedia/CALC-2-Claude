@@ -67,6 +67,65 @@
     var total=payment*months+down;
     return {principal:round(principal),downPayment:round(down),financedAmount:round(financed),annualRate:annual,months:months,monthlyPayment:round(payment),totalPaid:round(total),financingCost:round(total-principal),method:'monthly reducing balance; fixed monthly rate; excludes fees and insurance',formula:monthly===0?'financed amount ÷ months':'P × r ÷ (1 − (1 + r)^−n)'};
   }
+  function compoundInterest(opts){
+    opts=opts||{};
+    var initial=number(opts.principal==null?0:opts.principal,'Principal');
+    var monthlyContribution=number(opts.monthlyContribution==null?0:opts.monthlyContribution,'Monthly contribution');
+    var annual=rate(opts.annualRate==null?0:opts.annualRate,'Annual rate');
+    var years=number(opts.years,'Years');
+    if(initial<0||monthlyContribution<0)throw new RangeError('Amounts cannot be negative');
+    if(initial===0&&monthlyContribution===0)throw new RangeError('Enter a principal or monthly contribution');
+    if(years<=0||years>100)throw new RangeError('Years must be between 0 and 100');
+    var months=Math.round(years*12);
+    var r=annual/1200;
+    var balance;
+    if(r===0)balance=initial+monthlyContribution*months;
+    else balance=initial*Math.pow(1+r,months)+monthlyContribution*((Math.pow(1+r,months)-1)/r);
+    var totalContributed=initial+monthlyContribution*months;
+    return {
+      totalContributed:round(totalContributed),
+      interestEarned:round(balance-totalContributed),
+      finalBalance:round(balance),
+      months:months,
+      annualRate:annual,
+      formula:'P(1+r)ⁿ + PMT × ((1+r)ⁿ − 1) ÷ r'
+    };
+  }
+  function splitBill(opts){
+    opts=opts||{};
+    var total=number(opts.total,'Bill total');
+    var tipPercent=rate(opts.tipPercent==null?0:opts.tipPercent,'Tip %');
+    var people=number(opts.people,'People');
+    if(total<0)throw new RangeError('Bill total cannot be negative');
+    if(!Number.isInteger(people)||people<1||people>500)throw new RangeError('People must be an integer from 1 to 500');
+    var tipAmount=total*tipPercent/100;
+    var grandTotal=total+tipAmount;
+    return {
+      original:round(total),
+      tipAmount:round(tipAmount),
+      grandTotal:round(grandTotal),
+      perPerson:round(grandTotal/people),
+      formula:'(total + tip) ÷ people'
+    };
+  }
+  function quadratic(aVal,bVal,cVal){
+    var a=number(aVal,'a'),b=number(bVal,'b'),c=number(cVal,'c');
+    if(a===0){
+      if(b===0)throw new RangeError('Coefficient a or b must be non-zero');
+      return {discriminant:null,root1:round(-c/b,6),rootType:'Linear',formula:'bx + c = 0'};
+    }
+    var d=b*b-4*a*c;
+    if(d>1e-12){
+      var s=Math.sqrt(d);
+      return {discriminant:round(d,6),root1:round((-b+s)/(2*a),6),root2:round((-b-s)/(2*a),6),rootType:'Two real roots',formula:'x = (−b ± √(b² − 4ac)) ÷ 2a'};
+    }
+    if(Math.abs(d)<=1e-12){
+      return {discriminant:0,root1:round(-b/(2*a),6),rootType:'One repeated root',formula:'x = −b ÷ 2a'};
+    }
+    var real=round(-b/(2*a),6);
+    var imag=round(Math.sqrt(-d)/(2*a),6);
+    return {discriminant:round(d,6),root1:real+' + '+imag+'i',root2:real+' − '+imag+'i',rootType:'Complex roots',formula:'x = (−b ± √(b² − 4ac)) ÷ 2a'};
+  }
   function parseDate(value,name){
     if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))throw new TypeError((name||'Date')+' must use YYYY-MM-DD');
     var a=value.split('-').map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]));
@@ -100,7 +159,7 @@
     if(!Number.isInteger(n))throw new RangeError('Months must be an integer');
     return iso(shiftMonth(d,n));
   }
-  var api={round:round,percentageOf:percentageOf,adjustByPercent:adjustByPercent,discount:discount,tax:tax,profit:profit,priceFromMargin:priceFromMargin,installment:installment,parseDate:parseDate,durationBetween:durationBetween,addDays:addDays,addMonths:addMonths};
+  var api={round:round,percentageOf:percentageOf,adjustByPercent:adjustByPercent,discount:discount,tax:tax,profit:profit,priceFromMargin:priceFromMargin,installment:installment,compoundInterest:compoundInterest,splitBill:splitBill,quadratic:quadratic,parseDate:parseDate,durationBetween:durationBetween,addDays:addDays,addMonths:addMonths};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.CalcSmartTools=api;
 })(typeof window!=='undefined'?window:globalThis);

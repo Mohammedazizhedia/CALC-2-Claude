@@ -63,3 +63,40 @@ test('calendar duration clamps leap-day anniversaries and month ends',()=>{
 test('invalid calendar dates are rejected',()=>{
   assert.throws(()=>T.parseDate('2025-02-29'),RangeError);
 });
+
+test('compound interest calculates balance with and without interest',()=>{
+  const zero=T.compoundInterest({principal:1000,monthlyContribution:100,annualRate:0,years:1});
+  assert.equal(zero.totalContributed,2200);
+  assert.equal(zero.interestEarned,0);
+  assert.equal(zero.finalBalance,2200);
+  const comp=T.compoundInterest({principal:10000,monthlyContribution:500,annualRate:12,years:2});
+  assert.equal(comp.totalContributed,22000);
+  assert.ok(comp.interestEarned>0);
+  assert.ok(Math.abs(comp.finalBalance-(comp.totalContributed+comp.interestEarned))<0.02);
+  assert.throws(()=>T.compoundInterest({principal:0,monthlyContribution:0,annualRate:5,years:1}));
+});
+
+test('split bill includes tip and divides per person',()=>{
+  const res=T.splitBill({total:500,tipPercent:10,people:5});
+  assert.equal(res.tipAmount,50);
+  assert.equal(res.grandTotal,550);
+  assert.equal(res.perPerson,110);
+  assert.throws(()=>T.splitBill({total:100,tipPercent:10,people:0}));
+});
+
+test('quadratic solver handles real, repeated, complex, and linear equations',()=>{
+  const two=T.quadratic(1,-5,6);
+  assert.equal(two.discriminant,1);
+  assert.equal(two.root1,3);
+  assert.equal(two.root2,2);
+  const one=T.quadratic(1,-2,1);
+  assert.equal(one.discriminant,0);
+  assert.equal(one.root1,1);
+  const complex=T.quadratic(1,0,1);
+  assert.equal(complex.rootType,'Complex roots');
+  assert.match(complex.root1,/i/);
+  const linear=T.quadratic(0,2,-8);
+  assert.equal(linear.rootType,'Linear');
+  assert.equal(linear.root1,4);
+  assert.throws(()=>T.quadratic(0,0,5));
+});

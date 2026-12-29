@@ -1,5 +1,12 @@
 # CALC — Changelog
 
+## v0.2.1 — Editable history, memory bar, lock-screen polish & new Smart Tools (2026-12-28)
+- **Cursor-aware editable expression display**: Replaced static display with `<input inputmode="none" id="expr">` so restoring from History (or tapping anywhere in an expression) lets you edit digits/operators in place without losing the rest of the expression or fighting the mobile keyboard.
+- **Upgraded History Workspace**: Added search bar, pin/favorite (`★`) sorting, custom notes/labels, explicit **Edit / Result / Copy** chips, **CSV export**, and clear-unpinned protection.
+- **Memory & Ans bar**: Added compact `Ans · MC · MR · M+ · M− · Copy` strip persisted in `localStorage`.
+- **Android Lock-Screen & Shortcuts**: Added `android.intent.category.APP_CALCULATOR` so OEM lock-screen shortcuts recognize CALC as a system calculator, static launcher shortcuts (`sci`, `graph`, `conv`, `tools`), `onNewIntent` lock-screen flag refresh (device remains locked / no keyguard dismissal), and an in-app Lock-Screen setup guide in Settings Studio.
+- **3 New Offline Smart Tools**: Compound Savings (`الادخار والفائدة المركبة`), Split Bill (`تقسيم الفاتورة`), and Quadratic Equation Solver (`حل معادلة تربيعية`).
+
 ## v0.2.0 — Graph overhaul, Precision redesign & architecture cleanup (2026-12-24)
 - **Expression & Graph Engine**: Replaced fragile regex `x` replacement with an AST compiler (`compile()`), fixing `x*x`, `x+x`, `x-x`, `x/x`, `x^x`, `x(x+1)`, `2x+x`, `xsin(x)`, and `ex`. Added scientific notation parsing (`1e-3`, `2.5E+3`), `|x|` balanced bars, `sqrt`/`cbrt`/`abs`/`exp`/hyperbolic functions, `y=`/`f(x)=` assignment stripping, pole/discontinuity jump detection, IQR auto-Y scaling, nice axis ticks, and partial per-series error isolation.
 - **Interactive Graph Studio (`src/js/graph-ui.js`)**: Forced canvas `direction = 'ltr'` to prevent flipped negative axis numbers in Arabic RTL, added `ResizeObserver`, smooth viewport edge clamping, pan/wheel/pinch zoom, crosshair trace tooltip, toggleable root markers, legend visibility toggles, quick presets, and PNG export.

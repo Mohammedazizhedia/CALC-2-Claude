@@ -64,17 +64,37 @@ if (run) {
   console.log(`Set Android versionCode=${run}, versionName=${versionName}`);
 }
 
-// 3. Copy native Java plugins & Quick Settings icon
+// 3. Copy native Java plugins, Quick Settings icon & launcher shortcuts
 const javaDst = path.join(androidDir, 'app', 'src', 'main', 'java', 'com', 'mohammed', 'calculator');
 const drawableDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'drawable');
+const xmlDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'xml');
+const valuesDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'values');
 fs.mkdirSync(javaDst, { recursive: true });
 fs.mkdirSync(drawableDst, { recursive: true });
+fs.mkdirSync(xmlDst, { recursive: true });
+fs.mkdirSync(valuesDst, { recursive: true });
 
 const nativeDir = path.join(ROOT, 'native', 'android');
 for (const name of fs.readdirSync(nativeDir)) {
   if (name.endsWith('.java')) fs.copyFileSync(path.join(nativeDir, name), path.join(javaDst, name));
 }
 fs.copyFileSync(path.join(nativeDir, 'ic_qs_calc.xml'), path.join(drawableDst, 'ic_qs_calc.xml'));
+if (fs.existsSync(path.join(nativeDir, 'shortcuts.xml'))) {
+  fs.copyFileSync(path.join(nativeDir, 'shortcuts.xml'), path.join(xmlDst, 'shortcuts.xml'));
+}
+
+// Ensure shortcut labels exist in res/values/calc_shortcuts.xml
+fs.writeFileSync(
+  path.join(valuesDst, 'calc_shortcuts.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_sci">Scientific</string>
+    <string name="shortcut_graph">Graph Studio</string>
+    <string name="shortcut_conv">Converter</string>
+    <string name="shortcut_tools">Smart Tools</string>
+</resources>
+`
+);
 
 // 4. Patch AndroidManifest.xml cleanly & idempotently
 let manifest = fs.readFileSync(manifestPath, 'utf8');
@@ -82,6 +102,18 @@ if (!manifest.includes('android:showWhenLocked="true"')) {
   manifest = manifest.replace(
     'android:name=".MainActivity"',
     'android:name=".MainActivity" android:showWhenLocked="true" android:turnScreenOn="true"'
+  );
+}
+if (!manifest.includes('android.intent.category.APP_CALCULATOR')) {
+  manifest = manifest.replace(
+    '<category android:name="android.intent.category.LAUNCHER" />',
+    '<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.APP_CALCULATOR" />'
+  );
+}
+if (!manifest.includes('android.app.shortcuts')) {
+  manifest = manifest.replace(
+    '</activity>',
+    '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>'
   );
 }
 if (!manifest.includes('CalculatorQuickTileService')) {
@@ -97,4 +129,4 @@ if (!manifest.includes('android.permission.RECORD_AUDIO')) {
   );
 }
 fs.writeFileSync(manifestPath, manifest);
-console.log('Native Android plugins and manifest prepared successfully');
+console.log('Native Android plugins, lock-screen calculator intent, shortcuts, and manifest prepared successfully');

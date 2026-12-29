@@ -172,6 +172,13 @@
   outline-offset: 2px;
 }
 
+.lock-guide p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
 .app-version {
   display: flex;
   flex-direction: column;

@@ -65,3 +65,43 @@ test('history restore uses selectMode so header dropdown stays synchronized', ()
 test('angle toggle synchronizes both keypad badge and Graph Studio angle button', () => {
   assert.match(app, /function toggleAngleMode\(\)[\s\S]*?graphStudio\.syncAngle\(S\.deg\)/);
 });
+
+test('expression display supports cursor-aware editing without popping mobile keyboard', () => {
+  assert.match(html, /<input class="expr" id="expr" type="text" inputmode="none"/);
+  assert.match(app, /function getCaretRange\(\)/);
+  assert.match(app, /function setCaret\(/);
+  assert.match(app, /keepExprCaret/);
+});
+
+test('memory bar and Ans shortcut are present and persisted', () => {
+  for (const id of ['memBar', 'memAns', 'memMC', 'memMR', 'memPlus', 'memMinus', 'memCopy']) {
+    assert.ok(html.includes('id="' + id + '"'), id + ' must be present');
+  }
+  assert.ok(app.includes('calcMemoryV1'));
+});
+
+test('history workspace supports search, edit, use result, copy, notes, pinning, and CSV export', () => {
+  assert.ok(html.includes('id="histSearch"'));
+  assert.ok(html.includes('id="histExport"'));
+  assert.match(app, /function exportHistoryCsv\(\)/);
+  assert.match(app, /editExpr/);
+  assert.match(app, /useResult/);
+  assert.match(app, /is-pinned/);
+  assert.match(app, /clearedUnpinned/);
+});
+
+test('Android lock-screen launch declares APP_CALCULATOR, shortcuts, and keeps keyguard secure', () => {
+  const fs = require('node:fs');
+  const main = fs.readFileSync('native/android/MainActivity.java', 'utf8');
+  const shortcuts = fs.readFileSync('native/android/shortcuts.xml', 'utf8');
+  const prep = fs.readFileSync('scripts/prepare-android.mjs', 'utf8');
+  assert.match(main, /protected void onNewIntent/);
+  assert.match(main, /window\.calcSelectMode/);
+  assert.doesNotMatch(main, /requestDismissKeyguard|KeyguardManager/);
+  assert.match(prep, /android\.intent\.category\.APP_CALCULATOR/);
+  assert.match(prep, /shortcuts\.xml/);
+  assert.match(shortcuts, /calc_graph/);
+  assert.match(shortcuts, /calc_sci/);
+  assert.match(app, /window\.calcSelectMode = selectMode/);
+  assert.match(html, /data-i="lockScreenGuide"/);
+});
