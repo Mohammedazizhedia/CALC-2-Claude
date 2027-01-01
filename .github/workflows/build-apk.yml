@@ -83,17 +83,22 @@ jobs:
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/calc-debug.keystore"
             printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
+            echo "ANDROID_KEYSTORE_PATH=$ANDROID_KEYSTORE_PATH" >> "$GITHUB_ENV"
           fi
           node scripts/prepare-android.mjs
           npx capacitor-assets generate --android
           npx cap sync
       - name: Build Debug APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android && chmod +x gradlew && ./gradlew assembleDebug
           cd ..
-          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/CALC-v0.2.${GITHUB_RUN_NUMBER}-debug.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/CALC-v0.3.${GITHUB_RUN_NUMBER}-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: CALC-v0.2.${{ github.run_number }}-debug
+          name: CALC-v0.3.${{ github.run_number }}-debug
           path: android/app/build/outputs/apk/debug/CALC-v*-debug.apk
           retention-days: 30
