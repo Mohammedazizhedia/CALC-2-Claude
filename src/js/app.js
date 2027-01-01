@@ -202,11 +202,19 @@
     } catch (e) { toast(text); }
   }
 
+  function syncWidgetResult(expression, result) {
+    var cap = (window.Capacitor && Capacitor.Plugins) || {};
+    if (cap.CalcWidget && typeof cap.CalcWidget.updateLastResult === 'function') {
+      cap.CalcWidget.updateLastResult({ expression: String(expression), result: String(result) }).catch(function () {});
+    }
+  }
+
   function addHistory(expression, result) {
     if (!expression || !result) return;
     historyItems.unshift({ expression: expression, result: result, at: Date.now(), pinned: false, note: '' });
     if (historyItems.length > 150) historyItems.length = 150;
     saveHistory();
+    syncWidgetResult(expression, result);
     if (document.body.dataset.mode === 'history') renderHistory();
   }
 

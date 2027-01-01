@@ -1,5 +1,9 @@
 # CALC — Changelog
 
+## v0.3.1 — Live last-result Android Home Screen widget (2027-01-01)
+- Added `CalcWidgetPlugin` Capacitor plugin to sync the latest calculation expression and result to `CalcWidgetProvider` whenever `=` is evaluated (zero background polling).
+- Upgraded `calc_widget.xml` to a sleek 2-row Precision Instrument widget showing the last calculation & result above `CALC / Sci / Graph / Tools` quick-launch buttons.
+
 ## v0.3.0 — Calculus overlay, 5 new Smart Tools, JSON backup & Android widget (2026-12-29)
 - **Graph Studio Calculus (`f′(x)` & `∫`)**: Added central-difference numerical derivative overlay (dashed curve toggle) and composite Simpson definite integral readout over `[xMin, xMax]` in `graph-engine.js` and `graph-ui.js`.
 - **5 New Offline Smart Tools**: Unit Price Comparator (`مقارنة سعر الوحدة`), Tile Estimator (`حساب البلاط والسيراميك`), Paint Estimator (`حساب الدهان`), 2×2 Linear System Solver (`حل معادلتين في مجهولين`), and Programmer Base Converter with `AND / OR / XOR` bitwise ops (`الأنظمة العددية للمبرمجين`).

@@ -1,6 +1,6 @@
 {
   "name": "calc-2-claude",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Arabic-first offline scientific calculator, interactive function grapher, unit converter, and Smart Tools",
   "scripts": {

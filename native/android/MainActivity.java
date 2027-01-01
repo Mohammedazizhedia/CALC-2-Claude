@@ -39,6 +39,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BilingualSpeechRecognitionPlugin.class);
         registerPlugin(CalcTextToSpeechPlugin.class);
         registerPlugin(CalcHapticsPlugin.class);
+        registerPlugin(CalcWidgetPlugin.class);
         super.onCreate(savedInstanceState);
 
         applyLockScreenFlags();

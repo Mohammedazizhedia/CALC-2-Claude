@@ -121,12 +121,18 @@ test('Settings Studio exposes validated offline JSON backup and restore controls
   assert.match(app, /schemaVersion !== 1/);
 });
 
-test('native Android Home Screen widget is registered with immutable PendingIntents and zero polling', () => {
+test('native Android Home Screen widget is registered with immutable PendingIntents, live result sync, and zero polling', () => {
   const fs = require('node:fs');
   const widgetJava = fs.readFileSync('native/android/CalcWidgetProvider.java', 'utf8');
+  const widgetPlugin = fs.readFileSync('native/android/CalcWidgetPlugin.java', 'utf8');
   const widgetInfo = fs.readFileSync('native/android/calc_widget_info.xml', 'utf8');
+  const main = fs.readFileSync('native/android/MainActivity.java', 'utf8');
   const prep = fs.readFileSync('scripts/prepare-android.mjs', 'utf8');
   assert.match(widgetJava, /PendingIntent\.FLAG_IMMUTABLE/);
+  assert.match(widgetJava, /widget_last_result/);
+  assert.match(widgetPlugin, /@CapacitorPlugin\(name = "CalcWidget"\)/);
+  assert.match(main, /registerPlugin\(CalcWidgetPlugin\.class\)/);
+  assert.match(app, /syncWidgetResult/);
   assert.match(widgetInfo, /updatePeriodMillis="0"/);
   assert.match(prep, /CalcWidgetProvider/);
   assert.match(prep, /calc_widget\.xml/);
