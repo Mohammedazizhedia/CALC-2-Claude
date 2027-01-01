@@ -26,6 +26,8 @@
       clearedUnpinned: 'تم مسح غير المثبتة فقط', memCleared: 'تم مسح الذاكرة', memSaved: 'تم التحديث في الذاكرة',
       lockScreenGroup: 'الفتح السريع من شاشة القفل',
       lockScreenGuide: 'لوضع CALC على شاشة القفل: اسحب شريط الإعدادات السريعة واختر "تعديل" ثم أضف مربع CALC. كما يظهر CALC الآن كتطبيق حاسبة رسمي في اختصارات شاشة القفل (Samsung / Huawei / Android 14+). يعمل فوق القفل بأمان بدون فتح قفل الجهاز.',
+      backupGroup: 'النسخ الاحتياطي المحلي (بدون سيرفر)', backupExport: 'تصدير نسخة JSON', backupImport: 'استرجاع نسخة',
+      backupSaved: 'تم حفظ النسخة الاحتياطية', backupRestored: 'تم استرجاع النسخة الاحتياطية بنجاح', backupInvalid: 'ملف النسخة الاحتياطية غير صالح',
       ttsUnavailable: 'ميزة القراءة الصوتية غير متاحة على هذا الجهاز', noResult: 'احسب نتيجة أولاً لقراءتها',
       err: 'خطأ', listen: 'تحدث الآن…', nov: 'الأوامر الصوتية غير متاحة على هذا الجهاز',
       verr: 'لم أفهم الأمر. أعد المحاولة ببطء ووضوح.', voiceAmbiguous: 'لم أتأكد من الرقم أو الأمر. أعد نطقه بوضوح.',
@@ -62,6 +64,8 @@
       clearedUnpinned: 'Cleared unpinned items only', memCleared: 'Memory cleared', memSaved: 'Memory updated',
       lockScreenGroup: 'Lock-screen quick access',
       lockScreenGuide: 'To open CALC while locked: pull down Quick Settings, tap Edit, and add the CALC tile. CALC is also declared as a system Calculator app for lock-screen shortcuts (Samsung / Huawei / Android 14+). It runs safely over the lock screen without unlocking your device.',
+      backupGroup: 'Local backup (offline)', backupExport: 'Export JSON backup', backupImport: 'Restore backup',
+      backupSaved: 'Backup exported', backupRestored: 'Backup restored successfully', backupInvalid: 'Invalid backup file',
       ttsUnavailable: 'Text-to-speech is unavailable on this device', noResult: 'Calculate a result before speaking it',
       err: 'Error', listen: 'Listening…', nov: 'Voice commands are not available on this device',
       verr: "I couldn't understand that command. Try speaking slowly and clearly.",
@@ -1271,7 +1275,12 @@
     installment: { ar: 'حاسبة الأقساط', en: 'Installment Estimator', fields: [['principal', 'إجمالي السعر|Purchase price', '12000'], ['downPayment', 'المقدم|Down payment', '2000'], ['annualRate', 'الفائدة السنوية %|Annual rate %', '12'], ['months', 'عدد الشهور|Number of months', '12']], run: function (v) { return ST.installment({ principal: v.principal, downPayment: v.downPayment, annualRate: v.annualRate, months: v.months }); } },
     compound: { ar: 'الادخار والفائدة المركبة', en: 'Compound Savings', fields: [['principal', 'المبلغ الابتدائي|Initial amount', '10000'], ['monthlyContribution', 'إضافة شهرية|Monthly deposit', '500'], ['annualRate', 'العائد السنوي %|Annual rate %', '15'], ['years', 'عدد السنوات|Years', '5']], run: function (v) { return ST.compoundInterest({ principal: v.principal, monthlyContribution: v.monthlyContribution, annualRate: v.annualRate, years: v.years }); } },
     splitBill: { ar: 'تقسيم الفاتورة', en: 'Split Bill', fields: [['total', 'إجمالي الفاتورة|Bill total', '600'], ['tipPercent', 'الخدمة / الإكرامية %|Tip %', '12'], ['people', 'عدد الأفراد|People', '4']], run: function (v) { return ST.splitBill({ total: v.total, tipPercent: v.tipPercent, people: v.people }); } },
+    unitPrice: { ar: 'مقارنة سعر الوحدة', en: 'Unit Price Compare', fields: [['priceA', 'سعر العرض أ|Offer A price', '45'], ['qtyA', 'كمية أ (جم/مل/قطعة)|Offer A qty', '500'], ['priceB', 'سعر العرض ب|Offer B price', '82'], ['qtyB', 'كمية ب (جم/مل/قطعة)|Offer B qty', '1000']], run: function (v) { return ST.unitPriceCompare(v); } },
+    tiles: { ar: 'حساب البلاط والسيراميك', en: 'Tiles Estimator', fields: [['roomLength', 'طول الغرفة (م)|Room length (m)', '4'], ['roomWidth', 'عرض الغرفة (م)|Room width (m)', '5'], ['tileLengthCm', 'طول البلاطة (سم)|Tile length (cm)', '60'], ['tileWidthCm', 'عرض البلاطة (سم)|Tile width (cm)', '60'], ['wastePercent', 'نسبة الهدر %|Waste %', '10'], ['tilesPerBox', 'عدد البلاط بالكرتونة|Tiles per box', '4']], run: function (v) { return ST.tileEstimate(v); } },
+    paint: { ar: 'حساب الدهان', en: 'Paint Estimator', fields: [['area', 'مساحة الحوائط (م²)|Wall area (m²)', '60'], ['coats', 'عدد الأوجه|Coats', '2'], ['coveragePerLiter', 'تغطية اللتر (م²/لتر)|Coverage (m²/L)', '10']], run: function (v) { return ST.paintEstimate(v); } },
     quadratic: { ar: 'حل معادلة تربيعية', en: 'Quadratic Solver', fields: [['a', 'معامل x² (a)|Coefficient a', '1'], ['b', 'معامل x (b)|Coefficient b', '-5'], ['c', 'الثابت (c)|Constant c', '6']], run: function (v) { return ST.quadratic(v.a, v.b, v.c); } },
+    linear2x2: { ar: 'حل معادلتين في مجهولين', en: '2×2 Linear Solver', fields: [['a1', 'a₁ (معامل x)|a₁', '2'], ['b1', 'b₁ (معامل y)|b₁', '1'], ['c1', 'c₁ (الناتج)|c₁', '5'], ['a2', 'a₂ (معامل x)|a₂', '1'], ['b2', 'b₂ (معامل y)|b₂', '-1'], ['c2', 'c₂ (الناتج)|c₂', '1']], run: function (v) { return ST.solveLinear2x2(v); } },
+    bases: { ar: 'الأنظمة العددية للمبرمجين', en: 'Base Converter', fields: [['value', 'القيمة|Value', '255'], ['fromBase', 'النظام|Base', '10', 'select', [['10', 'DEC (10)'], ['16', 'HEX (16)'], ['2', 'BIN (2)'], ['8', 'OCT (8)']]], ['second', 'قيمة ثانية (اختياري)|Second value (optional)', ''], ['op', 'عملية منطقية|Bitwise op', 'none', 'select', [['none', '—'], ['and', 'AND'], ['or', 'OR'], ['xor', 'XOR']]]], run: function (v) { return ST.baseConvert(v.value, v.fromBase, v.second, v.op); } },
     date: { ar: 'المدة بين تاريخين', en: 'Date Duration', fields: [['start', 'من تاريخ|Start date', '2026-01-01', 'date'], ['end', 'إلى تاريخ|End date', '2026-12-28', 'date']], run: function (v) { return ST.durationBetween(v.start, v.end); } }
   };
 
@@ -1308,10 +1317,29 @@
     tipAmount: 'قيمة الخدمة|Tip amount',
     grandTotal: 'الإجمالي النهائي|Grand total',
     perPerson: 'نصيب الفرد|Per person',
+    unitPriceA: 'سعر الوحدة أ|Unit price A',
+    unitPriceB: 'سعر الوحدة ب|Unit price B',
+    betterOffer: 'العرض الأفضل|Better offer',
+    savingsPercent: 'نسبة التوفير %|Savings %',
+    areaSqm: 'المساحة (م²)|Area (m²)',
+    tilesExact: 'بلاط بدون هدر|Exact tiles',
+    tilesWithWaste: 'بلاط شامل الهدر|Tiles with waste',
+    boxesNeeded: 'عدد الكراتين|Boxes needed',
+    totalPaintArea: 'إجمالي المساحة المدهونة (م²)|Total painted area (m²)',
+    litersNeeded: 'اللترات المطلوبة|Liters needed',
+    gallonsApprox: 'جالونات تقريباً|Approx. gallons',
     discriminant: 'المميز (Δ)|Discriminant (Δ)',
     root1: 'الجذر الأول (x₁)|Root 1 (x₁)',
     root2: 'الجذر الثاني (x₂)|Root 2 (x₂)',
     rootType: 'نوع الجذور|Root type',
+    determinant: 'المحدد (Δ)|Determinant (Δ)',
+    xValue: 'قيمة x|x value',
+    yValue: 'قيمة y|y value',
+    solutionType: 'حالة الحل|Solution type',
+    decimal: 'عشري (DEC)|Decimal (DEC)',
+    hex: 'ست عشري (HEX)|Hex (HEX)',
+    binary: 'ثنائي (BIN)|Binary (BIN)',
+    octal: 'ثماني (OCT)|Octal (OCT)',
     years: 'سنوات|Years',
     days: 'أيام|Days',
     totalDays: 'إجمالي الأيام|Total days',
@@ -1355,12 +1383,24 @@
       var label = document.createElement('label');
       label.htmlFor = 'st-' + f[0];
       label.textContent = toolLabel(f[1]);
-      var input = document.createElement('input');
+      var input;
+      if (f[3] === 'select' && Array.isArray(f[4])) {
+        input = document.createElement('select');
+        f[4].forEach(function (opt) {
+          var o = document.createElement('option');
+          o.value = opt[0];
+          o.textContent = opt[1];
+          input.appendChild(o);
+        });
+        input.value = f[2];
+      } else {
+        input = document.createElement('input');
+        input.type = f[3] || 'text';
+        input.value = f[2];
+        if (input.type === 'text') { input.inputMode = activeTool === 'bases' ? 'text' : 'decimal'; input.autocomplete = 'off'; }
+      }
       input.id = 'st-' + f[0];
       input.name = f[0];
-      input.type = f[3] || 'text';
-      input.value = f[2];
-      if (input.type === 'text') { input.inputMode = 'decimal'; input.autocomplete = 'off'; }
       wrap.appendChild(label);
       wrap.appendChild(input);
       fields.appendChild(wrap);
@@ -1452,6 +1492,106 @@
     if (document.body.dataset.mode === 'history') renderHistory();
     if (document.body.dataset.mode === 'graph' && graphStudio) graphStudio.draw();
     if (!$('sheet').hidden) buildSettings();
+  }
+
+  /* ---------- Local JSON Backup & Restore ---------- */
+  function exportBackupJson() {
+    var payload = {
+      app: 'CALC',
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      memory: memoryValue,
+      history: historyItems,
+      settings: {
+        theme: S.theme,
+        skin: S.skin,
+        accent: S.accent,
+        font: S.font,
+        shape: S.shape,
+        density: S.density,
+        motion: S.motion,
+        fontSize: S.fontSize,
+        finish: S.finish,
+        haptics: S.haptics,
+        sound: S.sound,
+        voiceControls: S.voiceControls,
+        lang: S.lang
+      }
+    };
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'calc-backup.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast(t('backupSaved'));
+    } catch (e) {
+      copyText(JSON.stringify(payload));
+    }
+  }
+
+  function importBackupJson(rawText) {
+    try {
+      if (!rawText || rawText.length > 2 * 1024 * 1024) throw new Error('Backup too large');
+      var data = JSON.parse(rawText);
+      if (!data || data.app !== 'CALC' || data.schemaVersion !== 1 || !Array.isArray(data.history)) {
+        throw new Error('Invalid schema');
+      }
+      historyItems = data.history.slice(0, 150).filter(function (it) {
+        return it && typeof it.expression === 'string' && typeof it.result === 'string';
+      }).map(function (it) {
+        return {
+          expression: it.expression.slice(0, 300),
+          result: it.result.slice(0, 120),
+          at: Number.isFinite(Number(it.at)) ? Number(it.at) : Date.now(),
+          pinned: !!it.pinned,
+          note: typeof it.note === 'string' ? it.note.slice(0, 60) : ''
+        };
+      });
+      saveHistory();
+      if (Number.isFinite(Number(data.memory))) {
+        memoryValue = Number(data.memory);
+        ls('calcMemoryV1', String(memoryValue));
+        updateMemoryUI();
+      }
+      if (data.settings && typeof data.settings === 'object') {
+        var st = data.settings;
+        if (['system', 'light', 'dark'].indexOf(st.theme) >= 0) { S.theme = st.theme; ls('calcTheme', st.theme); }
+        if (['calc', 'iphone', 'samsung'].indexOf(st.skin) >= 0) { S.skin = st.skin; ls('calcSkin', st.skin); }
+        if (PAL[st.accent]) { S.accent = st.accent; ls('calcAccent', st.accent); }
+        if (Number.isInteger(st.font) && st.font >= 0 && st.font < FONTS.length) { S.font = st.font; ls('calcFont', st.font); }
+        if (['soft', 'balanced', 'round'].indexOf(st.shape) >= 0) { S.shape = st.shape; ls('calcShape', st.shape); }
+        if (['comfortable', 'compact'].indexOf(st.density) >= 0) { S.density = st.density; ls('calcDensity', st.density); }
+        if (typeof st.motion === 'boolean') { S.motion = st.motion; ls('calcMotion', st.motion ? 'on' : 'off'); }
+        if (['small', 'normal', 'large'].indexOf(st.fontSize) >= 0) { S.fontSize = st.fontSize; ls('calcFontSize', st.fontSize); }
+        if (['normal', 'matte', 'gloss'].indexOf(st.finish) >= 0) { S.finish = st.finish; ls('calcFinish', st.finish); }
+        if (typeof st.haptics === 'boolean') { S.haptics = st.haptics; ls('calcHaptics', st.haptics ? 'on' : 'off'); }
+        if (typeof st.sound === 'boolean') { S.sound = st.sound; ls('calcSound', st.sound ? 'on' : 'off'); }
+        if (typeof st.voiceControls === 'boolean') { S.voiceControls = st.voiceControls; ls('calcVoiceControls', st.voiceControls ? 'on' : 'off'); }
+        if (['ar', 'en'].indexOf(st.lang) >= 0) { S.lang = st.lang; ls('calcLang', st.lang); }
+      }
+      applyLang();
+      renderHistory();
+      toast(t('backupRestored'));
+    } catch (e) {
+      toast(t('backupInvalid'), 3500);
+    }
+  }
+
+  if ($('backupExport')) $('backupExport').addEventListener('click', exportBackupJson);
+  if ($('backupImport') && $('backupFile')) {
+    $('backupImport').addEventListener('click', function () { $('backupFile').click(); });
+    $('backupFile').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { importBackupJson(String(reader.result || '')); };
+      reader.onerror = function () { toast(t('backupInvalid'), 3500); };
+      reader.readAsText(file);
+      this.value = '';
+    });
   }
 
   /* ---------- Init ---------- */

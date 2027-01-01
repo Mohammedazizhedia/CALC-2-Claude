@@ -68,10 +68,12 @@ if (run) {
 const javaDst = path.join(androidDir, 'app', 'src', 'main', 'java', 'com', 'mohammed', 'calculator');
 const drawableDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'drawable');
 const xmlDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'xml');
+const layoutDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'layout');
 const valuesDst = path.join(androidDir, 'app', 'src', 'main', 'res', 'values');
 fs.mkdirSync(javaDst, { recursive: true });
 fs.mkdirSync(drawableDst, { recursive: true });
 fs.mkdirSync(xmlDst, { recursive: true });
+fs.mkdirSync(layoutDst, { recursive: true });
 fs.mkdirSync(valuesDst, { recursive: true });
 
 const nativeDir = path.join(ROOT, 'native', 'android');
@@ -82,6 +84,43 @@ fs.copyFileSync(path.join(nativeDir, 'ic_qs_calc.xml'), path.join(drawableDst, '
 if (fs.existsSync(path.join(nativeDir, 'shortcuts.xml'))) {
   fs.copyFileSync(path.join(nativeDir, 'shortcuts.xml'), path.join(xmlDst, 'shortcuts.xml'));
 }
+if (fs.existsSync(path.join(nativeDir, 'calc_widget.xml'))) {
+  fs.copyFileSync(path.join(nativeDir, 'calc_widget.xml'), path.join(layoutDst, 'calc_widget.xml'));
+}
+if (fs.existsSync(path.join(nativeDir, 'calc_widget_info.xml'))) {
+  fs.copyFileSync(path.join(nativeDir, 'calc_widget_info.xml'), path.join(xmlDst, 'calc_widget_info.xml'));
+}
+
+// Widget drawables matching Precision Instrument theme
+fs.writeFileSync(
+  path.join(drawableDst, 'calc_widget_bg.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#0D1117" />
+    <corners android:radius="18dp" />
+    <stroke android:width="1dp" android:color="#283241" />
+</shape>
+`
+);
+fs.writeFileSync(
+  path.join(drawableDst, 'calc_widget_btn.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1B232E" />
+    <corners android:radius="12dp" />
+    <stroke android:width="1dp" android:color="#283241" />
+</shape>
+`
+);
+fs.writeFileSync(
+  path.join(drawableDst, 'calc_widget_btn_accent.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#2DD4BF" />
+    <corners android:radius="12dp" />
+</shape>
+`
+);
 
 // Ensure shortcut labels exist in res/values/calc_shortcuts.xml
 fs.writeFileSync(
@@ -122,6 +161,12 @@ if (!manifest.includes('CalculatorQuickTileService')) {
     '    <service android:name=".CalculatorQuickTileService" android:label="CALC" android:icon="@drawable/ic_qs_calc" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter></service>\n    </application>'
   );
 }
+if (!manifest.includes('CalcWidgetProvider')) {
+  manifest = manifest.replace(
+    '</application>',
+    '    <receiver android:name=".CalcWidgetProvider" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/calc_widget_info" /></receiver>\n    </application>'
+  );
+}
 if (!manifest.includes('android.permission.RECORD_AUDIO')) {
   manifest = manifest.replace(
     '<application',
@@ -129,4 +174,4 @@ if (!manifest.includes('android.permission.RECORD_AUDIO')) {
   );
 }
 fs.writeFileSync(manifestPath, manifest);
-console.log('Native Android plugins, lock-screen calculator intent, shortcuts, and manifest prepared successfully');
+console.log('Native Android plugins, lock-screen calculator intent, shortcuts, widget, and manifest prepared successfully');

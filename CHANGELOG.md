@@ -1,5 +1,11 @@
 # CALC — Changelog
 
+## v0.3.0 — Calculus overlay, 5 new Smart Tools, JSON backup & Android widget (2026-12-29)
+- **Graph Studio Calculus (`f′(x)` & `∫`)**: Added central-difference numerical derivative overlay (dashed curve toggle) and composite Simpson definite integral readout over `[xMin, xMax]` in `graph-engine.js` and `graph-ui.js`.
+- **5 New Offline Smart Tools**: Unit Price Comparator (`مقارنة سعر الوحدة`), Tile Estimator (`حساب البلاط والسيراميك`), Paint Estimator (`حساب الدهان`), 2×2 Linear System Solver (`حل معادلتين في مجهولين`), and Programmer Base Converter with `AND / OR / XOR` bitwise ops (`الأنظمة العددية للمبرمجين`).
+- **Local JSON Backup & Restore**: One-tap offline export/restore of History (including pinned & notes), Memory, and Settings inside Settings Studio with strict schema and size validation.
+- **Native Android Home Screen Widget**: Added `CalcWidgetProvider` with zero background polling and direct launch buttons for `CALC`, `Sci`, `Graph`, and `Tools`.
+
 ## v0.2.1 — Editable history, memory bar, lock-screen polish & new Smart Tools (2026-12-28)
 - **Cursor-aware editable expression display**: Replaced static display with `<input inputmode="none" id="expr">` so restoring from History (or tapping anywhere in an expression) lets you edit digits/operators in place without losing the rest of the expression or fighting the mobile keyboard.
 - **Upgraded History Workspace**: Added search bar, pin/favorite (`★`) sorting, custom notes/labels, explicit **Edit / Result / Copy** chips, **CSV export**, and clear-unpinned protection.

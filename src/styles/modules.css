@@ -152,7 +152,8 @@
   color: var(--mut);
 }
 
-.toolfield input {
+.toolfield input,
+.toolfield select {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;

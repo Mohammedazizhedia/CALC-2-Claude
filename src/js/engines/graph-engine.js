@@ -322,6 +322,37 @@
     };
   }
 
+  function derivativeAt(fn, x) {
+    if (!Number.isFinite(x)) return null;
+    var h = Math.max(1e-6, Math.abs(x) * 1e-6);
+    var left = fn(x - h);
+    var right = fn(x + h);
+    if (left === null || right === null) return null;
+    var slope = (right - left) / (2 * h);
+    return Number.isFinite(slope) && Math.abs(slope) < 1e100 ? slope : null;
+  }
+
+  function integrate(expression, options) {
+    options = options || {};
+    var fn = compileFunction(expression, Object.assign({}, options, { allowConstant: true }));
+    var range = validateRange(options);
+    var a = range.xMin;
+    var b = range.xMax;
+    var n = Math.max(40, Math.min(2000, Math.floor(Number(options.steps) || 400)));
+    if (n % 2 !== 0) n++;
+    var h = (b - a) / n;
+    var sum = 0;
+    for (var i = 0; i <= n; i++) {
+      var x = a + i * h;
+      var y = fn.at(x);
+      if (y === null || Math.abs(y) > 1e12) return null;
+      var weight = (i === 0 || i === n) ? 1 : (i % 2 === 0 ? 2 : 4);
+      sum += weight * y;
+    }
+    var result = (h / 3) * sum;
+    return Number.isFinite(result) ? result : null;
+  }
+
   var api = {
     stripAssignment: stripAssignment,
     compileFunction: compileFunction,
@@ -332,7 +363,9 @@
     niceStep: niceStep,
     niceTicks: niceTicks,
     isDiscontinuityJump: isDiscontinuityJump,
-    findRoots: findRoots
+    findRoots: findRoots,
+    derivativeAt: derivativeAt,
+    integrate: integrate
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

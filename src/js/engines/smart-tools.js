@@ -159,7 +159,108 @@
     if(!Number.isInteger(n))throw new RangeError('Months must be an integer');
     return iso(shiftMonth(d,n));
   }
-  var api={round:round,percentageOf:percentageOf,adjustByPercent:adjustByPercent,discount:discount,tax:tax,profit:profit,priceFromMargin:priceFromMargin,installment:installment,compoundInterest:compoundInterest,splitBill:splitBill,quadratic:quadratic,parseDate:parseDate,durationBetween:durationBetween,addDays:addDays,addMonths:addMonths};
+  function unitPriceCompare(opts){
+    opts=opts||{};
+    var pA=number(opts.priceA,'Price A'),qA=number(opts.qtyA,'Quantity A');
+    var pB=number(opts.priceB,'Price B'),qB=number(opts.qtyB,'Quantity B');
+    if(pA<0||pB<0)throw new RangeError('Prices cannot be negative');
+    if(qA<=0||qB<=0)throw new RangeError('Quantities must be greater than zero');
+    var uA=pA/qA,uB=pB/qB;
+    var best=Math.abs(uA-uB)<1e-12?'Equal':(uA<uB?'Option A':'Option B');
+    var savingsPercent=best==='Equal'?0:round(Math.abs(uA-uB)/Math.max(uA,uB)*100,2);
+    return {
+      unitPriceA:round(uA,4),
+      unitPriceB:round(uB,4),
+      betterOffer:best,
+      savingsPercent:savingsPercent,
+      formula:'unit price = price ÷ quantity'
+    };
+  }
+  function tileEstimate(opts){
+    opts=opts||{};
+    var roomL=number(opts.roomLength,'Room length'),roomW=number(opts.roomWidth,'Room width');
+    var tileL=number(opts.tileLengthCm,'Tile length (cm)'),tileW=number(opts.tileWidthCm,'Tile width (cm)');
+    var waste=rate(opts.wastePercent==null?10:opts.wastePercent,'Waste %');
+    var perBox=number(opts.tilesPerBox==null?1:opts.tilesPerBox,'Tiles per box');
+    if(roomL<=0||roomW<=0||tileL<=0||tileW<=0)throw new RangeError('Dimensions must be greater than zero');
+    if(perBox<=0||!Number.isInteger(perBox))throw new RangeError('Tiles per box must be a positive integer');
+    var roomArea=roomL*roomW;
+    var tileArea=(tileL/100)*(tileW/100);
+    var rawTiles=roomArea/tileArea;
+    var neededTiles=Math.ceil(rawTiles*(1+waste/100));
+    var boxesNeeded=Math.ceil(neededTiles/perBox);
+    return {
+      areaSqm:round(roomArea,2),
+      tilesExact:round(rawTiles,1),
+      tilesWithWaste:neededTiles,
+      boxesNeeded:boxesNeeded,
+      formula:'(room area ÷ tile area) × (1 + waste%)'
+    };
+  }
+  function paintEstimate(opts){
+    opts=opts||{};
+    var area=number(opts.area,'Wall area (m²)');
+    var coats=number(opts.coats==null?2:opts.coats,'Coats');
+    var coverage=number(opts.coveragePerLiter==null?10:opts.coveragePerLiter,'Coverage (m²/L)');
+    if(area<=0||coverage<=0)throw new RangeError('Area and coverage must be greater than zero');
+    if(!Number.isInteger(coats)||coats<1||coats>10)throw new RangeError('Coats must be an integer from 1 to 10');
+    var totalArea=area*coats;
+    var liters=totalArea/coverage;
+    return {
+      totalPaintArea:round(totalArea,2),
+      litersNeeded:round(liters,2),
+      gallonsApprox:round(liters/3.785411784,2),
+      formula:'(area × coats) ÷ coverage per liter'
+    };
+  }
+  function solveLinear2x2(opts){
+    opts=opts||{};
+    var a1=number(opts.a1,'a₁'),b1=number(opts.b1,'b₁'),c1=number(opts.c1,'c₁');
+    var a2=number(opts.a2,'a₂'),b2=number(opts.b2,'b₂'),c2=number(opts.c2,'c₂');
+    var det=a1*b2-a2*b1;
+    var detX=c1*b2-c2*b1;
+    var detY=a1*c2-a2*c1;
+    if(Math.abs(det)<1e-12){
+      var same=(Math.abs(detX)<1e-12&&Math.abs(detY)<1e-12);
+      return {determinant:0,solutionType:same?'Infinite solutions':'No solution',formula:'Cramer’s rule (a₁x + b₁y = c₁, a₂x + b₂y = c₂)'};
+    }
+    return {
+      determinant:round(det,6),
+      xValue:round(detX/det,6),
+      yValue:round(detY/det,6),
+      solutionType:'Unique solution',
+      formula:'x = Δx ÷ Δ, y = Δy ÷ Δ'
+    };
+  }
+  function baseConvert(rawValue,fromBase,rawSecond,op){
+    var radix=Number(fromBase||10);
+    if([2,8,10,16].indexOf(radix)<0)throw new RangeError('Base must be 2, 8, 10, or 16');
+    var clean=String(rawValue==null?'':rawValue).trim().replace(/\s+/g,'');
+    if(!clean)throw new TypeError('Enter a value to convert');
+    var patterns={2:/^-?[01]+$/,8:/^-?[0-7]+$/,10:/^-?\d+$/,16:/^-?[0-9a-f]+$/i};
+    if(!patterns[radix].test(clean))throw new TypeError('Invalid integer for base '+radix);
+    var val=parseInt(clean,radix);
+    if(!Number.isSafeInteger(val))throw new RangeError('Integer outside safe range');
+    var secondClean=String(rawSecond==null?'':rawSecond).trim().replace(/\s+/g,'');
+    var bitwise=null;
+    if(secondClean&&op&&op!=='none'){
+      if(!patterns[radix].test(secondClean))throw new TypeError('Invalid second operand for base '+radix);
+      var b=parseInt(secondClean,radix);
+      if(!Number.isSafeInteger(b))throw new RangeError('Second operand outside safe range');
+      if(op==='and')bitwise=(val&b)>>>0;
+      else if(op==='or')bitwise=(val|b)>>>0;
+      else if(op==='xor')bitwise=(val^b)>>>0;
+      if(bitwise!==null)val=bitwise;
+    }
+    return {
+      decimal:val.toString(10),
+      hex:val.toString(16).toUpperCase(),
+      binary:val.toString(2),
+      octal:val.toString(8),
+      formula:'DEC / HEX / BIN / OCT'
+    };
+  }
+  var api={round:round,percentageOf:percentageOf,adjustByPercent:adjustByPercent,discount:discount,tax:tax,profit:profit,priceFromMargin:priceFromMargin,installment:installment,compoundInterest:compoundInterest,splitBill:splitBill,quadratic:quadratic,unitPriceCompare:unitPriceCompare,tileEstimate:tileEstimate,paintEstimate:paintEstimate,solveLinear2x2:solveLinear2x2,baseConvert:baseConvert,parseDate:parseDate,durationBetween:durationBetween,addDays:addDays,addMonths:addMonths};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.CalcSmartTools=api;
 })(typeof window!=='undefined'?window:globalThis);

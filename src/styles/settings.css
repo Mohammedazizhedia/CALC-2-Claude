@@ -179,6 +179,29 @@
   color: var(--mut);
 }
 
+.backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.backup-btn {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  background: var(--sur);
+  border: 1px solid var(--line);
+  color: var(--tx);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.backup-btn:hover {
+  border-color: var(--ac);
+  color: var(--ac2);
+}
+
 .app-version {
   display: flex;
   flex-direction: column;

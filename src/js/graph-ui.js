@@ -40,6 +40,7 @@
       zoomOut: document.getElementById('graphZoomOut'),
       reset: document.getElementById('graphReset'),
       toggleRoots: document.getElementById('graphToggleRoots'),
+      toggleDeriv: document.getElementById('graphToggleDeriv'),
       toggleTrace: document.getElementById('graphToggleTrace'),
       exportBtn: document.getElementById('graphExport')
     };
@@ -49,6 +50,7 @@
     var state = {
       hidden: {},
       showRoots: true,
+      showDeriv: false,
       traceMode: false,
       lastSeries: [],
       lastErrors: [],
@@ -396,6 +398,35 @@
         ctx.stroke();
       });
 
+      // Optional numerical derivative overlay f'(x) (dashed)
+      if (state.showDeriv && typeof engine.derivativeAt === 'function') {
+        var dSteps = Math.max(200, Math.min(500, Math.round(pw)));
+        state.lastSeries.forEach(function (series, idx) {
+          var key = series.inputIndex + ':' + series.expression;
+          if (state.hidden[key] || !series.usesX) return;
+          ctx.strokeStyle = colors[idx % colors.length];
+          ctx.lineWidth = 1.6;
+          ctx.globalAlpha = 0.72;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          var dStarted = false;
+          var dPrev = null;
+          for (var di = 0; di <= dSteps; di++) {
+            var dx = xMin + xSpan * di / dSteps;
+            var dy = engine.derivativeAt(series.evaluate, dx);
+            if (dy === null || !Number.isFinite(dy)) { dStarted = false; dPrev = null; continue; }
+            if (dPrev !== null && Math.abs(dy - dPrev) > ySpan * 2.2) { dStarted = false; }
+            var clampedD = Math.max(clipBottom, Math.min(clipTop, dy));
+            if (!dStarted) { ctx.moveTo(px(dx), py(clampedD)); dStarted = true; }
+            else ctx.lineTo(px(dx), py(clampedD));
+            dPrev = dy;
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+        });
+      }
+
       // Root markers
       if (state.showRoots && state.lastRoots.length) {
         state.lastRoots.forEach(function (rt) {
@@ -501,6 +532,15 @@
           ' · ' + totalSamples + (isAr() ? ' نقطة' : ' samples');
         if (detailed.errors.length) {
           statusText += ' · ' + detailed.errors.length + (isAr() ? ' تعبير غير صالح' : ' invalid');
+        }
+        if (state.showDeriv && typeof engine.integrate === 'function') {
+          var firstVis = detailed.series.find(function (s) { return !state.hidden[s.inputIndex + ':' + s.expression]; });
+          if (firstVis) {
+            var area = engine.integrate(firstVis.expression, { xMin: input.xMin, xMax: input.xMax, degrees: getDeg(), steps: 400 });
+            if (area !== null) {
+              statusText += ' · ∫(' + firstVis.expression + ') ≈ ' + fmtNum(area, 4);
+            }
+          }
         }
         setStatus(statusText, detailed.errors.length > 0 && !detailed.series.length);
         el.canvas.setAttribute('aria-label',
@@ -625,6 +665,14 @@
         state.showRoots = !state.showRoots;
         el.toggleRoots.classList.toggle('is-active', state.showRoots);
         el.toggleRoots.setAttribute('aria-pressed', state.showRoots ? 'true' : 'false');
+        draw();
+      });
+    }
+    if (el.toggleDeriv) {
+      el.toggleDeriv.addEventListener('click', function () {
+        state.showDeriv = !state.showDeriv;
+        el.toggleDeriv.classList.toggle('is-active', state.showDeriv);
+        el.toggleDeriv.setAttribute('aria-pressed', state.showDeriv ? 'true' : 'false');
         draw();
       });
     }

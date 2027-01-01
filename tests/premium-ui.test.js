@@ -105,3 +105,30 @@ test('Android lock-screen launch declares APP_CALCULATOR, shortcuts, and keeps k
   assert.match(app, /window\.calcSelectMode = selectMode/);
   assert.match(html, /data-i="lockScreenGuide"/);
 });
+
+test('Graph Studio exposes f\'(x) derivative overlay toggle and Simpson integral readout', () => {
+  assert.ok(html.includes('id="graphToggleDeriv"'));
+  assert.match(require('./helpers').readGraphUi(), /engine\.derivativeAt/);
+  assert.match(require('./helpers').readGraphUi(), /engine\.integrate/);
+});
+
+test('Settings Studio exposes validated offline JSON backup and restore controls', () => {
+  for (const id of ['backupExport', 'backupImport', 'backupFile']) {
+    assert.ok(html.includes('id="' + id + '"'), id + ' must be present');
+  }
+  assert.match(app, /function exportBackupJson\(\)/);
+  assert.match(app, /function importBackupJson\(/);
+  assert.match(app, /schemaVersion !== 1/);
+});
+
+test('native Android Home Screen widget is registered with immutable PendingIntents and zero polling', () => {
+  const fs = require('node:fs');
+  const widgetJava = fs.readFileSync('native/android/CalcWidgetProvider.java', 'utf8');
+  const widgetInfo = fs.readFileSync('native/android/calc_widget_info.xml', 'utf8');
+  const prep = fs.readFileSync('scripts/prepare-android.mjs', 'utf8');
+  assert.match(widgetJava, /PendingIntent\.FLAG_IMMUTABLE/);
+  assert.match(widgetInfo, /updatePeriodMillis="0"/);
+  assert.match(prep, /CalcWidgetProvider/);
+  assert.match(prep, /calc_widget\.xml/);
+  assert.match(prep, /calc_widget_info\.xml/);
+});

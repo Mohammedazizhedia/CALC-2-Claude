@@ -100,3 +100,48 @@ test('quadratic solver handles real, repeated, complex, and linear equations',()
   assert.equal(linear.root1,4);
   assert.throws(()=>T.quadratic(0,0,5));
 });
+
+test('unit price comparator identifies better offer and savings',()=>{
+  const cmp=T.unitPriceCompare({priceA:45,qtyA:500,priceB:82,qtyB:1000});
+  assert.equal(cmp.betterOffer,'Option B');
+  assert.ok(cmp.savingsPercent>8);
+  assert.equal(T.unitPriceCompare({priceA:10,qtyA:100,priceB:20,qtyB:200}).betterOffer,'Equal');
+  assert.throws(()=>T.unitPriceCompare({priceA:10,qtyA:0,priceB:20,qtyB:100}));
+});
+
+test('tile and paint estimators calculate quantities accurately',()=>{
+  const tiles=T.tileEstimate({roomLength:4,roomWidth:5,tileLengthCm:50,tileWidthCm:50,wastePercent:10,tilesPerBox:4});
+  assert.equal(tiles.areaSqm,20);
+  assert.equal(tiles.tilesExact,80);
+  assert.equal(tiles.tilesWithWaste,88);
+  assert.equal(tiles.boxesNeeded,22);
+
+  const paint=T.paintEstimate({area:60,coats:2,coveragePerLiter:12});
+  assert.equal(paint.totalPaintArea,120);
+  assert.equal(paint.litersNeeded,10);
+});
+
+test('2x2 linear solver handles unique, infinite, and no-solution systems',()=>{
+  const unique=T.solveLinear2x2({a1:2,b1:1,c1:5,a2:1,b2:-1,c2:1});
+  assert.equal(unique.solutionType,'Unique solution');
+  assert.equal(unique.xValue,2);
+  assert.equal(unique.yValue,1);
+
+  assert.equal(T.solveLinear2x2({a1:1,b1:1,c1:2,a2:2,b2:2,c2:4}).solutionType,'Infinite solutions');
+  assert.equal(T.solveLinear2x2({a1:1,b1:1,c1:2,a2:2,b2:2,c2:5}).solutionType,'No solution');
+});
+
+test('programmer base converter converts DEC/HEX/BIN/OCT and computes bitwise ops',()=>{
+  const dec=T.baseConvert('255',10);
+  assert.equal(dec.hex,'FF');
+  assert.equal(dec.binary,'11111111');
+  assert.equal(dec.octal,'377');
+
+  const andOp=T.baseConvert('F0',16,'0F','and');
+  assert.equal(andOp.decimal,'0');
+  const orOp=T.baseConvert('F0',16,'0F','or');
+  assert.equal(orOp.hex,'FF');
+  const xorOp=T.baseConvert('1010',2,'1100','xor');
+  assert.equal(xorOp.binary,'110');
+  assert.throws(()=>T.baseConvert('102',2));
+});

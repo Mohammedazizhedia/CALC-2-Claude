@@ -83,3 +83,15 @@ test('graph engine finds real roots and rejects poles/discontinuities', () => {
   assert.throws(() => Graph.findRoots('x^2', { xMin: 2, xMax: 2 }));
   assert.throws(() => Graph.findRoots('x^2', { tolerance: 0 }));
 });
+
+test('graph engine computes accurate numerical derivatives and Simpson definite integrals', () => {
+  const fn = Graph.compileFunction('x^2').at;
+  assert.ok(Math.abs(Graph.derivativeAt(fn, 3) - 6) < 1e-4);
+  assert.ok(Math.abs(Graph.derivativeAt(fn, -2) + 4) < 1e-4);
+
+  const area = Graph.integrate('x^2', { xMin: 0, xMax: 3, steps: 200 });
+  assert.ok(Math.abs(area - 9) < 1e-4);
+
+  const sinArea = Graph.integrate('sin(x)', { xMin: 0, xMax: Math.PI, degrees: false, steps: 200 });
+  assert.ok(Math.abs(sinArea - 2) < 1e-4);
+});

@@ -61,6 +61,17 @@
       </div>
     </section>
 
+    <section class="settings-section">
+      <div class="settings-section-title"><span>↺</span><b data-i="backupGroup"></b></div>
+      <div class="row">
+        <div class="backup-actions">
+          <button type="button" class="backup-btn" id="backupExport" data-i="backupExport"></button>
+          <button type="button" class="backup-btn" id="backupImport" data-i="backupImport"></button>
+          <input type="file" id="backupFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+
     <div class="app-version">
       <span class="app-product">CALC · v<span id="appVersion">__CALC_VERSION__</span></span>
       <strong class="bfb-signature">BFB.Ai</strong>
@@ -135,6 +146,7 @@
         <h2 id="graphHeading" data-i="graphTitle"></h2>
         <div class="graph-toolbar">
           <button class="graph-tool-btn is-active" id="graphToggleRoots" type="button" aria-pressed="true" data-i="graphRootsToggle">Roots</button>
+          <button class="graph-tool-btn" id="graphToggleDeriv" type="button" aria-pressed="false">f′(x)</button>
           <button class="graph-tool-btn" id="graphToggleTrace" type="button" aria-pressed="false" data-i="graphTraceToggle">Trace</button>
           <button class="graph-tool-btn" id="graphZoomIn" type="button" aria-label="Zoom in">+</button>
           <button class="graph-tool-btn" id="graphZoomOut" type="button" aria-label="Zoom out">−</button>
