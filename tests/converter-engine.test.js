@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const C=require('../converter-engine.js');
+const C = require('../src/js/engines/converter-engine.js');
 
 test('all converter categories and unit pairs round-trip',()=>{
   C.categories.forEach((category,ci)=>{

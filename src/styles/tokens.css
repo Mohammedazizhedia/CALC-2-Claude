@@ -1,0 +1,90 @@
+/* CALC Design System — Tokens */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("../assets/fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core palette (defaults to Dark Precision Graphite + Optical Teal) */
+  --bg: #0D1117;
+  --sur: #141A22;
+  --sur-elev: #1B232E;
+  --key: #1B232E;
+  --key-hover: #232E3D;
+  --fnbg: #161E28;
+  --line: #283241;
+  --line-strong: #374559;
+  --tx: #F1F5F9;
+  --mut: #94A3B8;
+  --ac: #2DD4BF;
+  --ac2: #5EEAD4;
+  --ac-soft: rgba(45, 212, 191, 0.14);
+  --eqtx: #052522;
+  --opbg: #18292F;
+  --clbg: #2E171D;
+  --cltx: #FDA4AF;
+  --danger: #F87171;
+  --warn: #FBBF24;
+
+  /* Graph tokens */
+  --graph-bg: #10161D;
+  --graph-grid: #222C3A;
+  --graph-axis: #64748B;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --ui-scale: 1;
+
+  /* Spacing & sizing */
+  --gap: 8px;
+  --pad: 12px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-key: 14px;
+  --r-pill: 999px;
+  --touch-min: 44px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --key-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Motion */
+  --t-fast: 120ms ease;
+  --t-med: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Safe areas */
+  --sa-top: env(safe-area-inset-top, 0px);
+  --sa-right: env(safe-area-inset-right, 0px);
+  --sa-bottom: env(safe-area-inset-bottom, 0px);
+  --sa-left: env(safe-area-inset-left, 0px);
+}
+
+/* Shape presets */
+body[data-shape="soft"] { --r-key: 10px; --r-lg: 14px; --r-md: 10px; }
+body[data-shape="balanced"] { --r-key: 14px; --r-lg: 20px; --r-md: 14px; }
+body[data-shape="round"] { --r-key: 22px; --r-lg: 26px; --r-md: 18px; }
+
+/* Density presets */
+body[data-density="compact"] { --gap: 5px; --pad: 8px; }
+body[data-density="comfortable"] { --gap: 8px; --pad: 12px; }
+
+/* Motion preference */
+body[data-motion="off"] *,
+body[data-motion="off"] *::before,
+body[data-motion="off"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

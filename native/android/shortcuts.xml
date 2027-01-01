@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="calc_sci"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_calc"
+        android:shortcutShortLabel="@string/shortcut_sci"
+        android:shortcutLongLabel="@string/shortcut_sci">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.mohammed.calculator"
+            android:targetClass="com.mohammed.calculator.MainActivity">
+            <extra android:name="calc_mode" android:value="sci" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="calc_graph"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_calc"
+        android:shortcutShortLabel="@string/shortcut_graph"
+        android:shortcutLongLabel="@string/shortcut_graph">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.mohammed.calculator"
+            android:targetClass="com.mohammed.calculator.MainActivity">
+            <extra android:name="calc_mode" android:value="graph" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="calc_conv"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_calc"
+        android:shortcutShortLabel="@string/shortcut_conv"
+        android:shortcutLongLabel="@string/shortcut_conv">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.mohammed.calculator"
+            android:targetClass="com.mohammed.calculator.MainActivity">
+            <extra android:name="calc_mode" android:value="conv" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="calc_tools"
+        android:enabled="true"
+        android:icon="@drawable/ic_qs_calc"
+        android:shortcutShortLabel="@string/shortcut_tools"
+        android:shortcutLongLabel="@string/shortcut_tools">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.mohammed.calculator"
+            android:targetClass="com.mohammed.calculator.MainActivity">
+            <extra android:name="calc_mode" android:value="tools" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,53 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#calc_dark_clip)">
+    <rect width="1024" height="1024" fill="url(#calc_dark_bg)"/>
+    <circle cx="512" cy="420" r="360" fill="url(#calc_dark_glow)" opacity="0.22"/>
+    <rect x="172" y="172" width="680" height="680" rx="164" fill="url(#calc_dark_plate)" stroke="url(#calc_dark_rim)" stroke-width="4"/>
+    <!-- Subtle mathematical grid ticks -->
+    <g opacity="0.14" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round">
+      <line x1="512" y1="224" x2="512" y2="800"/>
+      <line x1="224" y1="512" x2="800" y2="512"/>
+    </g>
+    <!-- Top-left: crisp plus -->
+    <g stroke="#E2E8F0" stroke-width="44" stroke-linecap="round">
+      <line x1="364" y1="296" x2="364" y2="432"/>
+      <line x1="296" y1="364" x2="432" y2="364"/>
+    </g>
+    <!-- Top-right: precision minus -->
+    <line x1="596" y1="364" x2="724" y2="364" stroke="#E2E8F0" stroke-width="44" stroke-linecap="round"/>
+    <!-- Bottom-left: clean sine wave accent -->
+    <path d="M292 672C320 606 344 606 364 660C384 714 408 714 436 648" stroke="#5EEAD4" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bottom-right: signature equals key tile -->
+    <rect x="572" y="572" width="176" height="176" rx="52" fill="url(#calc_dark_accent)"/>
+    <g stroke="#082422" stroke-width="30" stroke-linecap="round">
+      <line x1="616" y1="636" x2="704" y2="636"/>
+      <line x1="616" y1="684" x2="704" y2="684"/>
+    </g>
+    <!-- Optical amber precision indicator dot -->
+    <circle cx="776" cy="248" r="20" fill="#FBBF24"/>
+  </g>
+  <defs>
+    <clipPath id="calc_dark_clip"><rect width="1024" height="1024" fill="#FFFFFF"/></clipPath>
+    <linearGradient id="calc_dark_bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#131922"/>
+      <stop offset="1" stop-color="#090D13"/>
+    </linearGradient>
+    <radialGradient id="calc_dark_glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 420) rotate(90) scale(360)">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#090D13" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="calc_dark_plate" x1="200" y1="172" x2="824" y2="852" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E2733"/>
+      <stop offset="1" stop-color="#111720"/>
+    </linearGradient>
+    <linearGradient id="calc_dark_rim" x1="172" y1="172" x2="852" y2="852" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#475569" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#1E293B" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="calc_dark_accent" x1="572" y1="572" x2="748" y2="748" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+</svg>

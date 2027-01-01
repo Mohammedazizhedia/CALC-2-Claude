@@ -1,0 +1,33 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#calc_light_clip)">
+    <rect width="1024" height="1024" fill="url(#calc_light_bg)"/>
+    <rect x="172" y="172" width="680" height="680" rx="164" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="6"/>
+    <g opacity="0.22" stroke="#64748B" stroke-width="2" stroke-linecap="round">
+      <line x1="512" y1="224" x2="512" y2="800"/>
+      <line x1="224" y1="512" x2="800" y2="512"/>
+    </g>
+    <g stroke="#0F172A" stroke-width="44" stroke-linecap="round">
+      <line x1="364" y1="296" x2="364" y2="432"/>
+      <line x1="296" y1="364" x2="432" y2="364"/>
+    </g>
+    <line x1="596" y1="364" x2="724" y2="364" stroke="#0F172A" stroke-width="44" stroke-linecap="round"/>
+    <path d="M292 672C320 606 344 606 364 660C384 714 408 714 436 648" stroke="#0D9488" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="572" y="572" width="176" height="176" rx="52" fill="url(#calc_light_accent)"/>
+    <g stroke="#FFFFFF" stroke-width="30" stroke-linecap="round">
+      <line x1="616" y1="636" x2="704" y2="636"/>
+      <line x1="616" y1="684" x2="704" y2="684"/>
+    </g>
+    <circle cx="776" cy="248" r="20" fill="#EA580C"/>
+  </g>
+  <defs>
+    <clipPath id="calc_light_clip"><rect width="1024" height="1024" fill="#FFFFFF"/></clipPath>
+    <linearGradient id="calc_light_bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EBF0F5"/>
+    </linearGradient>
+    <linearGradient id="calc_light_accent" x1="572" y1="572" x2="748" y2="748" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+</svg>

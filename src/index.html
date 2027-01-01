@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0D1117">
+<meta name="description" content="CALC — Arabic-first bilingual offline scientific calculator, interactive function grapher, unit converter, and Smart Tools.">
+<title>CALC</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/calculator.css">
+<link rel="stylesheet" href="styles/graph.css">
+<link rel="stylesheet" href="styles/modules.css">
+<link rel="stylesheet" href="styles/settings.css">
+<link rel="stylesheet" href="styles/themes.css">
+<link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body data-t="dark" data-mode="std" data-skin="calc" data-finish="normal" data-shape="balanced" data-density="comfortable" data-motion="on">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-head">
+      <div>
+        <h2 id="settingsTitle" data-i="settings"></h2>
+        <p data-i="settingsIntro"></p>
+      </div>
+      <button class="settings-close" id="settingsClose" type="button" aria-label="Close">×</button>
+    </div>
+
+    <section class="settings-section">
+      <div class="settings-section-title"><span>◐</span><b data-i="appearanceGroup"></b></div>
+      <div class="row"><b data-i="themeMode"></b><div class="seg" id="sMode"></div></div>
+      <div class="row"><b data-i="accent"></b><div class="dots" id="sAcc"></div></div>
+      <div class="row"><b data-i="finish"></b><div class="seg" id="sFinish"></div></div>
+      <div class="row"><b data-i="skin"></b><div class="seg" id="sSkin"></div></div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title"><span>◈</span><b data-i="layoutGroup"></b></div>
+      <div class="row"><b data-i="shape"></b><div class="seg" id="sShape"></div></div>
+      <div class="row"><b data-i="density"></b><div class="seg" id="sDensity"></div></div>
+      <div class="row"><b data-i="motion"></b><div class="seg" id="sMotion"></div></div>
+      <div class="row"><b data-i="haptics"></b><div class="seg" id="sHaptics"></div></div>
+      <div class="row"><b data-i="sound"></b><div class="seg" id="sSound"></div></div>
+      <div class="row"><b data-i="voiceControls"></b><div class="seg" id="sVoice"></div></div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title"><span>Aa</span><b data-i="personalGroup"></b></div>
+      <div class="row"><b data-i="font"></b><div class="seg" id="sFont"></div></div>
+      <div class="row"><b data-i="fontSize"></b><div class="seg" id="sFontSize"></div></div>
+      <div class="row"><b data-i="language"></b><div class="seg" id="sLang"></div></div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title"><span>⚡</span><b data-i="lockScreenGroup"></b></div>
+      <div class="row lock-guide">
+        <p data-i="lockScreenGuide"></p>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="settings-section-title"><span>↺</span><b data-i="backupGroup"></b></div>
+      <div class="row">
+        <div class="backup-actions">
+          <button type="button" class="backup-btn" id="backupExport" data-i="backupExport"></button>
+          <button type="button" class="backup-btn" id="backupImport" data-i="backupImport"></button>
+          <input type="file" id="backupFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-version">
+      <span class="app-product">CALC · v<span id="appVersion">__CALC_VERSION__</span></span>
+      <strong class="bfb-signature">BFB.Ai</strong>
+      <span class="bfb-tagline">Built For Benefits</span>
+    </div>
+  </div>
+</div>
+
+<main class="app">
+  <header class="app-header" data-brand="CALC">
+    <div class="brand-row">
+      <div class="brand-lockup">
+        <img class="brand-icon brand-icon-dark" src="assets/icons/icon.svg" alt="" aria-hidden="true" width="38" height="38">
+        <img class="brand-icon brand-icon-light" src="assets/icons/icon-light.svg" alt="" aria-hidden="true" width="38" height="38">
+        <div class="brand-copy">
+          <h1>CALC</h1>
+          <span>PRECISION INSTRUMENT</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="ib history-shortcut" id="historyShortcut" type="button" aria-label="History">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        </button>
+        <div class="mode-menu">
+          <button class="ib mode-trigger" id="modeMenuToggle" type="button" aria-haspopup="true" aria-controls="modeMenuList" aria-expanded="false">
+            <span id="modeLabel">عادية</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="mode-menu-list" id="modeMenuList" role="menu" aria-label="Calculator modes" hidden>
+            <button type="button" data-mode-choice="std" data-i="std" role="menuitem"></button>
+            <button type="button" data-mode-choice="sci" data-i="sci" role="menuitem"></button>
+            <button type="button" data-mode-choice="graph" data-i="graph" role="menuitem"></button>
+            <button type="button" data-mode-choice="conv" data-i="conv" role="menuitem"></button>
+            <button type="button" id="toolsShortcut" data-mode-choice="tools" data-i="tools" role="menuitem"></button>
+          </div>
+        </div>
+        <button class="ib" id="set" type="button" aria-label="Settings"></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="calc" aria-label="Calculator">
+    <div class="screen" id="screen" aria-live="polite">
+      <div class="screen-tools">
+        <button class="mic" id="mic" type="button" aria-label="Voice command"></button>
+        <button class="speak" id="speak" type="button" aria-label="Speak result">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+        </button>
+        <span class="angle-badge" id="angleBadge">DEG</span>
+      </div>
+      <input class="expr" id="expr" type="text" inputmode="none" autocomplete="off" spellcheck="false" dir="ltr" value="0" aria-label="Expression">
+      <div class="out" id="out" dir="ltr"></div>
+      <div class="voice-status" id="voiceStatus" aria-live="polite"></div>
+    </div>
+    <div class="mem-bar" id="memBar" dir="ltr" aria-label="Memory and answer shortcuts">
+      <button type="button" data-mem="ans" id="memAns">Ans</button>
+      <button type="button" data-mem="mc" id="memMC">MC</button>
+      <button type="button" data-mem="mr" id="memMR">MR</button>
+      <button type="button" data-mem="m+" id="memPlus">M+</button>
+      <button type="button" data-mem="m-" id="memMinus">M−</button>
+      <button type="button" data-mem="copy" id="memCopy" data-i="copyResult">Copy</button>
+    </div>
+    <div class="pads">
+      <div class="sci" id="sci"></div>
+      <div class="std" id="std"></div>
+    </div>
+  </section>
+
+  <section id="graph" aria-labelledby="graphHeading">
+    <div class="graph-panel">
+      <div class="graph-header">
+        <h2 id="graphHeading" data-i="graphTitle"></h2>
+        <div class="graph-toolbar">
+          <button class="graph-tool-btn is-active" id="graphToggleRoots" type="button" aria-pressed="true" data-i="graphRootsToggle">Roots</button>
+          <button class="graph-tool-btn" id="graphToggleDeriv" type="button" aria-pressed="false">f′(x)</button>
+          <button class="graph-tool-btn" id="graphToggleTrace" type="button" aria-pressed="false" data-i="graphTraceToggle">Trace</button>
+          <button class="graph-tool-btn" id="graphZoomIn" type="button" aria-label="Zoom in">+</button>
+          <button class="graph-tool-btn" id="graphZoomOut" type="button" aria-label="Zoom out">−</button>
+          <button class="graph-tool-btn" id="graphReset" type="button" data-i="graphReset">Reset</button>
+          <button class="graph-tool-btn" id="graphExport" type="button" aria-label="Export PNG">PNG</button>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <form id="graphForm" class="graph-sidebar">
+          <div class="graph-fields">
+            <div class="graph-field expression">
+              <label for="graphExpr" data-i="graphExpression"></label>
+              <textarea id="graphExpr" name="expression" rows="3" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="graphHelp">x^2&#10;sin(x)&#10;2x+1</textarea>
+            </div>
+            <div class="graph-field"><label for="graphXMin" data-i="graphXMin"></label><input id="graphXMin" type="number" value="-10" step="any" dir="ltr"></div>
+            <div class="graph-field"><label for="graphXMax" data-i="graphXMax"></label><input id="graphXMax" type="number" value="10" step="any" dir="ltr"></div>
+            <div class="graph-field"><label for="graphYMin" data-i="graphYMin"></label><input id="graphYMin" type="number" placeholder="Auto" step="any" dir="ltr"></div>
+            <div class="graph-field"><label for="graphYMax" data-i="graphYMax"></label><input id="graphYMax" type="number" placeholder="Auto" step="any" dir="ltr"></div>
+          </div>
+          <div class="graph-presets" id="graphPresets" aria-label="Function presets"></div>
+          <div class="graph-actions">
+            <button class="graph-submit" type="submit" data-i="graphDraw"></button>
+            <button class="graph-angle" id="graphAngle" type="button">DEG</button>
+          </div>
+          <div class="graph-help" id="graphHelp" data-i="graphHelp"></div>
+        </form>
+
+        <div class="graph-stage">
+          <div class="graph-canvas-wrap">
+            <canvas id="graphCanvas" role="img" aria-label="Function graph"></canvas>
+            <div class="graph-tooltip" id="graphTooltip" dir="ltr" hidden></div>
+          </div>
+          <div class="graph-legend" id="graphLegend" aria-live="polite"></div>
+          <div class="graph-roots" id="graphRoots" aria-live="polite" hidden></div>
+          <div class="graph-status" id="graphStatus" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" aria-label="Smart Tools">
+    <div class="toolcats" id="toolcats"></div>
+    <div class="toolbox" id="toolbox"></div>
+    <div class="toolresult" id="toolresult" aria-live="polite"></div>
+  </section>
+
+  <section id="history" aria-labelledby="historyHeading">
+    <div class="hist-head">
+      <h2 id="historyHeading" data-i="historyTitle"></h2>
+      <div class="hist-head-actions">
+        <button class="hist-action-btn" id="histExport" type="button" data-i="exportCsv">CSV</button>
+        <button class="hist-clear" id="histClear" type="button" data-i="clearHistory"></button>
+      </div>
+    </div>
+    <input class="hist-search" id="histSearch" type="search" autocomplete="off" placeholder="Search history...">
+    <div class="hist-list" id="histList" aria-live="polite"></div>
+  </section>
+
+  <section id="conv" aria-label="Unit Converter">
+    <div class="cats" id="cats"></div>
+    <div class="conv-grid">
+      <div class="card"><input id="vA" inputmode="decimal" value="1" dir="ltr"><select id="uA"></select></div>
+      <button id="swap" type="button" aria-label="Swap"></button>
+      <div class="card"><input id="vB" inputmode="decimal" dir="ltr"><select id="uB"></select></div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav" id="tabs" aria-label="Calculator sections">
+    <button data-m="std" class="on" type="button" aria-label="Standard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span data-i="std"></span></button>
+    <button data-m="sci" type="button" aria-label="Scientific"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11M6 5h1M6 19h1"/></svg><span data-i="sci"></span></button>
+    <button data-m="graph" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 17l5-6 4 3 7-9"/></svg><span data-i="graph"></span></button>
+    <button data-m="conv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><span data-i="conv"></span></button>
+    <button data-m="tools" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i="tools"></span></button>
+    <button data-m="history" type="button" hidden></button>
+  </nav>
+</main>
+
+<script src="js/engines/expression-engine.js"></script>
+<script src="js/engines/voice-command-engine.js"></script>
+<script src="js/engines/smart-tools.js"></script>
+<script src="js/engines/converter-engine.js"></script>
+<script src="js/engines/graph-engine.js"></script>
+<script src="js/graph-ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
