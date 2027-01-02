@@ -2,10 +2,10 @@ package com.mohammed.calculator;
 
 import android.app.PendingIntent;
 import android.content.Intent;
+import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
-import android.graphics.drawable.Icon;
 
 public class CalculatorQuickTileService extends TileService {
     @Override
@@ -30,25 +30,32 @@ public class CalculatorQuickTileService extends TileService {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
             | Intent.FLAG_ACTIVITY_SINGLE_TOP
             | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        intent.putExtra("calc_from_lock", isLocked());
 
-        // Android's TileService guidance distinguishes safe lock-screen actions:
-        // launch the Activity directly from this service while keyguard is showing.
-        // MainActivity opts into showWhenLocked/turnScreenOn, so CALC can be used
-        // without dismissing the user's device credential screen.
-        if (isLocked()) {
-            startActivity(intent);
+        // On Android 14+ (API 34+), use startActivityAndCollapse(PendingIntent) for both
+        // locked and unlocked launches so Quick Settings collapses and MainActivity
+        // (showWhenLocked="true") appears immediately over the lock screen without
+        // dismissing the user's device credential screen.
+        if (Build.VERSION.SDK_INT >= 34) {
+            PendingIntent pending = PendingIntent.getActivity(
+                this,
+                701,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+            try {
+                startActivityAndCollapse(pending);
+            } catch (Exception e) {
+                startActivity(intent);
+            }
             return;
         }
 
-        // On an unlocked device, collapse Quick Settings as part of the launch.
-        if (Build.VERSION.SDK_INT >= 34) {
-            PendingIntent pending = PendingIntent.getActivity(
-                this, 701, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-            );
-            startActivityAndCollapse(pending);
-        } else {
+        // On Android 13 and below, collapse the shade when possible and fall back cleanly.
+        try {
             startActivityAndCollapse(intent);
+        } catch (Exception e) {
+            startActivity(intent);
         }
     }
 }

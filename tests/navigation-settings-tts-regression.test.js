@@ -81,12 +81,13 @@ test('Graph Studio UI accepts multiple functions, uses safe engine, and renders 
   assert.match(graphUi, /engine\.findRoots/);
 });
 
-test('Quick Settings tile launches through Android TileService API while keyguard is active', () => {
+test('Quick Settings tile collapses panel and launches safely via PendingIntent on Android 14+ without bypassing lock screen', () => {
   assert.match(tile, /startActivityAndCollapse\(pending\)/);
   assert.match(tile, /startActivityAndCollapse\(intent\)/);
   assert.match(tile, /Build\.VERSION\.SDK_INT\s*>=\s*34/);
+  assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
   assert.doesNotMatch(tile, /getApplicationContext\(\)\.startActivity/);
-  assert.match(tile, /if\s*\(isLocked\(\)\)\s*\{\s*startActivity\(intent\);\s*return;/);
+  assert.doesNotMatch(tile, /unlockAndRun/);
 });
 
 test('mode dropdown supports keyboard menu navigation and restores focus on dismissal', () => {

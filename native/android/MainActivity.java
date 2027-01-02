@@ -73,4 +73,10 @@ public class MainActivity extends BridgeActivity {
         applyLockScreenFlags();
         routeShortcutIntent(intent);
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        applyLockScreenFlags();
+    }
 }
