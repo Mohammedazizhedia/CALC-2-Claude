@@ -82,12 +82,16 @@ test('Graph Studio UI accepts multiple functions, uses safe engine, and renders 
 });
 
 test('Quick Settings tile collapses panel and launches safely via PendingIntent on Android 14+ without bypassing lock screen', () => {
+  const qsIcon = fs.readFileSync('native/android/ic_qs_calc.xml', 'utf8');
   assert.match(tile, /startActivityAndCollapse\(pending\)/);
   assert.match(tile, /startActivityAndCollapse\(intent\)/);
   assert.match(tile, /Build\.VERSION\.SDK_INT\s*>=\s*34/);
   assert.match(tile, /PendingIntent\.FLAG_UPDATE_CURRENT \| PendingIntent\.FLAG_IMMUTABLE/);
   assert.doesNotMatch(tile, /getApplicationContext\(\)\.startActivity/);
   assert.doesNotMatch(tile, /unlockAndRun/);
+  assert.match(qsIcon, /android:fillColor="#00000000"/);
+  assert.match(qsIcon, /android:strokeColor="#FFFFFFFF"/);
+  assert.doesNotMatch(qsIcon, /#FF24517F|#FF8DBBEA|#FFF18C3B/);
 });
 
 test('mode dropdown supports keyboard menu navigation and restores focus on dismissal', () => {

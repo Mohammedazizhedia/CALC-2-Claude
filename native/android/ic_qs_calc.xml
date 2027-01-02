@@ -1,8 +1,29 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M7,2.5h10c1.1,0 2,0.9 2,2v15c0,1.1 -0.9,2 -2,2H7c-1.1,0 -2,-0.9 -2,-2v-15c0,-1.1 0.9,-2 2,-2z"/>
-    <path android:fillColor="#FF24517F" android:pathData="M7.5,5h9v4h-9z"/>
-    <path android:fillColor="#FF8DBBEA" android:pathData="M7.5,11h2.5v2.5h-2.5zM11,11h2.5v2.5h-2.5zM14.5,11H17v2.5h-2.5zM7.5,14.5h2.5V17h-2.5zM11,14.5h2.5V17H11zM14.5,14.5H17V17h-2.5z"/>
-    <path android:fillColor="#FFF18C3B" android:pathData="M7.5,18h6v1.5h-6zM14.5,18H17v1.5h-2.5z"/>
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Pure monochrome outline + cutout shapes so Android Quick Settings renders a crisp calculator silhouette instead of a solid block -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round"
+        android:pathData="M7,2.5h10c1.38,0 2.5,1.12 2.5,2.5v14c0,1.38 -1.12,2.5 -2.5,2.5H7c-1.38,0 -2.5,-1.12 -2.5,-2.5V5c0,-1.38 1.12,-2.5 2.5,-2.5z" />
+    <!-- Top display screen -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,5.5h8c0.5,0 0.8,0.3 0.8,0.8v1.9c0,0.5 -0.3,0.8 -0.8,0.8H8c-0.5,0 -0.8,-0.3 -0.8,-0.8V6.3c0,-0.5 0.3,-0.8 0.8,-0.8z" />
+    <!-- Row 1 keys -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.9,11.2h0.8c0.4,0 0.7,0.3 0.7,0.7v0.7c0,0.4 -0.3,0.7 -0.7,0.7H7.9c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.7c0,-0.4 0.3,-0.7 0.7,-0.7zM11.6,11.2h0.8c0.4,0 0.7,0.3 0.7,0.7v0.7c0,0.4 -0.3,0.7 -0.7,0.7h-0.8c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.7c0,-0.4 0.3,-0.7 0.7,-0.7zM15.3,11.2h0.8c0.4,0 0.7,0.3 0.7,0.7v0.7c0,0.4 -0.3,0.7 -0.7,0.7h-0.8c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.7c0,-0.4 0.3,-0.7 0.7,-0.7z" />
+    <!-- Row 2 & 3 left/middle keys -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.9,14.6h0.8c0.4,0 0.7,0.3 0.7,0.7v0.7c0,0.4 -0.3,0.7 -0.7,0.7H7.9c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.7c0,-0.4 0.3,-0.7 0.7,-0.7zM11.6,14.6h0.8c0.4,0 0.7,0.3 0.7,0.7v0.7c0,0.4 -0.3,0.7 -0.7,0.7h-0.8c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.7c0,-0.4 0.3,-0.7 0.7,-0.7zM7.9,17.8h0.8c0.4,0 0.7,0.3 0.7,0.7v0.5c0,0.4 -0.3,0.7 -0.7,0.7H7.9c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.5c0,-0.4 0.3,-0.7 0.7,-0.7zM11.6,17.8h0.8c0.4,0 0.7,0.3 0.7,0.7v0.5c0,0.4 -0.3,0.7 -0.7,0.7h-0.8c-0.4,0 -0.7,-0.3 -0.7,-0.7v-0.5c0,-0.4 0.3,-0.7 0.7,-0.7z" />
+    <!-- Tall equals key -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15.3,14.6h0.8c0.4,0 0.7,0.3 0.7,0.7v3.7c0,0.4 -0.3,0.7 -0.7,0.7h-0.8c-0.4,0 -0.7,-0.3 -0.7,-0.7v-3.7c0,-0.4 0.3,-0.7 0.7,-0.7z" />
 </vector>
